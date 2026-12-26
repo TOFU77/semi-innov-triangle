@@ -8,12 +8,15 @@ I0039,technology,C06,装置専業の萌芽、超LSI技術研究組合,primary,1,
 I0036,technology,C07,日本DRAM 64K→1M,primary,1,日本のDRAMの躍進
 I0020,technology,C07,日本DRAM 64K→1M,related,2,日本との競争による米国企業の撤退
 I0019,technology,C07,日本DRAM 64K→1M,related,3,躍進後の日本のDRAMの行方
+I0076,technology,C07,日本DRAM 64K→1M,related,4,DRAMの値上がりが普及を妨げたとされる製品
 I0042,technology,C08,EDAの自立（ケイデンス・シノプシス）,primary,1,設計を自動化するソフトウェアの独立
 I0034,technology,C09,286/386,primary,1,286から386への互換性の継承
 I0056,technology,C10,Pentium、Wintel,primary,1,x86を保ったまま内側を作り替えた設計
 I0034,technology,C10,Pentium、Wintel,related,2,PCの標準となった命令体系
 I0022,technology,C10,Pentium、Wintel,related,3,互換性を離れた後継計画との対照
 I0057,technology,C10,Pentium、Wintel,related,4,省電力という別の道を選んだx86互換品
+I0075,technology,C10,Pentium、Wintel,related,5,プロセッサの機能を引き出した基本ソフト
+I0076,technology,C10,Pentium、Wintel,related,6,Windowsに市場を譲った基本ソフト
 I0043,technology,C11,ファブレス/ファウンドリ分業,primary,1,設計と製造の分業
 I0045,technology,C12,GPU登場,primary,1,PC向け三次元画像処理の標準化
 I0046,technology,C12,GPU登場,related,2,画像処理から汎用計算への展開
@@ -157,3 +160,6 @@ I0067,valuechain,E041,1997 トヨタ自動車：プリウス：HV 用パワー�
 I0068,valuechain,E041,1997 トヨタ自動車：プリウス：HV 用パワー半導体を自社開発,related,2,電池だけで走る車を先に作った対照
 I0069,valuechain,E089,2008 ソフトバンク：iPhone を国内で発売,primary,1,国内発売の前年に出た初代の開発
 I0070,valuechain,E089,2008 ソフトバンク：iPhone を国内で発売,related,2,約13年早く似た姿を描いた端末
+I0077,valuechain,E074,2006 アマゾン：S3・EC2 でクラウドを開業,primary,1,社内の必要から外へ売る基盤になるまで
+I0078,valuechain,E074,2006 アマゾン：S3・EC2 でクラウドを開業,related,2,同じ月に公開した時間貸しの対照
+I0077,valuechain,E135,2018 アマゾン：Arm ベースの自社 CPU「Graviton」を投入,related,1,自社CPUの土台となったクラウドの始まり

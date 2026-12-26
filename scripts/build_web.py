@@ -53,7 +53,7 @@ def pane(D, root, current):
         rows = "".join(
             f'<li data-id="{c["analysis_id"]}"><a href="{root}{c["analysis_id"]}/" data-keep="{c["analysis_id"]}"{" aria-current=page" if c is current else ""}>'
             f'<span class="y">{c["start_year"] or c["end_year"] or "—"}</span><span>{esc(c["short_title"])}</span>'
-            + (f'<small>{"・".join(marks)}</small>' if (marks := ["使い手"] * is_user(c) + [c["status"]] * (c["status"] in CONTRAST)) else "") + "</a></li>" for c in cs)
+            + (f'<small>{"・".join(marks)}</small>' if (marks := ["ユーザー"] * is_user(c) + [c["status"]] * (c["status"] in CONTRAST)) else "") + "</a></li>" for c in cs)
         index += f'<details{" open" if current in cs else ""}><summary>{d}<span class="n">{len(cs)}</span></summary><ol>{rows}</ol></details>'
 
     def box(name, value, hit, text=None):
@@ -163,7 +163,7 @@ def detail(D, links, c):
         axes = '<p class="soft">この事例の六軸はまだ評価していません。値が低いという意味ではありません。</p>'
     here = ""
     for app, head in (("technology", "技術開発マップで見る転換点"), ("valuechain", "バリューチェーンで見る転換点")):
-        if items := "".join(f'<li><a href="{esc(links[l["case_id"]]["url"])}">{esc(l["case_label"])}</a>　<span class="soft">{esc(l["reason"])}</span></li>'
+        if items := "".join(f'<li><a href="{esc(links[l["case_id"]]["url"])}" target="_blank" rel="noopener">{esc(l["case_label"])}</a>　<span class="soft">{esc(l["reason"])}</span></li>'
                             for l in c["links"] if l["app_id"] == app):
             here += f'<h2>{head}</h2><ul class="related">{items}</ul>'
     rel = "".join(f'<li><a href="../{x["analysis_id"]}/" data-keep="{x["analysis_id"]}">{esc(x["title"])}</a>　<a href="../?compare={a},{x["analysis_id"]}" aria-label="{esc(x["short_title"])}と比較する">比較する</a></li>' for x in related(D, c))

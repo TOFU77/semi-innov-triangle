@@ -96,8 +96,8 @@ def svg(vals, mid, title, theme="screen", small=False, hollow=(), user=False):
     if user:   # 参考事例の印。左上の、軸名と図形のどちらにも掛からない場所に置く
         x, y, w, h, size = (-286, -146, 128, 80, 28) if small else (-350, -204, 142, 90, 31)
         out.append(f'<g class="user"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{t["hub"]}"/>'
-                   f'<text text-anchor="middle" font-size="{size}" fill="{t["hub_text"]}"><tspan x="{x + w // 2}" y="{y + h // 2 - 7}">半導体の</tspan>'
-                   f'<tspan x="{x + w // 2}" y="{y + h // 2 + size - 3}">使い手</tspan></text></g>')
+                   f'<text text-anchor="middle" font-size="{size}" fill="{t["hub_text"]}"><tspan x="{x + w // 2}" y="{y + h // 2 - 7}">半導体</tspan>'
+                   f'<tspan x="{x + w // 2}" y="{y + h // 2 + size - 3}">ユーザー</tspan></text></g>')
     said = "、".join(f"{a} {vals[a] or '未評価'}{'（言及なし）' if a in hollow else ''}" for a in AXES)
     label = esc(f"{title}。{f'参考事例（{USER_LABEL}）。' if user else ''}{said}。期間 {'未確認' if mid == '—' else mid}")
     return (f'<svg class="tri" xmlns="http://www.w3.org/2000/svg" viewBox="{"-288 -194 576 392" if small else "-352 -276 704 552"}" role="img" aria-label="{label}" '

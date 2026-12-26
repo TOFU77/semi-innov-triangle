@@ -1,5 +1,5 @@
 /* 半導体技術ダッシュボードと同じ暗い地色。三色は図の三領域だけに使う。 */
-:root{color-scheme:dark;--ground:#1e1610;--raised:#2a221b;--line:#4a3d31;--text:#f3ede3;--soft:#c0b5a5;--mark:#fcce8d;
+:root{color-scheme:only dark;--ground:#1e1610;--raised:#2a221b;--line:#4a3d31;--text:#f3ede3;--soft:#c0b5a5;--mark:#fcce8d;
   --Art:#ff9a5c;--Craft:#62c4aa;--Science:#9db4f2}
 *{box-sizing:border-box}
 html{scroll-padding-top:16px}

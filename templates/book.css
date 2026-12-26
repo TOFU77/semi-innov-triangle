@@ -20,7 +20,7 @@ th,td{border-bottom:.3mm solid #c9d1d4;padding:.35em .8em .35em 0;text-align:lef
 dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.35em 1em;line-height:1.55}dt{color:#52636c;white-space:nowrap}dd{margin:0}
 .axis td:first-child{white-space:nowrap;font-weight:700}.axis td:nth-child(2){white-space:nowrap}.axis td:last-child{white-space:nowrap;color:#52636c}
 .Art{color:#a94a0b}.Craft{color:#087a6a}.Science{color:#3a5db0}
-.toc td{padding-top:.2em;padding-bottom:.2em}.toc td:last-child,.idx td:last-child{text-align:right}
+.toc td:last-child,.idx td:last-child{text-align:right}
 .grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:9mm 7mm}.grid9 h3{margin:0 0 1mm;font-size:9.5pt}.grid9 p{font-size:8pt;margin:1mm 0 0;line-height:1.5;text-align:left}
 .refs{list-style:none;padding:0;margin:0;font-size:8pt;line-height:1.5}.refs li{padding:1mm 0;overflow-wrap:anywhere}.refs b{margin-right:.7em}
 .cover{display:flex;flex-direction:column;justify-content:space-between;height:255mm}.cover h1{font-size:29pt}.cover .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm}.cover .trio p{font-size:9pt;text-align:center}
