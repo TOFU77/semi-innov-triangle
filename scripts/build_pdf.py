@@ -75,7 +75,7 @@ def html_book(D):
         assert no == gallery + i
     assert notes == add(markdown((ARTICLES / "notes.md").read_text(encoding="utf-8")))
     links = case_links(D)
-    app = "".join(f'<tr><td>{k}　{esc(v["label"])}</td><td>{"、".join(v["ids"])}</td></tr>' for k, v in sorted(links.items()))
+    app = "".join(f'<tr><td>{k}　{esc(v["label"])}</td><td>{"、".join(v["ids"])}</td></tr>' for k, v in sorted(links.items()) if v["app"] == "technology")
     for i, part in enumerate(numbered):
         no = add(f'<h1>番号索引{"（続き）" if i else ""}</h1><table class="idx"><thead><tr><th>分析番号</th><th>原稿番号</th><th>見出し</th><th>ページ</th></tr></thead><tbody>'
             + "".join(f'<tr><td>{a}</td><td>{c["manuscript_id"]}</td><td>{esc(c["title"])}</td><td>{start[a]}</td></tr>' for a, c in part) + "</tbody></table>")

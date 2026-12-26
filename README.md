@@ -16,11 +16,12 @@
 | `/guide/` | 図の読み方、分類と文献、調査上の留保 |
 | `/book.pdf` | 通読版（A4縦、一件を見開き二ページ） |
 | `/embed/technology.json` | 本編のポップアップが読む図と対応表 |
+| `/embed/valuechain.json` | EPRVALCHNview の右パネルが読む図と対応表 |
 
 ## 作り直し
 
 ```
-python scripts/validate.py --dashboard ../semi-tech-dashboard-draft   # 検査（本編の事例番号・見出しとも照合）
+python scripts/validate.py --dashboard ../semi-tech-dashboard-draft --valuechain ../EPRVALCHNview   # 検査（連携先の番号・見出しとも照合）
 python scripts/build_web.py     # 一覧、個別解説、embed
 python scripts/build_pdf.py     # 通読版PDF（playwright と Chromium が必要）
 python -m unittest discover tests
@@ -35,7 +36,7 @@ PDF 以外は Python 3.11 以上の標準ライブラリだけで動きます。
 |---|---|
 | `data/cases.csv` | 番号、題名、企業、分野、起点と終点、到達段階、継続状況、基準日、掲載順、要約 |
 | `data/scores.csv` | 事例と軸ごとに、値、根拠、出典番号、確信度、暫定フラグ |
-| `data/relations.csv` | 本編の項目との対応。`primary`（最初に表示）か `related` |
+| `data/relations.csv` | 連携先の項目との対応。`app_id` は `technology`（本編の C番号）か `valuechain`（EPRVALCHNview の転換点 E番号）。`primary`（最初に表示）か `related` |
 | `data/sources.csv` | 出典。`date` は資料か URL から分かるものだけ |
 | `data/apps.json` | 公開URLと連携先 |
 | `assets/` | マスコットとファビコン。EPRVALCHNview と同じ画像 |
@@ -49,7 +50,9 @@ PDF 以外は Python 3.11 以上の標準ライブラリだけで動きます。
 - 値を入れる軸には、根拠、出典番号、確信度（高・中・低）、暫定（1）か確定（0）かを必ず付ける。
 - 編集用 Drive のリンクは出典に使わない（検査で止まる）。
 
-## 本編との連携
+## 本編・EPRVALCHNview との連携
+
+EPRVALCHNview は、ブロックを選んだときに `embed/valuechain.json` を読み、右パネルの説明の下（「この年代の動き」の直後）に図を出します。形と扱いは下の本編用と同じです。
 
 本編は、事例ポップアップを開いたときに `embed/technology.json` を読み、対応する図をノベライズへのリンクの下に表示します。対応や評価を変えたときは、このリポジトリを更新するだけで本編にも反映されます。JSON が読めないとき、対応がないときは、本編は元の記事だけを表示します。JSON の形を変えるときは `schema` の番号を上げ、本編側も合わせて直してください。
 

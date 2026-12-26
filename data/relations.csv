@@ -60,3 +60,72 @@ I0051,technology,C32,GaN for ロボット,primary,1,小型化を可能にするG
 I0039,technology,C33,装置の自立（ステッパ・成膜・エッチング）,primary,1,国産ステッパーの自立
 I0018,technology,C33,装置の自立（ステッパ・成膜・エッチング）,related,2,装置業界の足並みがそろわなかった450mm化
 I0040,technology,C34,素材の自立（シリコンウェハ・フォトレジスト・封止材）,primary,1,国産フォトレジストの自立
+I0040,valuechain,E003,1968 東京応化工業：半導体用フォトレジストに参入,primary,1,フォトレジスト国産化の始まり
+I0020,valuechain,E004,1970 Intel：1103 DRAM を発売,primary,1,最初の量産DRAMとその後の撤退
+I0033,valuechain,E005,1971 Intel：4004 マイクロプロセッサ,primary,1,電卓用の部品から生まれた汎用プロセッサ
+I0035,valuechain,E006,1972 Texas Instruments：電卓を自社で売る（チップから完成品へ）,related,1,同じ時期の電卓競争から生まれた技術
+I0036,valuechain,E015,1983 Samsung電子：64K DRAM で参入,related,1,先行していた日本のDRAM
+I0039,valuechain,E018,1984 ASML：モジュールを外部調達する統合者として創業,related,1,先に国産化を進めた日本のステッパー
+I0020,valuechain,E022,1985 Intel：DRAM から撤退,primary,1,撤退に至る開発と判断
+I0036,valuechain,E022,1985 Intel：DRAM から撤退,related,2,競争相手だった日本のDRAM
+I0036,valuechain,E023,1985 NEC（→エルピーダ）：DRAM 世界首位,related,1,同じ時期に伸びた日立のDRAM
+I0034,valuechain,E025,1986 Intel：80386 をセカンドソースなしで供給,primary,1,386の開発
+I0043,valuechain,E026,1987 TSMC：純粋ファウンドリとして設立,primary,1,製造だけを引き受ける会社の成り立ち
+I0037,valuechain,E027,1987 東芝（→キオクシア）：NAND フラッシュを発表,primary,1,NANDフラッシュの発明
+I0047,valuechain,E030,1990 Arm：IP ライセンス事業として独立,primary,1,低電力プロセッサの開発と独立
+I0047,valuechain,E031,1990 Apple：Acorn・VLSI と Arm を共同設立（Newton 向け）,related,1,共同設立された会社の技術
+I0036,valuechain,E034,1992 Samsung電子：DRAM 世界首位に,related,1,首位が移る前の日本のDRAM
+I0040,valuechain,E042,1998 信越化学：KrF フォトレジストに参入,related,1,フォトレジストの国産化
+I0019,valuechain,E045,1999 NEC（→エルピーダ）：DRAM を日立との合弁（エルピーダ）へ切り出す,primary,1,合弁から始まったDRAM事業
+I0017,valuechain,E054,2001 ソニー：Cell を東芝・IBM と開発し、製造まで持つ,primary,1,Cellの開発
+I0019,valuechain,E059,2003 三菱電機：DRAM をエルピーダへ譲渡,related,1,事業を集めたエルピーダのその後
+I0051,valuechain,E061,2003 住友電気工業：GaN 基板の量産を始める,related,1,GaNを電力素子に使う別の道
+I0001,valuechain,E062,2004 ソニー：CCD から CMOS へ軸足を移す,primary,1,裏面照射型CMOSの開発
+I0025,valuechain,E068,2006 ASML：液浸露光でニコンを逆転,related,1,液浸の登場で止まった157nm露光
+I0039,valuechain,E068,2006 ASML：液浸露光でニコンを逆転,related,2,競争相手だったニコンの出発点
+I0017,valuechain,E070,2006 ソニー：PS3 の GPU は NVIDIA（RSX）,related,1,同じ機器のために開発されたCell
+I0046,valuechain,E071,2006 NVIDIA：CUDA：ソフトの層を自社で持つ,primary,1,CUDAの開発
+I0047,valuechain,E081,2007 Qualcomm：Snapdragon（モデム＋アプリプロセッサ）,related,1,中核となったARMの設計
+I0027,valuechain,E081,2007 Qualcomm：Snapdragon（モデム＋アプリプロセッサ）,related,2,同じ市場を目指したインテルのAtom
+I0017,valuechain,E084,2008 ソニー：長崎の Cell ラインを東芝へ譲渡,related,1,手放したラインで作っていたCell
+I0017,valuechain,E086,2008 東芝（→キオクシア）：ソニーの長崎 Cell ラインを取得,related,1,取得したラインで作っていたCell
+I0021,valuechain,E090,2009 AMD：製造を GlobalFoundries として分離（ファブレス化）,related,1,分離した製造会社のその後
+I0050,valuechain,E091,2009 ローム：SiCrystal を買収（SiC 基板を内製）,related,1,SiC素子の開発
+I0047,valuechain,E094,2010 Apple：A4：自社設計 SoC,related,1,土台となったARMの設計
+I0041,valuechain,E099,2012 ASML：顧客3社の共同出資と Cymer 買収,primary,1,顧客が支えたEUV露光の開発
+I0019,valuechain,E100,2012 NEC（→エルピーダ）：エルピーダ破綻（翌年 Micron へ）,primary,1,エルピーダの開発と破綻
+I0002,valuechain,E101,2012 ソニー：積層型 CMOS センサ,primary,1,積層型CMOSの開発
+I0003,valuechain,E101,2012 ソニー：積層型 CMOS センサ,related,2,次の世代の接続技術
+I0027,valuechain,E102,2012 Texas Instruments：携帯向け OMAP から撤退,related,1,同じ市場から退いたインテルのAtom
+I0038,valuechain,E105,2013 SK hynix：世界初の HBM,primary,1,HBMの開発
+I0016,valuechain,E105,2013 SK hynix：世界初の HBM,related,2,別の方式の積層メモリ
+I0019,valuechain,E107,2013 Micron：エルピーダを取得（広島工場）,related,1,取得されたエルピーダの開発
+I0021,valuechain,E110,2014 IBM：半導体製造を GlobalFoundries へ譲渡,related,1,譲渡先での先端開発の中止
+I0048,valuechain,E115,2015 Intel：Altera 買収（FPGA）,related,1,書き換えられる論理回路の始まり
+I0024,valuechain,E116,2015 Google（Alphabet）：TPU を自社設計,related,1,同じ用途を目指した専用チップの中止
+I0038,valuechain,E123,2016 TSMC：InFO・CoWoS で後工程を取り込む,related,1,計算チップの隣に置くメモリ
+I0041,valuechain,E131,2017 レーザーテック：EUV 光でのマスクブランクス検査装置,related,1,検査の対象となるEUV露光
+I0010,valuechain,E134,2018 東芝（→キオクシア）：メモリ事業を分社・売却（キオクシア）,related,1,三次元NANDの開発
+I0011,valuechain,E134,2018 東芝（→キオクシア）：メモリ事業を分社・売却（キオクシア）,related,2,分社後に続いた接合技術
+I0050,valuechain,E139,2019 STMicroelectronics：Norstel 買収（SiC 基板を内製）,related,1,SiC素子の開発
+I0014,valuechain,E149,2021 Intel：NAND 事業を SK hynix に売却,related,1,残した側のメモリのその後
+I0002,valuechain,E151,2021 ソニー：JASM（TSMC 熊本）に出資し、ロジック層を外部からも,related,1,ロジック層を分けた積層構造
+I0041,valuechain,E155,2021 JSR：Inpria 買収（金属酸化物レジスト）,related,1,金属酸化物レジストを使うEUV露光
+I0050,valuechain,E157,2021 onsemi：GT Advanced Technologies を買収（SiC 結晶）,related,1,SiC素子の開発
+I0048,valuechain,E160,2022 AMD：Xilinx 買収（FPGA）,related,1,書き換えられる論理回路の始まり
+I0044,valuechain,E163,2022 Rapidus：設立（2nm ロジックの受託を目指す）,related,1,前の世代の立体構造トランジスタ
+I0041,valuechain,E164,2023 ASML：High-NA EUV の出荷開始,related,1,前の世代のEUV露光
+I0046,valuechain,E169,2023 AMD：MI300 で AI アクセラレータに参入,related,1,先行したGPU計算の環境
+I0038,valuechain,E169,2023 AMD：MI300 で AI アクセラレータに参入,related,2,隣に置く積層メモリ
+I0051,valuechain,E175,2023 Infineon：GaN Systems 買収,related,1,GaN素子の開発
+I0050,valuechain,E176,2023 三菱電機：8 インチ SiC の新工場を決定,related,1,SiC素子の開発
+I0050,valuechain,E179,2023 ローム：ソーラーフロンティアの国富工場を取得（SiC 増産）,related,1,SiC素子の開発
+I0038,valuechain,E180,2024 TSMC：CoWoS の生産能力を倍増,related,1,計算チップの隣に置くメモリ
+I0038,valuechain,E181,2024 SK hynix：NVIDIA と設計段階から HBM を共創,primary,1,量産に至るHBMの開発
+I0038,valuechain,E182,2024 Micron：HBM3E を NVIDIA に供給,related,1,先行したHBMの開発
+I0016,valuechain,E182,2024 Micron：HBM3E を NVIDIA に供給,related,2,マイクロンが以前に開発した積層メモリ
+I0024,valuechain,E189,2025 Intel：Falcon Shores を社内評価用に格下げ,related,1,先に止まったAIチップ
+I0023,valuechain,E189,2025 Intel：Falcon Shores を社内評価用に格下げ,related,2,以前のGPU開発の中止
+I0038,valuechain,E190,2025 Samsung電子：HBM 認定で SK hynix に先行を許す,related,1,先行したHBMの開発
+I0042,valuechain,E191,2025 Synopsys：Ansys 買収（シミュレーション）,related,1,会社の出発点となった論理合成
+I0051,valuechain,E204,2026 住友電気工業：窒素極性 GaN HEMT の量産技術（NEDO）,related,1,GaNを電力素子に使う開発

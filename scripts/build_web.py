@@ -35,7 +35,7 @@ def case_links(D):
     out = {}
     for r in D["relations"]:
         app = D["apps"]["apps"][r["app_id"]]
-        e = out.setdefault(r["case_id"], {"label": r["case_label"], "url": app["case_url"].format(case_id=r["case_id"]), "ids": []})
+        e = out.setdefault(r["case_id"], {"app": r["app_id"], "name": app["name"], "label": r["case_label"], "url": app["case_url"].format(case_id=r["case_id"]), "ids": []})
         e["ids"].append(r["analysis_id"])
     return out
 
@@ -134,9 +134,9 @@ def reference(s):
 
 def related(D, c):
     """同じ本編項目に対応する事例を先に、続いて同じ分野の事例。"""
-    ids = {l["case_id"] for l in c["links"]}
+    main = lambda x: {l["case_id"] for l in x["links"] if l["app_id"] == "technology"}
     pool = [x for x in D["cases"].values() if x is not c]
-    first = [x for x in pool if ids & {l["case_id"] for l in x["links"]}]
+    first = [x for x in pool if main(c) & main(x)]
     return (first + [x for x in pool if x["field"] == c["field"] and x not in first])[:4]
 
 
@@ -157,8 +157,11 @@ def detail(D, links, c):
         axes = f'<ul class="axes">{items}</ul>'
     else:
         axes = '<p class="soft">この事例の六軸はまだ評価していません。値が低いという意味ではありません。</p>'
-    here = "".join(f'<li><a href="{links[l["case_id"]]["url"]}">{esc(l["case_label"])}</a>　<span class="soft">{esc(l["reason"])}</span></li>' for l in c["links"])
-    here = f'<h2>関連する本編の項目</h2><ul class="related">{here}</ul>' if here else ""
+    here = ""
+    for app, head in (("technology", "関連する本編の項目"), ("valuechain", "バリューチェーンで見る転換点")):
+        if items := "".join(f'<li><a href="{esc(links[l["case_id"]]["url"])}">{esc(l["case_label"])}</a>　<span class="soft">{esc(l["reason"])}</span></li>'
+                            for l in c["links"] if l["app_id"] == app):
+            here += f'<h2>{head}</h2><ul class="related">{items}</ul>'
     rel = "".join(f'<li><a href="../{x["analysis_id"]}/" data-keep="{x["analysis_id"]}">{esc(x["title"])}</a>　<a href="../?compare={a},{x["analysis_id"]}" aria-label="{esc(x["short_title"])}と比較する">比較する</a></li>' for x in related(D, c))
     note = f'<dt>期間の注</dt><dd>{esc(c["period_note"])}</dd>' if c["period_note"] else ""
     body = f'''<div class="from" id="from" hidden></div>
@@ -197,7 +200,7 @@ def guide(D, links):
 
 
 def embed(D):
-    """本編のポップアップが読む JSON。連携先ごとに一つ。"""
+    """連携先（本編と EPRVALCHNview）のポップアップが読む JSON。連携先ごとに一つ。"""
     for app in D["apps"]["apps"]:
         rel, used = {}, {}
         for r in D["relations"]:

@@ -13,7 +13,7 @@
   const banner = $("#from");
   if (from) {
     const l = D.links[from];
-    banner.innerHTML = `<span>本編の「${esc(l.label)}」から開いています</span><a href="${esc(l.url)}">本編の項目に戻る</a>` +
+    banner.innerHTML = `<span>${esc(l.name)}の「${esc(l.label)}」から開いています</span><a href="${esc(l.url)}">元の項目に戻る</a>` +
       (page === "detail" ? `<a href="../?case=${from}&focus=${D.id}">一覧で関連する図を見る</a>` : "");
     banner.hidden = false;
     $$("a[data-keep]").forEach(a => { if (l.ids.includes(a.dataset.keep)) a.href += `?case=${from}`; });

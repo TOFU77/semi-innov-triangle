@@ -13,7 +13,7 @@ from pathlib import Path
 from common import ARTICLES, AXES, DATA, STAGES, STATUSES, UNMENTIONED, article, read_csv
 
 
-def check(folder=DATA, articles=ARTICLES, dashboard=None):
+def check(folder=DATA, articles=ARTICLES, dashboard=None, valuechain=None):
     err = []
     cases, scores, rels, sources = (read_csv(f"{n}.csv", folder) for n in ("cases", "scores", "relations", "sources"))
     apps = json.loads((Path(folder) / "apps.json").read_text(encoding="utf-8"))["apps"]
@@ -107,6 +107,12 @@ def check(folder=DATA, articles=ARTICLES, dashboard=None):
         for r in rels:
             if r["app_id"] == "technology" and ev.get(r["case_id"]) != r["case_label"]:
                 err.append(f"relations.csv {r['case_id']}: 本編の見出しと違う（本編: {ev.get(r['case_id'])}）")
+    if valuechain:
+        ev = {f'E{e["index"]:03d}': (e["year"], e["title"]) for c in json.loads((Path(valuechain) / "novelize/chapters.json").read_text(encoding="utf-8")) for e in c["events"]}
+        for r in rels:
+            y, t = ev.get(r["case_id"], ("", ""))
+            if r["app_id"] == "valuechain" and not (t and r["case_label"].startswith(f"{y} ") and r["case_label"].endswith(f"：{t}")):
+                err.append(f"relations.csv {r['case_id']}: 転換点の見出しと違う（EPRVALCHNview: {y} {t}）")
     return err
 
 
@@ -114,6 +120,8 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser()
     p.add_argument("--dashboard")
-    problems = check(dashboard=p.parse_args().dashboard)
+    p.add_argument("--valuechain")
+    a = p.parse_args()
+    problems = check(dashboard=a.dashboard, valuechain=a.valuechain)
     print("\n".join(problems) or "台帳に問題はありません")
     sys.exit(bool(problems))

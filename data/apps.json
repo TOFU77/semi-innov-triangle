@@ -6,6 +6,11 @@
       "name": "半導体技術ダッシュボード",
       "home": "https://tofu77.github.io/semi-tech-dashboard-draft/",
       "case_url": "https://tofu77.github.io/semi-tech-dashboard-draft/#case={case_id}"
+    },
+    "valuechain": {
+      "name": "バリューチェーン・ブロックビューワー",
+      "home": "https://tofu77.github.io/EPRVALCHNview/",
+      "case_url": "https://tofu77.github.io/EPRVALCHNview/?event={case_id}"
     }
   }
 }
