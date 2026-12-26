@@ -62,7 +62,7 @@ def html_book(D):
             for x in AXES:
                 s = c["scores"][x]
                 name = f'<td class="{GROUP_OF[x]}">{x}</td>'
-                rows += (f'<tr>{name}<td>{s["value"]} {s["level"]}</td><td>{esc(s["rationale"])}</td><td>{"、".join(s["source_ids"])}<br>確信度 {s["confidence"]}{"、暫定" if s["provisional"] == "1" else ""}</td></tr>'
+                rows += (f'<tr>{name}<td>{s["value"]} {s["level"]}</td><td>{esc(s["rationale"])}</td><td>{"、".join(s["source_ids"])}<br>確信度 {s["confidence"]}</td></tr>'
                          if s["value"] else f'<tr>{name}<td>—</td><td>未評価</td><td></td></tr>')
             basis = f'<h3>六軸の根拠</h3><table class="axis"><tbody>{rows}</tbody></table>'
         else:

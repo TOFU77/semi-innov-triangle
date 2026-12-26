@@ -114,7 +114,7 @@
         <div class="columns reasons" style="--n:${picked.length}">${picked.map(i => {
           const s = C[i].scores[a];
           return `<div class="reason"><p class="who">${esc(C[i].short)}</p>` + (s.value
-            ? `<p><b>${s.value} ${s.level}</b>　<span class="meta">確信度 ${s.confidence}${s.provisional ? "、暫定" : ""}</span></p><p>${esc(s.rationale)}</p><p class="meta">${s.sources.map(source).join("")}</p>`
+            ? `<p><b>${s.value} ${s.level}</b>　<span class="meta">確信度 ${s.confidence}</span></p><p>${esc(s.rationale)}</p><p class="meta">${s.sources.map(source).join("")}</p>`
             : `<p class="soft">未評価</p>`) + "</div>";
         }).join("")}</div></details>`).join("");
     box.dataset.ready = "1";
