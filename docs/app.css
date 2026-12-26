@@ -1,0 +1,117 @@
+/* 半導体技術ダッシュボードと同じ暗い地色。三色は図の三領域だけに使う。 */
+:root{color-scheme:dark;--ground:#1e1610;--raised:#2a221b;--line:#4a3d31;--text:#f3ede3;--soft:#c0b5a5;--mark:#fcce8d;
+  --Art:#ff9a5c;--Craft:#62c4aa;--Science:#9db4f2}
+*{box-sizing:border-box}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--ground);color:var(--text);font:16px/1.8 "Noto Sans JP","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif}
+a{color:var(--mark);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--mark);outline-offset:3px}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1,h2,h3,.period,.lead p{word-break:auto-phrase}
+[hidden]{display:none!important}
+button,select{font:inherit;font-size:14px;color:var(--text);background:var(--raised);border:1px solid var(--line);border-radius:6px;padding:6px 10px;min-height:38px;cursor:pointer}
+button:hover:not(:disabled),select:hover{border-color:var(--soft)}
+button:disabled{opacity:.45;cursor:default}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;z-index:9;background:var(--ground);padding:6px}
+main,header.site,footer.site{max-width:1320px;margin:auto;padding-inline:clamp(16px,4vw,48px)}
+header.site{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;padding-block:18px}
+header.site .name{color:var(--text);font-weight:700;text-decoration:none;margin-right:auto}
+header.site nav{display:flex;gap:20px;font-size:14px}
+header.site nav a{color:var(--soft);text-decoration:none;padding:6px 0}
+header.site nav a:hover,header.site nav a[aria-current]{color:var(--text);text-decoration:underline}
+footer.site{margin-top:72px;padding-block:20px 90px;border-top:1px solid var(--line);color:var(--soft);font-size:13px}
+footer.site p{margin:4px 0}
+.soft{color:var(--soft)}
+.tri{display:block;width:100%;height:auto}
+.Art{color:var(--Art)}.Craft{color:var(--Craft)}.Science{color:var(--Science)}
+
+/* 一覧 */
+.lead{display:grid;grid-template-columns:1fr auto;gap:8px 48px;align-items:end;margin:24px 0 28px}
+.lead h1{font-size:clamp(25px,3.6vw,40px);margin:0}
+.lead p{margin:0;max-width:44em;color:var(--soft);grid-column:1}
+.key{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0;padding:0;list-style:none;font-size:14px;grid-column:1/-1}
+.key b{margin-right:.5em}.key span{color:var(--soft)}
+.from{border-left:4px solid var(--mark);background:var(--raised);padding:10px 16px;margin:0 0 20px;display:flex;flex-wrap:wrap;gap:4px 24px}
+.controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;border-block:1px solid var(--line);padding:14px 0;margin-bottom:8px}
+.controls label{display:grid;font-size:12px;color:var(--soft);gap:2px}
+.controls .sort{margin-left:auto}
+.count{font-size:14px;color:var(--soft);margin:10px 0 0}
+.lineup{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:44px 32px;margin-top:20px}
+.case{display:flex;flex-direction:column;min-width:0;position:relative}
+.case .org{font-size:13px;color:var(--soft);display:flex;justify-content:space-between;gap:10px}
+.case h2{font-size:18px;margin:2px 0 10px}
+.case h2 a{color:inherit;text-decoration:none}.case h2 a:hover{text-decoration:underline}
+.case .period{font-size:14px;margin:12px 0 4px;line-height:1.6}
+.case .summary{font-size:14px;line-height:1.75;color:var(--soft);margin:0 0 12px}
+.case .pick{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:14px;min-height:36px;cursor:pointer;width:fit-content}
+input[type=checkbox]{accent-color:var(--mark);width:18px;height:18px;margin:0}
+.pending{font-size:12px;border:1px dashed var(--soft);border-radius:4px;padding:0 7px;color:var(--soft);white-space:nowrap}
+.case.linked::before{content:"";position:absolute;inset:-14px;border:1px solid var(--mark);border-radius:8px;pointer-events:none}
+.case.focus::before{border-width:3px}
+.tray{position:fixed;inset:auto 0 0;background:var(--raised);border-top:1px solid var(--line);padding:10px clamp(16px,4vw,48px);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;z-index:5}
+.tray p{margin:0 auto 0 0;font-size:14px}
+.primary{background:var(--mark);color:#1e1610;border-color:var(--mark);font-weight:700}
+
+/* 比較 */
+.compare{margin-top:64px;border-top:1px solid var(--line);padding-top:20px}
+.columns{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:20px 28px}
+.columns h3{font-size:17px;margin:0 0 10px}
+.columns>div{min-width:0}
+.compare .period{font-size:14px;margin:8px 0 0}
+.compare details{border-top:1px solid var(--line)}
+.compare summary{cursor:pointer;padding:12px 0;display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline}
+.compare summary::before{content:"+";width:1em;color:var(--soft)}
+.compare details[open] summary::before{content:"−"}
+.compare summary b{min-width:6em}
+.compare .who{font-weight:700;font-size:14px;margin:0}
+.reason{padding-bottom:18px;font-size:15px}
+.reason p{margin:0 0 6px}
+.meta{font-size:13px;color:var(--soft)}
+.meta a{margin-right:.8em}
+
+/* 個別解説 */
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,440px);gap:0 64px;align-items:start}
+.detail .top{grid-column:1/-1;margin:8px 0 28px}
+.detail h1{font-size:clamp(25px,3.4vw,38px);margin:0 0 6px}
+.detail .top p{margin:0;color:var(--soft)}
+.fig{grid-column:2;grid-row:2;position:sticky;top:20px}
+.fig dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:14px;margin:18px 0 0;line-height:1.6}
+.fig dt{color:var(--soft)}.fig dd{margin:0}
+.text{grid-column:1;grid-row:2;min-width:0}
+.text>*{max-width:42em}
+.text h2{font-size:23px;margin:48px 0 10px}.text>h2:first-child{margin-top:0}
+.text h3{font-size:17px;margin:30px 0 6px}
+.text p{margin:0 0 1em}
+.table{overflow-x:auto;margin:0 0 1.2em}
+table{border-collapse:collapse;font-size:14px;width:100%;line-height:1.6}
+th,td{border-bottom:1px solid var(--line);padding:8px 14px 8px 0;text-align:left;vertical-align:top}
+th{color:var(--soft);font-weight:500}
+.column{background:var(--raised);padding:18px 22px;border-radius:8px;margin:28px 0;font-size:15px}
+.column p:last-child{margin:0}
+.axes{list-style:none;padding:0;margin:0}
+.axes li{border-top:1px solid var(--line);padding:14px 0;font-size:15px}
+.axes h3{margin:0 0 4px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.axes h3 small{font-size:13px;font-weight:400;color:var(--soft)}
+.axes p{margin:0 0 4px}
+.refs{padding-left:0;list-style:none;font-size:14px}
+.refs li{padding:5px 0 5px 4.2em;text-indent:-4.2em;overflow-wrap:anywhere}
+.refs .no{display:inline-block;width:4.2em;text-indent:0;color:var(--soft)}
+.refs li:target{background:var(--raised)}
+.related{list-style:none;padding:0}
+.guide{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,420px);gap:0 64px}
+.guide .text{grid-row:1}
+.guide .fig{grid-row:1}
+
+@media (max-width:900px){
+  .detail,.guide{grid-template-columns:minmax(0,1fr)}
+  .fig,.text,.guide .text,.guide .fig{grid-column:1;grid-row:auto;position:static}
+  .fig{margin-bottom:36px}.fig .tri{max-width:440px;margin:auto}
+}
+@media (max-width:700px){
+  .controls{display:grid;grid-template-columns:1fr 1fr}.controls .sort{margin:0}
+  .controls select{width:100%}
+  .columns.charts{grid-template-columns:repeat(min(var(--n),2),minmax(0,1fr));gap:20px 12px}
+  .columns.reasons{grid-template-columns:1fr}
+  .columns h3{font-size:15px}
+}
+@media (min-width:701px){.reasons .who{display:none}}

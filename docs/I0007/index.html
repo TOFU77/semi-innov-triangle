@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>イベントベースビジョンセンサー EVS｜技術創出事例分析</title>
+<meta name="description" content="明るさの変化が閾値を超えた画素だけが、位置・時刻・変化の方向を出力する。Propheseeの検出技術と、ソニーの裏面照射・積層技術を組み合わせた。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath d='M0 0L-5-8.7H5Z' fill='%23ff9a5c'/%3E%3Cpath d='M0 0L10 0L5 8.7Z' fill='%239db4f2'/%3E%3Cpath d='M0 0L-10 0L-5 8.7Z' fill='%2362c4aa'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../app.css">
+</head>
+<body data-page="detail">
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site">
+  <a class="name" href="../">技術創出事例分析</a>
+  <nav aria-label="サイト内">
+    <a href="../" data-nav="lineup">全事例</a>
+    <a href="../guide/" data-nav="guide">図の読み方</a>
+    <a href="../book.pdf">通読版PDF</a>
+  </nav>
+</header>
+<main id="main">
+<div class="from" id="from" hidden></div>
+<article class="detail">
+<div class="top"><h1>イベントベースビジョンセンサー EVS</h1><p>I0007　ソニー・Prophesee</p></div>
+<div class="fig"><svg class="tri" xmlns="http://www.w3.org/2000/svg" viewBox="-352 -276 704 552" role="img" aria-label="EVS。新技術着想 未評価、実用牽引 未評価、組織動員 未評価、計数管理 未評価、順次解決 未評価、関係者協力 未評価。期間 未確認" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif" font-weight="700"><path d="M-22.4 -38.8L-112.0 -194.0" stroke="#ff9a5c" stroke-width="2.5" fill="none" opacity=".5"/><circle cx="-22.4" cy="-38.8" r="4" fill="#ff9a5c" opacity=".5"/><circle cx="-44.8" cy="-77.6" r="4" fill="#ff9a5c" opacity=".5"/><circle cx="-67.2" cy="-116.4" r="4" fill="#ff9a5c" opacity=".5"/><circle cx="-89.6" cy="-155.2" r="4" fill="#ff9a5c" opacity=".5"/><circle cx="-112.0" cy="-194.0" r="4" fill="#ff9a5c" opacity=".5"/><path d="M22.4 -38.8L112.0 -194.0" stroke="#ff9a5c" stroke-width="2.5" fill="none" opacity=".5"/><circle cx="22.4" cy="-38.8" r="4" fill="#ff9a5c" opacity=".5"/><circle cx="44.8" cy="-77.6" r="4" fill="#ff9a5c" opacity=".5"/><circle cx="67.2" cy="-116.4" r="4" fill="#ff9a5c" opacity=".5"/><circle cx="89.6" cy="-155.2" r="4" fill="#ff9a5c" opacity=".5"/><circle cx="112.0" cy="-194.0" r="4" fill="#ff9a5c" opacity=".5"/><path d="M44.8 0L224.0 0" stroke="#9db4f2" stroke-width="2.5" fill="none" opacity=".5"/><circle cx="44.8" cy="0" r="4" fill="#9db4f2" opacity=".5"/><circle cx="89.6" cy="0" r="4" fill="#9db4f2" opacity=".5"/><circle cx="134.4" cy="0" r="4" fill="#9db4f2" opacity=".5"/><circle cx="179.2" cy="0" r="4" fill="#9db4f2" opacity=".5"/><circle cx="224.0" cy="0" r="4" fill="#9db4f2" opacity=".5"/><path d="M22.4 38.8L112.0 194.0" stroke="#9db4f2" stroke-width="2.5" fill="none" opacity=".5"/><circle cx="22.4" cy="38.8" r="4" fill="#9db4f2" opacity=".5"/><circle cx="44.8" cy="77.6" r="4" fill="#9db4f2" opacity=".5"/><circle cx="67.2" cy="116.4" r="4" fill="#9db4f2" opacity=".5"/><circle cx="89.6" cy="155.2" r="4" fill="#9db4f2" opacity=".5"/><circle cx="112.0" cy="194.0" r="4" fill="#9db4f2" opacity=".5"/><path d="M-22.4 38.8L-112.0 194.0" stroke="#62c4aa" stroke-width="2.5" fill="none" opacity=".5"/><circle cx="-22.4" cy="38.8" r="4" fill="#62c4aa" opacity=".5"/><circle cx="-44.8" cy="77.6" r="4" fill="#62c4aa" opacity=".5"/><circle cx="-67.2" cy="116.4" r="4" fill="#62c4aa" opacity=".5"/><circle cx="-89.6" cy="155.2" r="4" fill="#62c4aa" opacity=".5"/><circle cx="-112.0" cy="194.0" r="4" fill="#62c4aa" opacity=".5"/><path d="M-44.8 0L-224.0 0" stroke="#62c4aa" stroke-width="2.5" fill="none" opacity=".5"/><circle cx="-44.8" cy="0" r="4" fill="#62c4aa" opacity=".5"/><circle cx="-89.6" cy="0" r="4" fill="#62c4aa" opacity=".5"/><circle cx="-134.4" cy="0" r="4" fill="#62c4aa" opacity=".5"/><circle cx="-179.2" cy="0" r="4" fill="#62c4aa" opacity=".5"/><circle cx="-224.0" cy="0" r="4" fill="#62c4aa" opacity=".5"/><circle cx="0" cy="0" r="42" fill="#f3ede3"/><text x="0" y="11" text-anchor="middle" font-size="31" fill="#1e1610">—</text><text x="-134" y="-236" text-anchor="middle" font-size="35" fill="#ff9a5c">新技術着想 –</text><text x="134" y="-236" text-anchor="middle" font-size="35" fill="#ff9a5c">実用牽引 –</text><text x="246" y="12" text-anchor="start" font-size="35" fill="#9db4f2"><tspan x="246" y="-9">組織</tspan><tspan x="246" y="33">動員 –</tspan></text><text x="134" y="262" text-anchor="middle" font-size="35" fill="#9db4f2">計数管理 –</text><text x="-134" y="262" text-anchor="middle" font-size="35" fill="#62c4aa">順次解決 –</text><text x="-246" y="12" text-anchor="end" font-size="35" fill="#62c4aa"><tspan x="-246" y="-9">関係者</tspan><tspan x="-246" y="33">協力 –</tspan></text></svg><dl><dt>期間</dt><dd>2020年 共同発表</dd><dt>期間の注</dt><dd>着手時期は未確認</dd>
+<dt>技術の変化</dt><dd>変化の非同期検出</dd><dt>用途の変化</dt><dd>動きの時間分解能と出力帯域</dd>
+<dt>到達段階</dt><dd>研究・技術発表</dd><dt>継続状況</dt><dd>未確認（2026-12-26時点）</dd></dl></div>
+<div class="text"><h2>技術の変化</h2><p>通常の動画センサーが一定周期で画面全体を読み出すのに対し、EVSは明るさの変化が閾値を超えた画素から、位置、時刻、変化の方向を出力する。一つの変化に対応する記録をイベントと呼ぶ。</p>
+<h3>動体の時間分解能と出力データ量</h3>
+<p>静止した背景の前で羽根が回転すると、羽根の縁が通過する位置で明るさが変わり、イベントが発生する。時刻を画素ごとに記録するため、通常の動画では連続する二つのフレームの間に生じる動きも追跡できる。</p>
+<p>静止した背景からの出力は少なくなる一方、照明が一斉に変化すると、多数の画素が同時期に反応する。必要な転送帯域は、画素数に加えて、被写体や照明によって決まるイベントの発生頻度にも左右される。</p>
+<h2>開発を動かした力</h2><h3>イベント検出回路と積層技術</h3>
+<p>Propheseeが開発してきたイベント検出技術と、ソニーの裏面照射・積層技術を組み合わせた。受光部と信号処理回路を上下に配置することで、光を受ける面積を確保しつつ、画素ごとに変化を検出する回路を組み込んだ。2020年の共同発表では、画素ピッチ4.86µm、1280×720画素のセンサーが報告された。</p>
+<h2>六軸の根拠</h2><p class="soft">この事例の六軸はまだ評価していません。値が低いという意味ではありません。</p>
+<aside class="column"><p><strong>技術経営　｜　出力形式の変更が後段の設計に及ぼす影響</strong></p>
+<p>既存の動画処理系は、一枚の画像を処理単位とする。イベントをそのまま扱うには、後段でも画素ごとに異なる時刻を処理する必要がある。検出原理とデータの受け渡し方が同時に変わるため、フレーム方式を基準に撮像システム全体で比較すると、ヘンダーソンとクラークのラディカル型に近い。これは技術構成に関する分類である。</p></aside>
+<h2>出典</h2><ul class="refs"><li id="S0020"><span class="no">S0020</span><a href="https://www.sony.com/ja/SonyInfo/News/Press/202002/20-0219/" rel="noopener">ソニー・Prophesee共同発表</a>　ソニー、2020-02</li><li id="S0021"><span class="no">S0021</span><a href="https://www.ite.or.jp/ken/paper/20200327XA8d/" rel="noopener">共同技術報告</a>　映像情報メディア学会</li></ul>
+<h2>関連事例</h2><ul class="related"><li><a href="../I0005/" data-keep="I0005">車載HDRとLEDフリッカー対策 IMX390CQV</a>　<a href="../?compare=I0007,I0005" aria-label="車載用IMX390CQVと比較する">比較する</a></li><li><a href="../I0006/" data-keep="I0006">裏面照射型ToFセンサー DepthSense</a>　<a href="../?compare=I0007,I0006" aria-label="裏面照射型ToFと比較する">比較する</a></li><li><a href="../I0008/" data-keep="I0008">AI内蔵イメージセンサー IMX500・IMX501</a>　<a href="../?compare=I0007,I0008" aria-label="IMX500・IMX501と比較する">比較する</a></li><li><a href="../I0009/" data-keep="I0009">偏光イメージセンサー</a>　<a href="../?compare=I0007,I0009" aria-label="偏光イメージセンサーと比較する">比較する</a></li></ul></div>
+</article>
+</main>
+<footer class="site">
+  <p>六軸は、開発を動かした力を事例ごとに読み取った独自の整理です。個人の能力や企業の順位を示すものではありません。</p>
+  <p><a href="https://tofu77.github.io/semi-tech-dashboard-draft/">半導体技術ダッシュボード</a></p>
+</footer>
+<script type="application/json" id="data">{"id":"I0007","links":{"C15":{"label":"NANDフラッシュ","url":"https://tofu77.github.io/semi-tech-dashboard-draft/#case=C15","ids":["I0010"]},"C16":{"label":"CCD→CMOS、裏面照射","url":"https://tofu77.github.io/semi-tech-dashboard-draft/#case=C16","ids":["I0001","I0002"]},"C20":{"label":"3D NAND・HBM","url":"https://tofu77.github.io/semi-tech-dashboard-draft/#case=C20","ids":["I0010","I0011"]},"C23":{"label":"車載CMOSセンサ、積層","url":"https://tofu77.github.io/semi-tech-dashboard-draft/#case=C23","ids":["I0005","I0002"]},"C24":{"label":"ハイブリッドボンディング量産（伏流）","url":"https://tofu77.github.io/semi-tech-dashboard-draft/#case=C24","ids":["I0003","I0011"]}}}</script>
+<script src="../app.js"></script>
+</body>
+</html>

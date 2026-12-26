@@ -1,0 +1,6 @@
+build/
+__pycache__/
+*.pyc
+# 編集用の原稿・調査資料（非公開のDriveへのリンクを含む）
+draft-reference/
+.claude/

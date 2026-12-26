@@ -1,0 +1,50 @@
+# 技術創出事例分析（semi-innov-triangle）
+
+半導体の開発事例を、六軸・三つの三角形の図で読み比べるサイトです。[半導体技術ダッシュボード](https://github.com/TOFU77/semi-tech-dashboard-draft)の事例ポップアップにも図を渡します。
+
+公開先（GitHub Pages、`main` の `docs/`）：https://tofu77.github.io/semi-innov-triangle/
+
+## URL
+
+| パス | 用途 |
+|---|---|
+| `/` | 全事例の一覧。絞り込み、並べ替え、2〜4件の比較 |
+| `/?compare=I0001,I0011` | 選んだ事例の比較を再現 |
+| `/?case=C16&focus=I0001` | 本編 C16 の関連図を強調（`focus` は見ていた図） |
+| `/I0001/`、`/I0001/?case=C16` | 個別解説。`case` があれば本編の項目へ戻るリンクを出す |
+| `/guide/` | 図の読み方、分類と文献、調査上の留保 |
+| `/book.pdf` | 通読版（A4縦、一件を見開き二ページ） |
+| `/embed/technology.json` | 本編のポップアップが読む図と対応表 |
+
+## 作り直し
+
+```
+python scripts/validate.py --dashboard ../semi-tech-dashboard-draft   # 検査（本編の事例番号・見出しとも照合）
+python scripts/build_web.py     # 一覧、個別解説、embed
+python scripts/build_pdf.py     # 通読版PDF（playwright と Chromium が必要）
+python -m unittest discover tests
+python -m http.server 8765 -d docs   # 手元で見る
+```
+
+PDF 以外は Python 3.11 以上の標準ライブラリだけで動きます。`docs/` は生成物なので直接編集しません。
+
+## 原稿と台帳
+
+| 場所 | 内容 |
+|---|---|
+| `data/cases.csv` | 番号、題名、企業、分野、起点と終点、到達段階、継続状況、基準日、掲載順、要約 |
+| `data/scores.csv` | 事例と軸ごとに、値、根拠、出典番号、確信度、暫定フラグ |
+| `data/relations.csv` | 本編の項目との対応。`primary`（最初に表示）か `related` |
+| `data/sources.csv` | 出典。`date` は資料か URL から分かるものだけ |
+| `data/apps.json` | 公開URLと連携先 |
+| `articles/I0001.md` ほか | 記事。「## 技術の変化」「## 開発を動かした力」の二部と、引用記法のコラム |
+
+- 番号は登録順。年代の古い事例を足すときも次の空き番号を使い、欠番は再利用しない。並び順は `display_order` で変える。
+- 六軸は 新技術着想・実用牽引（Art）、組織動員・計数管理（Science）、順次解決・関係者協力（Craft）。値は軸名で割り当てる。
+- 資料が足りない軸は値を空欄にする。図はその三角形を塗らず、平均も出さない。低い点で埋めない。
+- 値を入れる軸には、根拠、出典番号、確信度（高・中・低）、暫定（1）か確定（0）かを必ず付ける。
+- 編集用 Drive のリンクは出典に使わない（検査で止まる）。
+
+## 本編との連携
+
+本編は、事例ポップアップを開いたときに `embed/technology.json` を読み、対応する図をノベライズへのリンクの下に表示します。対応や評価を変えたときは、このリポジトリを更新するだけで本編にも反映されます。JSON が読めないとき、対応がないときは、本編は元の記事だけを表示します。JSON の形を変えるときは `schema` の番号を上げ、本編側も合わせて直してください。

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRAM内蔵3層積層型CMOSイメージセンサー｜技術創出事例分析</title>
+<meta name="description" content="画素とロジックの間にDRAMを置き、高速に読み出したデータを一時保存。画素の読み出しと端末への転送の速度差を吸収し、動体の歪みを減らした。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath d='M0 0L-5-8.7H5Z' fill='%23ff9a5c'/%3E%3Cpath d='M0 0L10 0L5 8.7Z' fill='%239db4f2'/%3E%3Cpath d='M0 0L-10 0L-5 8.7Z' fill='%2362c4aa'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../app.css">
+</head>
+<body data-page="detail">
+<a class="skip" href="#main">本文へ移動</a>
+<header class="site">
+  <a class="name" href="../">技術創出事例分析</a>
+  <nav aria-label="サイト内">
+    <a href="../" data-nav="lineup">全事例</a>
+    <a href="../guide/" data-nav="guide">図の読み方</a>
+    <a href="../book.pdf">通読版PDF</a>
+  </nav>
+</header>
+<main id="main">
+<div class="from" id="from" hidden></div>
+<article class="detail">
+<div class="top"><h1>DRAM内蔵3層積層型CMOSイメージセンサー</h1><p>I0004　ソニー</p></div>
+<div class="fig"><svg class="tri" xmlns="http://www.w3.org/2000/svg" viewBox="-352 -276 704 552" role="img" aria-label="DRAM内蔵3層積層型。新技術着想 未評価、実用牽引 未評価、組織動員 未評価、計数管理 未評価、順次解決 未評価、関係者協力 未評価。期間 未確認" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif" font-weight="700"><path d="M-22.4 -38.8L-112.0 -194.0" stroke="#ff9a5c" stroke-width="2.5" fill="none" opacity=".5"/><circle cx="-22.4" cy="-38.8" r="4" fill="#ff9a5c" opacity=".5"/><circle cx="-44.8" cy="-77.6" r="4" fill="#ff9a5c" opacity=".5"/><circle cx="-67.2" cy="-116.4" r="4" fill="#ff9a5c" opacity=".5"/><circle cx="-89.6" cy="-155.2" r="4" fill="#ff9a5c" opacity=".5"/><circle cx="-112.0" cy="-194.0" r="4" fill="#ff9a5c" opacity=".5"/><path d="M22.4 -38.8L112.0 -194.0" stroke="#ff9a5c" stroke-width="2.5" fill="none" opacity=".5"/><circle cx="22.4" cy="-38.8" r="4" fill="#ff9a5c" opacity=".5"/><circle cx="44.8" cy="-77.6" r="4" fill="#ff9a5c" opacity=".5"/><circle cx="67.2" cy="-116.4" r="4" fill="#ff9a5c" opacity=".5"/><circle cx="89.6" cy="-155.2" r="4" fill="#ff9a5c" opacity=".5"/><circle cx="112.0" cy="-194.0" r="4" fill="#ff9a5c" opacity=".5"/><path d="M44.8 0L224.0 0" stroke="#9db4f2" stroke-width="2.5" fill="none" opacity=".5"/><circle cx="44.8" cy="0" r="4" fill="#9db4f2" opacity=".5"/><circle cx="89.6" cy="0" r="4" fill="#9db4f2" opacity=".5"/><circle cx="134.4" cy="0" r="4" fill="#9db4f2" opacity=".5"/><circle cx="179.2" cy="0" r="4" fill="#9db4f2" opacity=".5"/><circle cx="224.0" cy="0" r="4" fill="#9db4f2" opacity=".5"/><path d="M22.4 38.8L112.0 194.0" stroke="#9db4f2" stroke-width="2.5" fill="none" opacity=".5"/><circle cx="22.4" cy="38.8" r="4" fill="#9db4f2" opacity=".5"/><circle cx="44.8" cy="77.6" r="4" fill="#9db4f2" opacity=".5"/><circle cx="67.2" cy="116.4" r="4" fill="#9db4f2" opacity=".5"/><circle cx="89.6" cy="155.2" r="4" fill="#9db4f2" opacity=".5"/><circle cx="112.0" cy="194.0" r="4" fill="#9db4f2" opacity=".5"/><path d="M-22.4 38.8L-112.0 194.0" stroke="#62c4aa" stroke-width="2.5" fill="none" opacity=".5"/><circle cx="-22.4" cy="38.8" r="4" fill="#62c4aa" opacity=".5"/><circle cx="-44.8" cy="77.6" r="4" fill="#62c4aa" opacity=".5"/><circle cx="-67.2" cy="116.4" r="4" fill="#62c4aa" opacity=".5"/><circle cx="-89.6" cy="155.2" r="4" fill="#62c4aa" opacity=".5"/><circle cx="-112.0" cy="194.0" r="4" fill="#62c4aa" opacity=".5"/><path d="M-44.8 0L-224.0 0" stroke="#62c4aa" stroke-width="2.5" fill="none" opacity=".5"/><circle cx="-44.8" cy="0" r="4" fill="#62c4aa" opacity=".5"/><circle cx="-89.6" cy="0" r="4" fill="#62c4aa" opacity=".5"/><circle cx="-134.4" cy="0" r="4" fill="#62c4aa" opacity=".5"/><circle cx="-179.2" cy="0" r="4" fill="#62c4aa" opacity=".5"/><circle cx="-224.0" cy="0" r="4" fill="#62c4aa" opacity=".5"/><circle cx="0" cy="0" r="42" fill="#f3ede3"/><text x="0" y="11" text-anchor="middle" font-size="31" fill="#1e1610">—</text><text x="-134" y="-236" text-anchor="middle" font-size="35" fill="#ff9a5c">新技術着想 –</text><text x="134" y="-236" text-anchor="middle" font-size="35" fill="#ff9a5c">実用牽引 –</text><text x="246" y="12" text-anchor="start" font-size="35" fill="#9db4f2"><tspan x="246" y="-9">組織</tspan><tspan x="246" y="33">動員 –</tspan></text><text x="134" y="262" text-anchor="middle" font-size="35" fill="#9db4f2">計数管理 –</text><text x="-134" y="262" text-anchor="middle" font-size="35" fill="#62c4aa">順次解決 –</text><text x="-246" y="12" text-anchor="end" font-size="35" fill="#62c4aa"><tspan x="-246" y="-9">関係者</tspan><tspan x="-246" y="33">協力 –</tspan></text></svg><dl><dt>期間</dt><dd>2017年 発表</dd><dt>期間の注</dt><dd>着手時期は未確認</dd>
+<dt>技術の変化</dt><dd>読み出しと転送の分離</dd><dt>用途の変化</dt><dd>動体歪みの低減、短時間の高速撮影</dd>
+<dt>到達段階</dt><dd>製品発表</dd><dt>継続状況</dt><dd>未確認（2026-12-26時点）</dd></dl></div>
+<div class="text"><h2>技術の変化</h2><p>ローリングシャッター方式では、画面の行ごとに露光の時刻がずれる。動きの速い被写体ほど、画像の上端と下端とで位置の差が大きくなり、形状が歪んで写る。ソニーは画素の読み出しを高速化するとともに、外部に転送するまでのデータをセンサー内に一時保存する構造を採用した。</p>
+<h3>A/D変換の並列化とDRAMの追加</h3>
+<p>列ごとの信号をデジタル値に変換する回路を2段から4段に増やし、約1930万画素を約120分の1秒で読み出した。画面上端から下端までの時間差が短くなり、動体の歪みが軽減された。</p>
+<p>一方、読み出したデータを同じ速度で送り続けるには、端末側にも高い転送性能が必要になる。画素とロジックの間に設けたDRAMは、この速度差を吸収する。高速撮影中のデータを蓄え、端末が受け取れる速度で順次送り出す。フルHDで最大毎秒1000コマの撮影は、この一時記憶容量の範囲で行う。</p>
+<h2>開発を動かした力</h2><h3>積層技術とメモリ設計の接点</h3>
+<p>三層型の技術報告で筆頭著者を務めた春田勉は、従来の積層型に関する2014年の報告にも参加した。梅林はDRAMとゲーム機向けのDRAM内蔵LSIの開発を経験し、二層型に続いて三層型の製品化に携わった。</p>
+<h2>六軸の根拠</h2><p class="soft">この事例の六軸はまだ評価していません。値が低いという意味ではありません。</p>
+<aside class="column"><p><strong>技術経営　｜　時間的な制約を分離する構成変更</strong></p>
+<p>三層化では、DRAMの追加によって、画素の読み出し速度と端末への転送速度を独立に設定できる時間が生まれた。連続撮影時間には記憶容量と転送速度が影響する。既知の部品を追加した場合でも、前後の回路に要求される動作条件が変われば、システムの構成に関わる革新となる。</p></aside>
+<h2>出典</h2><ul class="refs"><li id="S0011"><span class="no">S0011</span><a href="https://www.sony.com/ja/SonyInfo/News/Press/201702/17-013/" rel="noopener">ソニー発表・断面図</a>　ソニー、2017-02</li><li id="S0012"><span class="no">S0012</span><a href="https://ndlsearch.ndl.go.jp/books/R000000004-I028108098" rel="noopener">春田らの技術報告書誌</a>　国立国会図書館</li><li id="S0013"><span class="no">S0013</span><a href="https://corp.linkers.net/news/13216/" rel="noopener">梅林の開発経歴</a>　リンカーズ</li></ul>
+<h2>関連事例</h2><ul class="related"><li><a href="../I0002/" data-keep="I0002">積層型CMOSイメージセンサー Exmor RS</a>　<a href="../?compare=I0004,I0002" aria-label="積層型CMOSと比較する">比較する</a></li><li><a href="../I0003/" data-keep="I0003">Cu-Cu接続</a>　<a href="../?compare=I0004,I0003" aria-label="Cu-Cu接続と比較する">比較する</a></li><li><a href="../I0011/" data-keep="I0011">CBA（CMOS directly Bonded to Array）</a>　<a href="../?compare=I0004,I0011" aria-label="CBAと比較する">比較する</a></li></ul></div>
+</article>
+</main>
+<footer class="site">
+  <p>六軸は、開発を動かした力を事例ごとに読み取った独自の整理です。個人の能力や企業の順位を示すものではありません。</p>
+  <p><a href="https://tofu77.github.io/semi-tech-dashboard-draft/">半導体技術ダッシュボード</a></p>
+</footer>
+<script type="application/json" id="data">{"id":"I0004","links":{"C15":{"label":"NANDフラッシュ","url":"https://tofu77.github.io/semi-tech-dashboard-draft/#case=C15","ids":["I0010"]},"C16":{"label":"CCD→CMOS、裏面照射","url":"https://tofu77.github.io/semi-tech-dashboard-draft/#case=C16","ids":["I0001","I0002"]},"C20":{"label":"3D NAND・HBM","url":"https://tofu77.github.io/semi-tech-dashboard-draft/#case=C20","ids":["I0010","I0011"]},"C23":{"label":"車載CMOSセンサ、積層","url":"https://tofu77.github.io/semi-tech-dashboard-draft/#case=C23","ids":["I0005","I0002"]},"C24":{"label":"ハイブリッドボンディング量産（伏流）","url":"https://tofu77.github.io/semi-tech-dashboard-draft/#case=C24","ids":["I0003","I0011"]}}}</script>
+<script src="../app.js"></script>
+</body>
+</html>
