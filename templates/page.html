@@ -5,12 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{title}}</title>
 <meta name="description" content="{{description}}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath d='M0 0L-5-8.7H5Z' fill='%23ff9a5c'/%3E%3Cpath d='M0 0L10 0L5 8.7Z' fill='%239db4f2'/%3E%3Cpath d='M0 0L-10 0L-5 8.7Z' fill='%2362c4aa'/%3E%3C/svg%3E">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1e1610">
+<link rel="icon" type="image/png" sizes="32x32" href="{{root}}assets/favicon-32.png">
+<link rel="apple-touch-icon" href="{{root}}assets/apple-touch-icon.png">
 <link rel="stylesheet" href="{{root}}app.css">
 </head>
 <body data-page="{{page}}">
 <a class="skip" href="#main">本文へ移動</a>
 <header class="site">
+  <button type="button" id="paneOpen" aria-controls="pane" aria-expanded="false">探す</button>
   <a class="name" href="{{root}}">技術創出事例分析</a>
   <nav aria-label="サイト内">
     <a href="{{root}}" data-nav="lineup">全事例</a>
@@ -18,13 +22,23 @@
     <a href="{{root}}book.pdf">通読版PDF</a>
   </nav>
 </header>
+<div class="shell">
+<aside class="pane" id="pane" aria-label="事例を探す">
+  <button type="button" id="paneClose" aria-label="閉じる">×</button>
+{{pane}}
+  <div class="mascot"><a href="{{dashboard}}" target="_blank" rel="noopener" title="シーズ・アプリ俯瞰ダッシュボードを新しいタブで開く"><img alt="マスコット（シーズ・アプリ俯瞰ダッシュボードへ）" src="{{root}}assets/mascot.webp" width="120" height="120" loading="lazy"></a><div class="copy">© 2026 福田徹 · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ja" target="_blank" rel="license noopener noreferrer">CC BY-NC 4.0</a></div><div class="copy2">オリジナルの解説・図表・データに適用（第三者の権利を除く）。企業名・製品名は各社の商標です。出来事の解釈は資料に基づく試案です。</div></div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<div class="body">
 <main id="main">
 {{body}}
 </main>
 <footer class="site">
   <p>六軸は、開発を動かした力を事例ごとに読み取った独自の整理です。個人の能力や企業の順位を示すものではありません。</p>
-  <p><a href="{{dashboard}}">半導体技術ダッシュボード</a></p>
+  <p><a href="{{dashboard}}">半導体技術ダッシュボード</a>　© 2026 福田徹</p>
 </footer>
+</div>
+</div>
 <script type="application/json" id="data">{{data}}</script>
 <script src="{{root}}app.js"></script>
 </body>

@@ -7,6 +7,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import build_web
 import validate
 from common import AXES, DATA, inline, load, values
 from render_chart import chart, point, svg
@@ -71,6 +72,16 @@ class Chart(unittest.TestCase):
 
     def test_doi_with_parentheses(self):
         self.assertIn('href="https://doi.org/10.1016/0048-7333(85)90021-6"', inline("[原著](https://doi.org/10.1016/0048-7333(85)90021-6)"))
+
+
+class Pane(unittest.TestCase):
+    def test_index_lists_every_case_once(self):
+        D = load()
+        c = D["cases"]["I0046"]
+        s = build_web.pane(D, "../", c)
+        self.assertEqual(sorted(re.findall(r'<li data-id="(I\d+)"', s)), sorted(D["cases"]))
+        self.assertEqual(s.count("<details open>"), 1)
+        self.assertIn('href="../I0046/" data-keep="I0046" aria-current=page', s)
 
 
 if __name__ == "__main__":

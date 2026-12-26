@@ -4,10 +4,11 @@ import shutil
 import sys
 
 import validate
-from common import (ARTICLES, AXES, DOCS, GROUPS, LEVELS, QUESTIONS, STAGES, STATUSES, TEMPLATES, article, esc, fill,
+from common import (ARTICLES, AXES, DOCS, GROUPS, LEVELS, QUESTIONS, ROOT, STAGES, STATUSES, TEMPLATES, article, esc, fill,
                     load, markdown, org, period, values)
 from render_chart import GROUP_OF, chart
 
+CONTRAST = ("中断", "撤退", "転用")   # 年表で印を付ける対照事例
 GROUP_JA = {"Art": "構想", "Craft": "実践", "Science": "組織・分析"}
 
 
@@ -39,8 +40,53 @@ def case_links(D):
     return out
 
 
-def page(path, D, root, **kw):
-    write(path, fill("page.html", root=root, dashboard=D["apps"]["apps"]["technology"]["home"], **kw))
+def pane(D, root, current):
+    """全ページ共通の左ペイン。年表は起点の年（なければ終点）でまとめ、類型は台帳の値だけで選ぶ。"""
+    cases = list(D["cases"].values())
+    years = {}
+    for c in sorted(cases, key=lambda c: (c["start_year"] or c["end_year"] or 9999, c["analysis_id"])):
+        years.setdefault(decade(c), []).append(c)
+    index = ""
+    for d, cs in years.items():
+        rows = "".join(
+            f'<li data-id="{c["analysis_id"]}"><a href="{root}{c["analysis_id"]}/" data-keep="{c["analysis_id"]}"{" aria-current=page" if c is current else ""}>'
+            f'<span class="y">{c["start_year"] or c["end_year"] or "—"}</span><span>{esc(c["short_title"])}</span>'
+            + (f'<small>{c["status"]}</small>' if c["status"] in CONTRAST else "") + "</a></li>" for c in cs)
+        index += f'<details{" open" if current in cs else ""}><summary>{d}<span class="n">{len(cs)}</span></summary><ol>{rows}</ol></details>'
+
+    def box(name, value, hit, text=None):
+        n = sum(map(hit, cases))
+        return f'<label class="chip"><input type="checkbox" name="{name}" value="{esc(value)}"{"" if n else " disabled"}><span>{esc(text or value)}<i>{n}</i></span></label>'
+
+    def power(a):
+        value = lambda c: c["scores"].get(a, {}).get("value") or 3
+        return (f'<div class="power" role="group" aria-label="{a}"><b class="{GROUP_OF[a]}">{a}</b>'
+                + box("core", a, lambda c: value(c) == 5, "中核") + box("weak", a, lambda c: value(c) < 3, "弱い") + "</div>")
+
+    def select(name, label, options):
+        opts = "".join(f'<option value="{esc(v)}">{esc(v)}</option>' for v in options)
+        return f'<label>{label}<select name="{name}"><option value="">すべて</option>{opts}</select></label>' if len(options) > 1 else ""
+
+    uniq = lambda it: list(dict.fromkeys(it))
+    is_ = lambda k, v: lambda c: c[k] == v
+    rest = (select("decade", "年代", list(years)) + select("org", "企業", uniq(o for c in cases for o in c["orgs"]))
+            + select("industry", "産業", uniq(c["industry"] for c in cases))
+            + select("stage", "到達段階", [s for s in STAGES if any(c["stage"] == s for c in cases)]))
+    return f'''<form id="find" action="{root}" role="search">
+<input type="search" name="q" placeholder="事例・企業を探す" aria-label="事例・企業を探す" autocomplete="off">
+<div class="found"><span id="found">全{len(cases)}件</span><button type="button" id="reset" hidden>条件を解除</button></div>
+<section><h2>年表</h2><p class="hint">起点の年で並べています。</p><div id="years">{index}</div></section>
+<section><h2>類型で探す</h2>
+<h3>動かした力</h3><p class="hint">中核は値が5、弱いは1か2の軸です。</p>{"".join(map(power, AXES))}
+<h3>その後</h3><div class="chips">{"".join(box("status", s, is_("status", s)) for s in STATUSES if any(c["status"] == s for c in cases))}</div>
+<h3>技術分野</h3><div class="chips">{"".join(box("field", f, is_("field", f)) for f in uniq(c["field"] for c in cases))}</div>
+<details class="rest"><summary>ほかの条件</summary>{rest}</details>
+<button type="submit" class="primary go">一覧で絞り込む</button></section>
+</form>'''
+
+
+def page(path, D, root, current=None, **kw):
+    write(path, fill("page.html", root=root, pane=pane(D, root, current), dashboard=D["apps"]["apps"]["technology"]["home"], **kw))
 
 
 def key():
@@ -49,22 +95,9 @@ def key():
 
 
 def lineup(D, links):
-    cases = D["cases"].values()
-
-    def select(name, label, options, first="すべて"):
-        if len(options) < 2:   # 選びようのない絞り込みは出さない
-            return ""
-        opts = "".join(f'<option value="{esc(v)}">{esc(t)}</option>' for v, t in options)
-        return f'<label>{label}<select name="{name}"><option value="">{first}</option>{opts}</select></label>'
-
-    seen = lambda it: [(x, x) for x in dict.fromkeys(it)]
-    have = lambda order, k: [(x, x) for x in order if any(c[k] == x for c in cases)]
-    controls = (select("decade", "年代", sorted(seen(map(decade, cases)))) + select("org", "企業", seen(o for c in cases for o in c["orgs"]))
-                + select("industry", "産業", seen(c["industry"] for c in cases)) + select("field", "技術分野", seen(c["field"] for c in cases))
-                + select("stage", "到達段階", have(STAGES, "stage")) + select("status", "継続状況", have(STATUSES, "status"))
-                + '<button type="button" id="reset" hidden>条件を解除</button>')
     sorts = [("id", "番号順")] + [(a, f"{a}の高い順") for a in AXES] + [(g, f"{g}（{'・'.join(p)}）の平均順") for g, p in GROUPS.items()]
-    controls += select("sort", "並べ替え", sorts, "年代順").replace("<label>", '<label class="sort">')
+    controls = '<label class="sort">並べ替え<select name="sort"><option value="">年代順</option>' + "".join(
+        f'<option value="{v}">{esc(t)}</option>' for v, t in sorts) + "</select></label>"
     cards = "".join(f'''<article class="case" data-id="{a}">
 <div class="org"><span>{a}　{esc(org(c))}</span>{"" if scored(c) else '<span class="pending">六軸は未評価</span>'}</div>
 <h2><a href="{a}/" data-keep="{a}">{esc(c["title"])}</a></h2>
@@ -85,8 +118,7 @@ def lineup(D, links):
     body = f'''<div class="lead"><h1>技術の開発を動かした力を、読み比べる</h1>
 <p>半導体の{len(D["cases"])}の開発事例を、同じ六軸の図で並べました。中央は、記した二つの出来事の間の年数です。2〜4件を選ぶと、軸ごとの根拠を並べて読めます。</p>{key()}</div>
 <div class="from" id="from" hidden></div>
-<div class="controls">{controls}</div>
-<p class="count" id="count" role="status"></p>
+<div class="controls"><p class="count" id="count" role="status"></p>{controls}</div>
 <div class="lineup" id="lineup">{cards}</div>
 <section class="compare" id="compare" aria-labelledby="cmpTitle" hidden><h2 id="cmpTitle">選んだ事例の比較</h2>
 <p class="soft">起点と終点の出来事は事例ごとに異なります。年数だけで開発の速さは比べられません。</p><div id="compareBody"></div></section>
@@ -142,7 +174,7 @@ def detail(D, links, c):
 <h2>出典</h2><ul class="refs">{"".join(map(reference, c["sources"]))}</ul>
 <h2>関連事例</h2><ul class="related">{rel}</ul>{here}</div>
 </article>'''
-    page(f"{a}/index.html", D, "../", page="detail", title=f'{esc(c["title"])}｜技術創出事例分析', description=esc(c["summary"]),
+    page(f"{a}/index.html", D, "../", c, page="detail", title=f'{esc(c["title"])}｜技術創出事例分析', description=esc(c["summary"]),
          body=body, data=script_json({"id": a, "links": links}))
 
 
@@ -185,6 +217,7 @@ def build():
     DOCS.mkdir(exist_ok=True)
     for f in ("app.css", "app.js"):
         shutil.copyfile(TEMPLATES / f, DOCS / f)
+    shutil.copytree(ROOT / "assets", DOCS / "assets", dirs_exist_ok=True)
     write(".nojekyll", "")
     lineup(D, links)
     guide(D, links)

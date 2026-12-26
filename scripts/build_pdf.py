@@ -38,7 +38,7 @@ def html_book(D):
     done = [c for c in cases if scored(c)][:3]
     add('<div class="cover"><div><h1>技術創出事例分析</h1><p>半導体の開発を動かした力を、読み比べる</p></div><div class="trio">'
         + "".join(f'<div>{chart(c, "print")}<p>{esc(c["short_title"])}</p></div>' for c in done)
-        + f'</div><p class="soft">通読版　{max(c["as_of"] for c in cases)}時点　全{len(cases)}件（六軸を評価済み {sum(map(scored, cases))}件）</p></div>', flow=False)
+        + f'</div><p class="soft">通読版　{max(c["as_of"] for c in cases)}時点　全{len(cases)}件（六軸を評価済み {sum(map(scored, cases))}件）<br>© 2026 福田徹 · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ja">CC BY-NC 4.0</a><br><small>オリジナルの解説・図表・データに適用（第三者の権利を除く）。企業名・製品名は各社の商標です。出来事の解釈は資料に基づく試案です。</small></p></div>', flow=False)
     toc = [("図の読み方", "", 4), ("分類と文献", "", 5)] + [(f'{c["analysis_id"]}　{c["title"]}', c["status"], start[c["analysis_id"]]) for c in cases] + [
         ("図版一覧", "", gallery), ("調査上の留保", "", notes), ("番号索引", "", index), ("出典", "", refs)]
     half = (len(toc) + 1) // 2
