@@ -15,6 +15,8 @@ GROUP_JA = {"Art": "構想", "Craft": "実践", "Science": "組織・分析"}
 def write(path, text):
     p = DOCS / path
     p.parent.mkdir(parents=True, exist_ok=True)
+    if p.exists() and p.read_bytes() == text.encode("utf-8"):   # 変わらないファイルには触れない
+        return
     p.write_text(text, encoding="utf-8", newline="\n")
 
 
