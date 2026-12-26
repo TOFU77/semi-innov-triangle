@@ -110,14 +110,13 @@
     const open = $$("details[open]", box).map(d => d.dataset.axis);
     $("#compareBody").innerHTML =
       `<div class="columns charts" style="--n:${picked.length}">${picked.map(i => `<div><h3><a href="${i}/">${esc(C[i].short)}</a></h3>${$(".tri", cards[i]).outerHTML}<p class="period">${esc(C[i].period)}</p></div>`).join("")}</div>` +
-      D.axes.map(a => `<details data-axis="${a}"${open.includes(a) || (!open.length && !box.dataset.ready && a === D.axes[5]) ? " open" : ""}><summary><b class="${D.groupOf[a]}">${a}</b><span class="soft">${D.questions[a]}</span></summary>
+      D.axes.map(a => `<details data-axis="${a}"${open.includes(a) ? " open" : ""}><summary><b class="${D.groupOf[a]}">${a}</b><span class="soft">${D.questions[a]}</span></summary>
         <div class="columns reasons" style="--n:${picked.length}">${picked.map(i => {
           const s = C[i].scores[a];
           return `<div class="reason"><p class="who">${esc(C[i].short)}</p>` + (s.value
             ? `<p><b>${s.value} ${s.level}</b>　<span class="meta">確信度 ${s.confidence}</span></p><p>${esc(s.rationale)}</p><p class="meta">${s.sources.map(source).join("")}</p>`
             : `<p class="soft">未評価</p>`) + "</div>";
         }).join("")}</div></details>`).join("");
-    box.dataset.ready = "1";
   }
   function picks() {
     Object.entries(cards).forEach(([i, el]) => {
