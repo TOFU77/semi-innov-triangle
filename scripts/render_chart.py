@@ -14,6 +14,11 @@ HUB = 42      # 中央の円の半径
 ANGLE = {"新技術着想": 120, "実用牽引": 60, "組織動員": 0, "計数管理": -60, "順次解決": -120, "関係者協力": 180}
 LABEL = {"新技術着想": (-134, -236, "middle"), "実用牽引": (134, -236, "middle"), "組織動員": (246, 12, "start"),
          "計数管理": (134, 262, "middle"), "順次解決": (-134, 262, "middle"), "関係者協力": (-246, 12, "end")}
+# 本編ポップアップ用の小型版。文字の大きさはそのままに、図だけを縮める。
+# 幅222pxで表示すると、軸名が本編の本文と同じ13.5pxになる（35 × 222 / 576）。
+SMALL = 0.72
+SMALL_LABEL = {"新技術着想": (-10, -160, "end"), "実用牽引": (10, -160, "start"), "組織動員": (182, 12, "start"),
+               "計数管理": (10, 185, "start"), "順次解決": (-10, 185, "end"), "関係者協力": (-182, 12, "end")}
 DOTTED = [("新技術着想", "関係者協力"), ("順次解決", "計数管理"), ("組織動員", "実用牽引")]
 # 左右のラベルは図の幅を保つため二行に分ける
 TWO_LINES = {"組織動員": ("組織", "動員"), "関係者協力": ("関係者", "協力")}
@@ -34,7 +39,7 @@ def point(axis, value):
     return value * UNIT * cos(a), -value * UNIT * sin(a)
 
 
-def svg(vals, mid, title, theme="screen"):
+def svg(vals, mid, title, theme="screen", small=False):
     t, out = THEMES[theme], []
     n = lambda v: f"{v:.1f}".rstrip("0").rstrip(".").replace("-0", "0") if abs(v) < 0.05 else f"{v:.1f}"
 
@@ -70,14 +75,16 @@ def svg(vals, mid, title, theme="screen"):
             line(point(a, 1), point(a, 5), color, 2.5, ' opacity=".5"')
             for i in range(1, 6):
                 dot(point(a, i), 4, color, ' opacity=".5"')
-    dot((0, 0), HUB, t["hub"])
+    dot((0, 0), 48 if small else HUB, t["hub"])
     for a in AXES:
         if vals[a]:
             x, y = point(a, vals[a])
             out.append(f'<circle class="value" data-axis="{a}" cx="{n(x)}" cy="{n(y)}" r="11.5" fill="{t[GROUP_OF[a]][0]}"/>')
-    out.append(f'<text x="0" y="11" text-anchor="middle" font-size="31" fill="{t["hub_text"]}">{esc(mid)}</text>')
+    if small:
+        out = [f'<g transform="scale({SMALL})">', *out, "</g>"]
+    out.append(f'<text x="0" y="11" text-anchor="middle" font-size="{28 if small else 31}" fill="{t["hub_text"]}">{esc(mid)}</text>')
     for a in AXES:
-        x, y, anchor = LABEL[a]
+        x, y, anchor = (SMALL_LABEL if small else LABEL)[a]
         upper, lower = TWO_LINES.get(a, ("", a))
         body = f"{lower} {vals[a] or '–'}"
         if upper:
@@ -85,12 +92,12 @@ def svg(vals, mid, title, theme="screen"):
         out.append(f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-size="35" fill="{t[GROUP_OF[a]][0]}">{body}</text>')
     said = "、".join(f"{a} {vals[a] or '未評価'}" for a in AXES)
     label = esc(f"{title}。{said}。期間 {'未確認' if mid == '—' else mid}")
-    return (f'<svg class="tri" xmlns="http://www.w3.org/2000/svg" viewBox="-352 -276 704 552" role="img" aria-label="{label}" '
-            f'font-family="\'Noto Sans JP\',\'Hiragino Sans\',\'Yu Gothic UI\',Meiryo,sans-serif" font-weight="700">{"".join(out)}</svg>')
+    return (f'<svg class="tri" xmlns="http://www.w3.org/2000/svg" viewBox="{"-288 -194 576 392" if small else "-352 -276 704 552"}" role="img" aria-label="{label}" '
+            f'font-family="\'Noto Sans JP\',\'Hiragino Sans\',\'Yu Gothic UI\',Meiryo,sans-serif" font-weight="{500 if small else 700}">{"".join(out)}</svg>')
 
 
-def chart(case, theme="screen"):
-    return svg(values(case), center(case), case["short_title"], theme)
+def chart(case, theme="screen", small=False):
+    return svg(values(case), center(case), case["short_title"], theme, small)
 
 
 if __name__ == "__main__":   # 例: python scripts/render_chart.py I0001 print > I0001.svg

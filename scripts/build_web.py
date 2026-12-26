@@ -173,7 +173,7 @@ def embed(D):
                 rel.setdefault(r["case_id"], []).append({"id": r["analysis_id"], "relation": r["relation"]})
                 c = D["cases"][r["analysis_id"]]
                 used[r["analysis_id"]] = {"title": c["title"], "org": org(c), "period": period(c), "summary": c["summary"],
-                                          "scored": scored(c), "svg": chart(c)}
+                                          "scored": scored(c), "svg": chart(c, small=True)}
         write(f"embed/{app}.json", json.dumps({"schema": 1, "site": D["apps"]["site"], "links": rel, "cases": used}, ensure_ascii=False, indent=1))
 
 
