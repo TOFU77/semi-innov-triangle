@@ -10,7 +10,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from common import ARTICLES, AXES, DATA, STAGES, STATUSES, article, read_csv
+from common import ARTICLES, AXES, DATA, STAGES, STATUSES, UNMENTIONED, article, read_csv
 
 
 def check(folder=DATA, articles=ARTICLES, dashboard=None):
@@ -72,6 +72,8 @@ def check(folder=DATA, articles=ARTICLES, dashboard=None):
                 err.append(f"{w}: 値は1〜5 {s['value']}")
             if not s["rationale"]:
                 err.append(f"{w}: 根拠が空")
+            if s["rationale"].startswith(UNMENTIONED) and s["value"] != "3":
+                err.append(f"{w}: 言及なしの軸の値は3")
             if not s["source_ids"]:
                 err.append(f"{w}: 出典が空")
             if s["confidence"] not in ("高", "中", "低"):

@@ -11,8 +11,8 @@ import validate
 from common import AXES, DATA, inline, load, values
 from render_chart import chart, point, svg
 
-EXPECTED = {   # 提言「試作三例の照合値」。順は AXES
-    "I0001": ([5, 5, 3, 4, 5, 5], 6), "I0003": ([4, 3, 5, 5, 5, 5], 7), "I0012": ([4, 5, 4, 5, 4, 4], 3)}
+EXPECTED = {   # 試作三例の値（標準と言及なし＝3 の基準）。順は AXES
+    "I0001": ([5, 4, 3, 3, 5, 4], 6), "I0003": ([3, 3, 3, 4, 5, 5], 7), "I0012": ([3, 5, 3, 3, 3, 3], 3)}
 
 
 class Ledger(unittest.TestCase):
@@ -36,7 +36,8 @@ class Ledger(unittest.TestCase):
 
     def test_detects_problems(self):
         self.assertIn("値は1〜5", self.broken("scores.csv", "I0001,新技術着想,5", "I0001,新技術着想,6"))
-        self.assertIn("出典 S9999 が無い", self.broken("scores.csv", "S0002;S0003", "S9999"))
+        self.assertIn("出典 S9999 が無い", self.broken("scores.csv", "S0001;S0003", "S9999"))
+        self.assertIn("言及なしの軸の値は3", self.broken("scores.csv", ",3,言及なし", ",2,言及なし"))
         self.assertIn("2 回ある", self.broken("cases.csv", "I0002,", "I0001,"))
         self.assertIn("台帳に無い事例", self.broken("relations.csv", "I0011,", "I0999,"))
 
@@ -57,6 +58,11 @@ class Chart(unittest.TestCase):
         self.assertEqual(re.findall(r'data-group="(\w+)"', s), ["Art", "Craft"])
         self.assertEqual(s.count('class="link"'), 2)
         self.assertEqual(s.count('class="value"'), 5)
+
+    def test_unmentioned_axis_is_hollow(self):
+        s = svg(self.full | {"計数管理": 3}, "6年", "x", "print", hollow={"計数管理"})
+        self.assertEqual(re.findall(r'data-axis="(\w+)"[^>]*fill="#ffffff"', s), ["計数管理"])
+        self.assertIn("計数管理 3（言及なし）", s)
 
     def test_themes_share_coordinates(self):
         c = load()["cases"]["I0003"]

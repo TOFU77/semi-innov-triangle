@@ -1,10 +1,62 @@
 analysis_id,app_id,case_id,case_label,relation,display_order,reason
+I0030,technology,C01,Ge→Siトランジスタ、IC発明,primary,1,ゲルマニウムからシリコンへの移行
+I0031,technology,C02,IC(TTL)、MOS登場、政府調達が価格曲線を先導,primary,1,集積回路の量産を支えた製法
+I0033,technology,C03,4004→Z80/6502,primary,1,専用回路から汎用プロセッサへ
+I0020,technology,C04,1103 DRAM,primary,1,1103から始まったDRAM事業とその撤退
+I0035,technology,C05,CMOS実用化,primary,1,低電力のCMOSを生かした最初期の製品
+I0039,technology,C06,装置専業の萌芽、超LSI技術研究組合,primary,1,超LSI技術研究組合から生まれた装置
+I0036,technology,C07,日本DRAM 64K→1M,primary,1,日本のDRAMの躍進
+I0020,technology,C07,日本DRAM 64K→1M,related,2,日本との競争による米国企業の撤退
+I0019,technology,C07,日本DRAM 64K→1M,related,3,躍進後の日本のDRAMの行方
+I0042,technology,C08,EDAの自立（ケイデンス・シノプシス）,primary,1,設計を自動化するソフトウェアの独立
+I0034,technology,C09,286/386,primary,1,286から386への互換性の継承
+I0034,technology,C10,Pentium、Wintel,related,1,PCの標準となった命令体系
+I0022,technology,C10,Pentium、Wintel,related,2,互換性を離れた後継計画との対照
+I0043,technology,C11,ファブレス/ファウンドリ分業,primary,1,設計と製造の分業
+I0045,technology,C12,GPU登場,primary,1,PC向け三次元画像処理の標準化
+I0046,technology,C12,GPU登場,related,2,画像処理から汎用計算への展開
+I0048,technology,C13,FPGA・スイッチASIC・SerDes,primary,1,書き換えられる論理回路
+I0028,technology,C13,FPGA・スイッチASIC・SerDes,related,2,書き換えられるスイッチ用半導体の中断
+I0047,technology,C14,ARMコアSoC、IPライセンス,primary,1,低電力の設計と使用許諾
+I0027,technology,C14,ARMコアSoC、IPライセンス,related,2,PC用プロセッサの携帯機器への展開との対照
+I0037,technology,C15,NANDフラッシュ,primary,1,直列構造による費用の低減
+I0010,technology,C15,NANDフラッシュ,related,2,NANDフラッシュの後続技術
+I0014,technology,C15,NANDフラッシュ,related,3,別の原理で容量と速さを狙った製品との対照
 I0001,technology,C16,CCD→CMOS、裏面照射,primary,1,受光面の変更から積層へ
 I0002,technology,C16,CCD→CMOS、裏面照射,related,2,受光面の変更から積層へ
+I0015,technology,C16,CCD→CMOS、裏面照射,related,3,同じ裏面照射を手がけた他社との対照
+I0046,technology,C17,CUDA(2006)、応用は未定,primary,1,用途が定まる前の開発環境
+I0017,technology,C17,CUDA(2006)、応用は未定,related,2,汎用計算を目指した別の構造との対照
+I0023,technology,C17,CUDA(2006)、応用は未定,related,3,汎用性を重視したGPU計画との対照
+I0044,technology,C18,先端ファウンドリ3社に収斂、FinFET,primary,1,平面から立体のトランジスタへ
+I0021,technology,C18,先端ファウンドリ3社に収斂、FinFET,related,2,7nm世代の開発中止との対照
+I0041,technology,C19,EUV=ASML独占,primary,1,光源と鏡の開発から量産まで
+I0025,technology,C19,EUV=ASML独占,related,2,先に止まった157nm露光との対照
+I0010,technology,C20,3D NAND・HBM,primary,1,NANDの立体化と周辺回路の配置変更
+I0011,technology,C20,3D NAND・HBM,related,2,NANDの立体化と周辺回路の配置変更
+I0038,technology,C20,3D NAND・HBM,related,3,DRAMの積層と規格化
+I0016,technology,C20,3D NAND・HBM,related,4,別の接続方式を採った積層メモリとの対照
+I0046,technology,C21,GPGPU、AlexNet(2012),primary,1,科学計算の環境から深層学習へ
+I0023,technology,C21,GPGPU、AlexNet(2012),related,2,同じ時期の別構造との対照
+I0050,technology,C22,SiC,primary,1,結晶の改良から溝型の素子へ
+I0029,technology,C22,SiC,related,2,接合型素子を選んだ企業との対照
 I0005,technology,C23,車載CMOSセンサ、積層,primary,1,車載用途の課題と画素・回路の分離
 I0002,technology,C23,車載CMOSセンサ、積層,related,2,車載用途の課題と画素・回路の分離
 I0003,technology,C24,ハイブリッドボンディング量産（伏流）,primary,1,接合技術を撮像素子とメモリで見比べる
 I0011,technology,C24,ハイブリッドボンディング量産（伏流）,related,2,接合技術を撮像素子とメモリで見比べる
-I0010,technology,C20,3D NAND・HBM,primary,1,NANDの立体化と周辺回路の配置変更
-I0011,technology,C20,3D NAND・HBM,related,2,NANDの立体化と周辺回路の配置変更
-I0010,technology,C15,NANDフラッシュ,related,1,NANDフラッシュの後続技術
+I0046,technology,C25,GPU(Blackwell系),related,1,AI向けGPUのソフトウェアの基礎
+I0024,technology,C25,GPU(Blackwell系),related,2,AI専用チップの開発中止との対照
+I0038,technology,C26,CoWoS・HBM・チップレット,primary,1,計算チップの隣に置く積層メモリ
+I0016,technology,C26,CoWoS・HBM・チップレット,related,2,独自の接続方式との対照
+I0050,technology,C27,SiC/GaN,primary,1,SiC素子の低損失化
+I0051,technology,C27,SiC/GaN,related,2,シリコン上のGaN素子
+I0044,technology,C28,2nm GAA、Rapidus・JASM,related,1,GAAの前の立体構造
+I0021,technology,C28,2nm GAA、Rapidus・JASM,related,2,先端世代の投資をやめた判断との対照
+I0049,technology,C29,光モジュール・CPO,primary,1,光部品をシリコンに集める技術
+I0008,technology,C30,エッジ推論チップ（専用マスク待ち）,related,1,撮像素子の中で推論する処理
+I0032,technology,C31,量子計算（学統1-1の隣接企業）,primary,1,超伝導の量子ビットの実証
+I0026,technology,C31,量子計算（学統1-1の隣接企業）,related,2,同じ接合素子を使った計算機計画との対照
+I0051,technology,C32,GaN for ロボット,primary,1,小型化を可能にするGaN素子
+I0039,technology,C33,装置の自立（ステッパ・成膜・エッチング）,primary,1,国産ステッパーの自立
+I0018,technology,C33,装置の自立（ステッパ・成膜・エッチング）,related,2,装置業界の足並みがそろわなかった450mm化
+I0040,technology,C34,素材の自立（シリコンウェハ・フォトレジスト・封止材）,primary,1,国産フォトレジストの自立

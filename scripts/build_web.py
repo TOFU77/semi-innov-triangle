@@ -74,10 +74,10 @@ def lineup(D, links):
 <label class="pick"><input type="checkbox" aria-label="{esc(c["short_title"])}を比較に選ぶ">比較に選ぶ</label>
 </article>''' for a, c in D["cases"].items())
     data = {
-        "axes": AXES, "groups": GROUPS, "groupOf": GROUP_OF, "questions": QUESTIONS, "levels": LEVELS, "links": links,
+        "axes": AXES, "groups": GROUPS, "groupOf": GROUP_OF, "questions": QUESTIONS, "links": links,
         "cases": {a: {"short": c["short_title"], "orgs": c["orgs"], "period": period(c), "decade": decade(c), "industry": c["industry"],
                       "field": c["field"], "stage": c["stage"], "status": c["status"], "year": c["start_year"] or c["end_year"],
-                      "scores": {x: {"value": s["value"], "rationale": s["rationale"], "confidence": s["confidence"],
+                      "scores": {x: {"value": s["value"], "level": s["level"], "rationale": s["rationale"], "confidence": s["confidence"],
                                      "provisional": s["provisional"] == "1", "sources": s["source_ids"]} for x, s in c["scores"].items()}}
                   for a, c in D["cases"].items()},
         "sources": {k: {"title": s["title"], "url": s["url"]} for k, s in D["sources"].items()},
@@ -118,7 +118,7 @@ def detail(D, links, c):
             head = f'<h3><span class="{g}">{x}</span>'
             if s["value"]:
                 refs = "".join(f'<a href="#{i}">{i}</a>' for i in s["source_ids"])
-                items += (f'<li>{head}{s["value"]} {LEVELS[s["value"]]}<small>確信度 {s["confidence"]}{"、暫定" if s["provisional"] == "1" else ""}</small></h3>'
+                items += (f'<li>{head}{s["value"]} {s["level"]}<small>確信度 {s["confidence"]}{"、暫定" if s["provisional"] == "1" else ""}</small></h3>'
                           f'<p>{esc(s["rationale"])}</p><p class="meta">出典　{refs}</p></li>')
             else:
                 items += f'<li>{head}<small>未評価</small></h3></li>'
@@ -150,7 +150,7 @@ def reading_rules():
     rows = "".join(f'<li><h3><span class="{GROUP_OF[a]}">{a}</span></h3><p>{QUESTIONS[a]}</p></li>' for a in AXES)
     return f'''<p>六軸は、開発に参加した人々や組織が持ち寄った力を、事例ごとに読み取るためのものです。ミンツバーグの Art、Craft、Science を手掛かりにした独自の整理で、個人の能力評価や企業の順位付けには使いません。</p>
 <ul class="axes">{rows}</ul>
-<h3>値の目安</h3><p>{"、".join(f"{k}＝{v}" for k, v in LEVELS.items())}。六軸の総合点は作りません。資料が足りない軸は空欄とし、その軸を含む三角形は塗りません。空欄は「低い」という意味ではありません。</p>
+<h3>値の目安</h3><p>{"、".join(f"{k}＝{v}" for k, v in LEVELS.items())}。3は、開発を進めるうえで通常の働きをしたと読める場合です。2は、弱さが開発の妨げになったと資料から分かる場合、1は、欠けていたことが中断や撤退の主な原因になったと分かる場合に限って付けます。読んだ資料に記述のない軸は「言及なし」とし、標準と同じ3の位置に白抜きの丸で示します。標準だったと確かめたわけではありません。止まったという結果だけを理由に、低い値は付けません。値は一つの事例の中での強弱で、事例どうしや企業の優劣は表しません。六軸の総合点は作りません。肝心の資料を読めていない軸は空欄とし、その軸を含む三角形は塗りません。</p>
 <h3>中央の年数</h3><p>終点の年から起点の年を引いた概数です。着手、公表、サンプル、量産など、起点と終点の出来事は事例ごとに異なるため、年数だけで開発の速さは比べられません。時期が分からない場合は「—」とします。</p>
 <h3>確信度と暫定</h3><p>値ごとに、根拠、出典、確信度（高・中・低）を示します。「暫定」は、出典との照合を続けている値です。</p>'''
 

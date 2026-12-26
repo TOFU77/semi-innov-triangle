@@ -2,12 +2,13 @@
 
 配置の基準は「三角形比較・改訂版」。原点と同色の二頂点を結んで塗り、
 新技術着想と関係者協力、順次解決と計数管理、組織動員と実用牽引の間にだけ点線を引く。
+資料に言及のない軸は標準と同じ3に置き、頂点を白抜きの丸にして区別する。
 値の無い軸は点を打たず、その三角形の塗りと、その軸につながる点線を保留する。
 """
 import sys
 from math import cos, hypot, radians, sin
 
-from common import AXES, GROUPS, center, esc, load, values
+from common import AXES, GROUPS, center, esc, load, unmentioned, values
 
 UNIT = 44.8   # 寄与1段階あたりの長さ
 HUB = 42      # 中央の円の半径
@@ -26,10 +27,10 @@ GROUP_OF = {a: g for g, pair in GROUPS.items() for a in pair}
 
 THEMES = {
     "screen": {"Art": ("#ff9a5c", "#7c4a2b"), "Craft": ("#62c4aa", "#2c5a4e"), "Science": ("#9db4f2", "#40507f"),
-               "dot": "#b3a899", "hub": "#f3ede3", "hub_text": "#1e1610", "edge": {}},
+               "dot": "#b3a899", "hub": "#f3ede3", "hub_text": "#1e1610", "ground": "#1e1610", "edge": {}},
     # 印刷では外側の辺の線種も変え、白黒でも三領域を区別できるようにする
     "print": {"Art": ("#b8530f", "#f6c48d"), "Craft": ("#087a6a", "#91d7c6"), "Science": ("#3a5db0", "#b0c4f5"),
-              "dot": "#6d7c84", "hub": "#152f3c", "hub_text": "#ffffff",
+              "dot": "#6d7c84", "hub": "#152f3c", "hub_text": "#ffffff", "ground": "#ffffff",
               "edge": {"Craft": "16 6", "Science": "16 5 3 5"}},
 }
 
@@ -39,7 +40,7 @@ def point(axis, value):
     return value * UNIT * cos(a), -value * UNIT * sin(a)
 
 
-def svg(vals, mid, title, theme="screen", small=False):
+def svg(vals, mid, title, theme="screen", small=False, hollow=()):
     t, out = THEMES[theme], []
     n = lambda v: f"{v:.1f}".rstrip("0").rstrip(".").replace("-0", "0") if abs(v) < 0.05 else f"{v:.1f}"
 
@@ -79,7 +80,9 @@ def svg(vals, mid, title, theme="screen", small=False):
     for a in AXES:
         if vals[a]:
             x, y = point(a, vals[a])
-            out.append(f'<circle class="value" data-axis="{a}" cx="{n(x)}" cy="{n(y)}" r="11.5" fill="{t[GROUP_OF[a]][0]}"/>')
+            color = t[GROUP_OF[a]][0]
+            look = f'r="9.5" fill="{t["ground"]}" stroke="{color}" stroke-width="4"' if a in hollow else f'r="11.5" fill="{color}"'
+            out.append(f'<circle class="value" data-axis="{a}" cx="{n(x)}" cy="{n(y)}" {look}/>')
     if small:
         out = [f'<g transform="scale({SMALL})">', *out, "</g>"]
     out.append(f'<text x="0" y="11" text-anchor="middle" font-size="{28 if small else 31}" fill="{t["hub_text"]}">{esc(mid)}</text>')
@@ -90,14 +93,14 @@ def svg(vals, mid, title, theme="screen", small=False):
         if upper:
             body = f'<tspan x="{x}" y="{y - 21}">{upper}</tspan><tspan x="{x}" y="{y + 21}">{body}</tspan>'
         out.append(f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-size="35" fill="{t[GROUP_OF[a]][0]}">{body}</text>')
-    said = "、".join(f"{a} {vals[a] or '未評価'}" for a in AXES)
+    said = "、".join(f"{a} {vals[a] or '未評価'}{'（言及なし）' if a in hollow else ''}" for a in AXES)
     label = esc(f"{title}。{said}。期間 {'未確認' if mid == '—' else mid}")
     return (f'<svg class="tri" xmlns="http://www.w3.org/2000/svg" viewBox="{"-288 -194 576 392" if small else "-352 -276 704 552"}" role="img" aria-label="{label}" '
             f'font-family="\'Noto Sans JP\',\'Hiragino Sans\',\'Yu Gothic UI\',Meiryo,sans-serif" font-weight="400">{"".join(out)}</svg>')
 
 
 def chart(case, theme="screen", small=False):
-    return svg(values(case), center(case), case["short_title"], theme, small)
+    return svg(values(case), center(case), case["short_title"], theme, small, unmentioned(case))
 
 
 if __name__ == "__main__":   # 例: python scripts/render_chart.py I0001 print > I0001.svg

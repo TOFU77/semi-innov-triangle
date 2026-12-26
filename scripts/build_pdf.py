@@ -7,7 +7,7 @@ import sys
 
 import validate
 from build_web import case_links, reading_rules, scored
-from common import ARTICLES, AXES, DOCS, LEVELS, ROOT, TEMPLATES, article, esc, load, markdown, org, period
+from common import ARTICLES, AXES, DOCS, ROOT, TEMPLATES, article, esc, load, markdown, org, period
 from render_chart import GROUP_OF, chart
 
 FIT = """min => [...document.querySelectorAll('.flow')].map(el => {
@@ -28,20 +28,25 @@ def html_book(D):
         return no
 
     chunks = lambda xs, n: [xs[i:i + n] for i in range(0, len(xs), n)]
-    first = 4   # 表紙、目次、読み方の次。偶数＝見開きの左
+    first = 6   # 表紙、目次の見開き、読み方と分類の見開きの次。偶数＝見開きの左
     start = {c["analysis_id"]: first + 2 * i for i, c in enumerate(cases)}
     gallery = first + 2 * len(cases)
-    theory = gallery + len(chunks(cases, 9))
-    index, refs = theory + 1, theory + 2
+    notes = gallery + len(chunks(cases, 9))
+    numbered = chunks(sorted(D["cases"].items()), 26)
+    index, refs = notes + 1, notes + 2 + len(numbered)
 
     done = [c for c in cases if scored(c)][:3]
     add('<div class="cover"><div><h1>技術創出事例分析</h1><p>半導体の開発を動かした力を、読み比べる</p></div><div class="trio">'
         + "".join(f'<div>{chart(c, "print")}<p>{esc(c["short_title"])}</p></div>' for c in done)
         + f'</div><p class="soft">通読版　{max(c["as_of"] for c in cases)}時点　全{len(cases)}件（六軸を評価済み {sum(map(scored, cases))}件）</p></div>', flow=False)
-    toc = [("図の読み方", 3)] + [(f'{c["analysis_id"]}　{c["title"]}', start[c["analysis_id"]]) for c in cases] + [
-        ("図版一覧", gallery), ("分類と文献、調査上の留保", theory), ("番号索引", index), ("出典", refs)]
-    add('<h1>目次</h1><table class="toc"><tbody>' + "".join(f'<tr><td><a href="#p{p}">{esc(t)}</a></td><td>{p}</td></tr>' for t, p in toc) + "</tbody></table>")
+    toc = [("図の読み方", "", 4), ("分類と文献", "", 5)] + [(f'{c["analysis_id"]}　{c["title"]}', c["status"], start[c["analysis_id"]]) for c in cases] + [
+        ("図版一覧", "", gallery), ("調査上の留保", "", notes), ("番号索引", "", index), ("出典", "", refs)]
+    half = (len(toc) + 1) // 2
+    for i, part in enumerate((toc[:half], toc[half:])):
+        add(f'<h1>目次{"（続き）" if i else ""}</h1><table class="toc"><tbody>'
+            + "".join(f'<tr><td><a href="#p{p}">{esc(t)}</a></td><td class="soft">{s}</td><td>{p}</td></tr>' for t, s, p in part) + "</tbody></table>")
     add(f"<h1>図の読み方</h1>{reading_rules()}")
+    add(markdown((ARTICLES / "theory.md").read_text(encoding="utf-8")))
 
     for c in cases:
         a = c["analysis_id"]
@@ -57,7 +62,7 @@ def html_book(D):
             for x in AXES:
                 s = c["scores"][x]
                 name = f'<td class="{GROUP_OF[x]}">{x}</td>'
-                rows += (f'<tr>{name}<td>{s["value"]} {LEVELS[s["value"]]}</td><td>{esc(s["rationale"])}</td><td>{"、".join(s["source_ids"])}<br>確信度 {s["confidence"]}{"、暫定" if s["provisional"] == "1" else ""}</td></tr>'
+                rows += (f'<tr>{name}<td>{s["value"]} {s["level"]}</td><td>{esc(s["rationale"])}</td><td>{"、".join(s["source_ids"])}<br>確信度 {s["confidence"]}{"、暫定" if s["provisional"] == "1" else ""}</td></tr>'
                          if s["value"] else f'<tr>{name}<td>—</td><td>未評価</td><td></td></tr>')
             basis = f'<h3>六軸の根拠</h3><table class="axis"><tbody>{rows}</tbody></table>'
         else:
@@ -68,12 +73,14 @@ def html_book(D):
         no = add(f'<h1>図版一覧{"（続き）" if i else ""}</h1><div class="grid9">' + "".join(
             f'<div><h3>{esc(c["short_title"])}</h3>{chart(c, "print")}<p>{c["analysis_id"]}　{start[c["analysis_id"]]}ページ<br>{esc(period(c))}</p></div>' for c in part) + "</div>")
         assert no == gallery + i
-    assert theory == add(markdown((ARTICLES / "theory.md").read_text(encoding="utf-8")) + markdown((ARTICLES / "notes.md").read_text(encoding="utf-8")))
+    assert notes == add(markdown((ARTICLES / "notes.md").read_text(encoding="utf-8")))
     links = case_links(D)
     app = "".join(f'<tr><td>{k}　{esc(v["label"])}</td><td>{"、".join(v["ids"])}</td></tr>' for k, v in sorted(links.items()))
-    assert index == add('<h1>番号索引</h1><table class="idx"><thead><tr><th>分析番号</th><th>原稿番号</th><th>見出し</th><th>ページ</th></tr></thead><tbody>'
-        + "".join(f'<tr><td>{a}</td><td>{c["manuscript_id"]}</td><td>{esc(c["title"])}</td><td>{start[a]}</td></tr>' for a, c in sorted(D["cases"].items()))
-        + f'</tbody></table><h2>技術ダッシュボードの項目との対応</h2><table class="idx"><tbody>{app}</tbody></table>')
+    for i, part in enumerate(numbered):
+        no = add(f'<h1>番号索引{"（続き）" if i else ""}</h1><table class="idx"><thead><tr><th>分析番号</th><th>原稿番号</th><th>見出し</th><th>ページ</th></tr></thead><tbody>'
+            + "".join(f'<tr><td>{a}</td><td>{c["manuscript_id"]}</td><td>{esc(c["title"])}</td><td>{start[a]}</td></tr>' for a, c in part) + "</tbody></table>")
+        assert no == index + i
+    add(f'<h1>技術ダッシュボードの項目との対応</h1><table class="idx"><tbody>{app}</tbody></table>')
     for i, part in enumerate(chunks(list(D["sources"].values()), 22)):
         no = add(f'<h1>出典{"（続き）" if i else ""}</h1><ul class="refs">' + "".join(
             f'<li><b>{s["source_id"]}</b>{esc(s["title"])}　{esc("、".join(x for x in (s["publisher"], s["date"], s["location"]) if x))}（{s["analysis_id"]}）<br><a href="{esc(s["url"])}">{esc(s["url"])}</a></li>' for s in part) + "</ul>")

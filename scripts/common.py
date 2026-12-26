@@ -19,7 +19,8 @@ QUESTIONS = {
     "順次解決": "課題をどの順序で切り分けて解いたか",
     "関係者協力": "異なる専門や会社の間で何を受け渡したか",
 }
-LEVELS = {1: "周辺的", 2: "限定的", 3: "補助的", 4: "重要", 5: "中核"}
+LEVELS = {1: "欠如", 2: "不足", 3: "標準", 4: "重要", 5: "中核"}
+UNMENTIONED = "言及なし"   # 根拠欄をこの語で始めた軸。値は標準と同じ3に置き、図では白抜きにする
 STAGES = ["研究・技術発表", "参考展示", "サンプル", "製品発表", "商品化", "量産"]
 STATUSES = ["継続", "中断", "撤退", "転用", "未確認"]
 esc = html.escape
@@ -45,6 +46,8 @@ def load(folder=DATA):
         cases[c["analysis_id"]] = c
     for s in read_csv("scores.csv", folder):
         s["value"] = int(s["value"]) if s["value"] else None
+        s["unmentioned"] = s["rationale"].startswith(UNMENTIONED)
+        s["level"] = UNMENTIONED if s["unmentioned"] else LEVELS.get(s["value"], "")
         s["source_ids"] = [x for x in s["source_ids"].split(";") if x]
         cases[s["analysis_id"]]["scores"][s["axis"]] = s
     relations = sorted(read_csv("relations.csv", folder), key=lambda r: (r["app_id"], r["case_id"], int(r["display_order"])))
@@ -55,6 +58,10 @@ def load(folder=DATA):
 
 def values(case):
     return {a: (case["scores"].get(a) or {}).get("value") for a in AXES}
+
+
+def unmentioned(case):
+    return {a for a, s in case["scores"].items() if s["unmentioned"]}
 
 
 def org(case):
