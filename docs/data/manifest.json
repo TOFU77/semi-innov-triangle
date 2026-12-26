@@ -1,0 +1,121 @@
+{
+ "format_version": "1.0",
+ "dataset": "semi-innov-triangle",
+ "title": "技術創出事例分析のデータ",
+ "description": "半導体と、半導体を使う製品・サービスの開発事例80件について、期間、到達段階、六軸の評価と根拠、公開出典、二つの姉妹アプリとの対応をまとめたデータです。",
+ "data_date": "2026-12-26",
+ "data_date_note": "継続状況を確かめた日のうち最も新しいもの",
+ "creator": "福田徹",
+ "homepage": "https://tofu77.github.io/semi-innov-triangle/",
+ "documentation": "https://tofu77.github.io/semi-innov-triangle/data/",
+ "repository": "https://github.com/TOFU77/semi-innov-triangle",
+ "license": {
+  "name": "CC BY-NC 4.0",
+  "url": "https://creativecommons.org/licenses/by-nc/4.0/deed.ja",
+  "applies_to": "作者の要旨、評価、根拠の文章、分類、対応表",
+  "does_not_apply_to": "出典の資料そのもの、企業名・製品名などの第三者の権利、プログラム"
+ },
+ "stability": "公開時点の内容。更新、形式の維持、過去の版の保存は約束しない。",
+ "counts": {
+  "cases": 80,
+  "scores": 480,
+  "sources": 266,
+  "crosswalk": 164
+ },
+ "excluded": [
+  "出典の本文・写真",
+  "編集用の番号、掲載順、画像の権利確認の記録",
+  "個別解説の全文（各事例の article_url で読めます）",
+  "C番号とE番号を直接結ぶ組（I番号を介した対応だけを載せ、機械的には作っていません）"
+ ],
+ "files": [
+  {
+   "table": "cases",
+   "path": "data/cases.json",
+   "url": "https://tofu77.github.io/semi-innov-triangle/data/cases.json",
+   "media_type": "application/json",
+   "encoding": "UTF-8",
+   "records": 80,
+   "bytes": 75732,
+   "sha256": "1e6cde525c7f6f3753b35818958a8d317a64578c58286d26cb85cb742c16a03c",
+   "description": "事例"
+  },
+  {
+   "table": "cases",
+   "path": "data/cases.csv",
+   "url": "https://tofu77.github.io/semi-innov-triangle/data/cases.csv",
+   "media_type": "text/csv",
+   "encoding": "UTF-8 (BOM)",
+   "records": 80,
+   "bytes": 52089,
+   "sha256": "43a4d4ece95c4562f12f43ddbef0f9fefb28267fa9ef48c3d31deeeec34bbfae",
+   "description": "事例"
+  },
+  {
+   "table": "scores",
+   "path": "data/scores.json",
+   "url": "https://tofu77.github.io/semi-innov-triangle/data/scores.json",
+   "media_type": "application/json",
+   "encoding": "UTF-8",
+   "records": 480,
+   "bytes": 191320,
+   "sha256": "8990580ebd9bee6cb63a3bb4d50bb3910e8c10d439cb02babb57c504fe09f9ae",
+   "description": "六軸の評価"
+  },
+  {
+   "table": "scores",
+   "path": "data/scores.csv",
+   "url": "https://tofu77.github.io/semi-innov-triangle/data/scores.csv",
+   "media_type": "text/csv",
+   "encoding": "UTF-8 (BOM)",
+   "records": 480,
+   "bytes": 124059,
+   "sha256": "af678aa9dc0c771b3e7282653d154dbca9d12429f78fd89a10cad4626a1df0ea",
+   "description": "六軸の評価"
+  },
+  {
+   "table": "sources",
+   "path": "data/sources.json",
+   "url": "https://tofu77.github.io/semi-innov-triangle/data/sources.json",
+   "media_type": "application/json",
+   "encoding": "UTF-8",
+   "records": 266,
+   "bytes": 67607,
+   "sha256": "740dc3ac144373467a18588079b80dcf5f0ef839af56d12b52dd31b40561c288",
+   "description": "出典"
+  },
+  {
+   "table": "sources",
+   "path": "data/sources.csv",
+   "url": "https://tofu77.github.io/semi-innov-triangle/data/sources.csv",
+   "media_type": "text/csv",
+   "encoding": "UTF-8 (BOM)",
+   "records": 266,
+   "bytes": 40048,
+   "sha256": "2a2ab0037effa5bea5c238f8c5b37c55985f39aa77dcf2db27dd12c8402bbfcf",
+   "description": "出典"
+  },
+  {
+   "table": "crosswalk",
+   "path": "data/crosswalk.json",
+   "url": "https://tofu77.github.io/semi-innov-triangle/data/crosswalk.json",
+   "media_type": "application/json",
+   "encoding": "UTF-8",
+   "records": 164,
+   "bytes": 75352,
+   "sha256": "b23e2708d3a579ee9bbf74c777858a898567613385714cbecd71ed57886c4946",
+   "description": "三つのアプリの対応表"
+  },
+  {
+   "table": "crosswalk",
+   "path": "data/crosswalk.csv",
+   "url": "https://tofu77.github.io/semi-innov-triangle/data/crosswalk.csv",
+   "media_type": "text/csv",
+   "encoding": "UTF-8 (BOM)",
+   "records": 164,
+   "bytes": 48505,
+   "sha256": "9adc5547d288b18b340ed11a2325ddd44538325f9633dd78c715bcb196cd2061",
+   "description": "三つのアプリの対応表"
+  }
+ ]
+}

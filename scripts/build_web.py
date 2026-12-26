@@ -1,11 +1,13 @@
-"""公開用の一覧、個別解説、読み方、本編用の埋め込みデータを docs/ に生成する。"""
+"""公開用の一覧、個別解説、読み方、本編用の埋め込みデータ、配布用データを docs/ に生成する。"""
 import json
 import shutil
 import sys
 
+import open_data
 import validate
 from common import (ARTICLES, AXES, DOCS, GROUPS, LEVELS, QUESTIONS, ROOT, STAGES, STATUSES, TEMPLATES, USER_LABEL, article, esc, fill,
                     is_user, load, markdown, org, period, values)
+from open_data_core import notice
 from render_chart import GROUP_OF, chart
 
 CONTRAST = ("中断", "撤退", "転用")   # 年表で印を付ける対照事例
@@ -88,6 +90,7 @@ def pane(D, root, current):
 
 
 def page(path, D, root, current=None, **kw):
+    kw = {"head": "", "canonical": D["apps"]["site"] + path.removesuffix("index.html")} | kw
     write(path, fill("page.html", root=root, pane=pane(D, root, current), dashboard=D["apps"]["apps"]["technology"]["home"],
                      valuechain=D["apps"]["apps"]["valuechain"]["home"], **kw))
 
@@ -198,7 +201,8 @@ def reading_rules():
 def guide(D, links):
     body = f'''<div class="from" id="from" hidden></div><div class="guide"><div class="text"><h1>図の読み方</h1>{reading_rules()}
 {markdown((ARTICLES / "theory.md").read_text(encoding="utf-8"))}
-{markdown((ARTICLES / "notes.md").read_text(encoding="utf-8"))}</div>
+{markdown((ARTICLES / "notes.md").read_text(encoding="utf-8"))}
+{notice(open_data.info(D))}</div>
 <div class="fig">{chart(D["cases"]["I0001"])}<p class="soft">例　{esc(D["cases"]["I0001"]["short_title"])}</p></div></div>'''
     page("guide/index.html", D, "../", page="guide", title="図の読み方｜技術創出事例分析", body=body,
          data=script_json({"links": links}), description="六軸と三つの三角形の読み方")
@@ -232,6 +236,7 @@ def build():
     for c in D["cases"].values():
         detail(D, links, c)
     embed(D)
+    open_data.build(D, page)
     print(f"docs/ に {len(D['cases'])} 件を生成しました")
 
 

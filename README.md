@@ -15,6 +15,8 @@
 | `/I0001/`、`/I0001/?case=C16` | 個別解説。`case` があれば本編の項目へ戻るリンクを出す |
 | `/guide/` | 図の読み方、分類と文献、調査上の留保 |
 | `/book.pdf` | 通読版（A4縦、一件を見開き二ページ） |
+| `/data/` | 研究・分析用データの案内。`cases`・`scores`・`sources`・`crosswalk` の JSON と CSV、`manifest.json` |
+| `/sitemap.xml` | 検索エンジン向けの頁の一覧 |
 | `/embed/technology.json` | 本編のポップアップが読む図と対応表 |
 | `/embed/valuechain.json` | EPRVALCHNview の右パネルが読む図と対応表 |
 
@@ -22,7 +24,7 @@
 
 ```
 python scripts/validate.py --dashboard ../semi-tech-dashboard-draft --valuechain ../EPRVALCHNview   # 検査（連携先の番号・見出しとも照合）
-python scripts/build_web.py     # 一覧、個別解説、embed
+python scripts/build_web.py     # 一覧、個別解説、embed、配布用データ
 python scripts/build_pdf.py     # 通読版PDF（playwright と Chromium が必要）
 python -m unittest discover tests
 python -m http.server 8765 -d docs   # 手元で見る
@@ -49,6 +51,15 @@ PDF 以外は Python 3.11 以上の標準ライブラリだけで動きます。
 - 肝心の資料を読めていない軸は値を空欄にする。図はその三角形を塗らず、平均も出さない。
 - 値を入れる軸には、根拠、出典番号、確信度（高・中・低）、暫定（1）か確定（0）かを必ず付ける。
 - 編集用 Drive のリンクは出典に使わない（検査で止まる）。
+
+## 研究・分析用データ
+
+`docs/data/` は外部の人が保存して使うためのもので、画面連携用の `docs/embed/` とは別に作ります。
+
+- 公開する列は `scripts/open_data.py` の `tables()` に挙げた分だけです。台帳に列を足しても、ここに書くまで公開されません。
+- 六軸の `assessment` は、`evaluated`（評価した）、`not_mentioned`（資料に言及がなく3に置いた）、`not_evaluated`（未評価。値は null）を区別します。
+- 三つのアプリをまたぐ対応表（`crosswalk`）は、正本の `relations.csv` があるこのリポジトリで配布します。[EPRVALCHNview](https://tofu77.github.io/EPRVALCHNview/data/) と[技術開発マップ](https://tofu77.github.io/semi-tech-dashboard-draft/data/)は、それぞれのデータを自分のリポジトリから配布します。
+- `scripts/open_data_core.py` は三つのリポジトリで同じ内容です。直すときは三つとも直します。
 
 ## 本編・EPRVALCHNview との連携
 
