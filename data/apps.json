@@ -3,7 +3,7 @@
   "repository": "https://github.com/TOFU77/semi-innov-triangle",
   "apps": {
     "technology": {
-      "name": "半導体技術ダッシュボード",
+      "name": "技術開発マップ",
       "home": "https://tofu77.github.io/semi-tech-dashboard-draft/",
       "case_url": "https://tofu77.github.io/semi-tech-dashboard-draft/#case={case_id}"
     },

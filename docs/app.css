@@ -21,6 +21,7 @@ header.site nav a{color:var(--soft);text-decoration:none;padding:6px 0}
 header.site nav a:hover,header.site nav a[aria-current]{color:var(--text);text-decoration:underline}
 footer.site{margin-top:72px;padding-block:20px 90px;border-top:1px solid var(--line);color:var(--soft);font-size:13px}
 footer.site p{margin:4px 0}
+footer.site .apps{display:flex;flex-wrap:wrap;gap:4px 20px}
 
 /* 左ペイン。ほかのアプリと同じく、下端にマスコットと著作権表示を置く */
 .shell{display:grid;grid-template-columns:272px minmax(0,1fr);border-top:1px solid var(--line)}

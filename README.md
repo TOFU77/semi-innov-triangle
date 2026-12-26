@@ -1,6 +1,6 @@
 # 技術創出事例分析（semi-innov-triangle）
 
-半導体の開発事例を、六軸・三つの三角形の図で読み比べるサイトです。[半導体技術ダッシュボード](https://github.com/TOFU77/semi-tech-dashboard-draft)の事例ポップアップにも図を渡します。
+半導体の開発事例を、六軸・三つの三角形の図で読み比べるサイトです。[技術開発マップ](https://github.com/TOFU77/semi-tech-dashboard-draft)の事例ポップアップにも図を渡します。
 
 公開先（GitHub Pages、`main` の `docs/`）：https://tofu77.github.io/semi-innov-triangle/
 

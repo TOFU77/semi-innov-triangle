@@ -88,7 +88,8 @@ def pane(D, root, current):
 
 
 def page(path, D, root, current=None, **kw):
-    write(path, fill("page.html", root=root, pane=pane(D, root, current), dashboard=D["apps"]["apps"]["technology"]["home"], **kw))
+    write(path, fill("page.html", root=root, pane=pane(D, root, current), dashboard=D["apps"]["apps"]["technology"]["home"],
+                     valuechain=D["apps"]["apps"]["valuechain"]["home"], **kw))
 
 
 def key():

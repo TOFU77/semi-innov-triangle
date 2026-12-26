@@ -80,7 +80,7 @@ def html_book(D):
         no = add(f'<h1>番号索引{"（続き）" if i else ""}</h1><table class="idx"><thead><tr><th>分析番号</th><th>原稿番号</th><th>見出し</th><th>ページ</th></tr></thead><tbody>'
             + "".join(f'<tr><td>{a}</td><td>{c["manuscript_id"]}</td><td>{esc(c["title"])}</td><td>{start[a]}</td></tr>' for a, c in part) + "</tbody></table>")
         assert no == index + i
-    add(f'<h1>技術ダッシュボードの項目との対応</h1><table class="idx"><tbody>{app}</tbody></table>')
+    add(f'<h1>技術開発マップの項目との対応</h1><table class="idx"><tbody>{app}</tbody></table>')
     for i, part in enumerate(chunks(list(D["sources"].values()), 22)):
         no = add(f'<h1>出典{"（続き）" if i else ""}</h1><ul class="refs">' + "".join(
             f'<li><b>{s["source_id"]}</b>{esc(s["title"])}　{esc("、".join(x for x in (s["publisher"], s["date"], s["location"]) if x))}（{s["analysis_id"]}）<br><a href="{esc(s["url"])}">{esc(s["url"])}</a></li>' for s in part) + "</ul>")
