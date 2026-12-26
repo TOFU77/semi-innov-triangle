@@ -160,7 +160,7 @@ def detail(D, links, c):
     else:
         axes = '<p class="soft">この事例の六軸はまだ評価していません。値が低いという意味ではありません。</p>'
     here = ""
-    for app, head in (("technology", "関連する本編の項目"), ("valuechain", "バリューチェーンで見る転換点")):
+    for app, head in (("technology", "技術開発マップで見る転換点"), ("valuechain", "バリューチェーンで見る転換点")):
         if items := "".join(f'<li><a href="{esc(links[l["case_id"]]["url"])}">{esc(l["case_label"])}</a>　<span class="soft">{esc(l["reason"])}</span></li>'
                             for l in c["links"] if l["app_id"] == app):
             here += f'<h2>{head}</h2><ul class="related">{items}</ul>'
