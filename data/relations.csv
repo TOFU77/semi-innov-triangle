@@ -10,8 +10,10 @@ I0020,technology,C07,日本DRAM 64K→1M,related,2,日本との競争による�
 I0019,technology,C07,日本DRAM 64K→1M,related,3,躍進後の日本のDRAMの行方
 I0042,technology,C08,EDAの自立（ケイデンス・シノプシス）,primary,1,設計を自動化するソフトウェアの独立
 I0034,technology,C09,286/386,primary,1,286から386への互換性の継承
-I0034,technology,C10,Pentium、Wintel,related,1,PCの標準となった命令体系
-I0022,technology,C10,Pentium、Wintel,related,2,互換性を離れた後継計画との対照
+I0056,technology,C10,Pentium、Wintel,primary,1,x86を保ったまま内側を作り替えた設計
+I0034,technology,C10,Pentium、Wintel,related,2,PCの標準となった命令体系
+I0022,technology,C10,Pentium、Wintel,related,3,互換性を離れた後継計画との対照
+I0057,technology,C10,Pentium、Wintel,related,4,省電力という別の道を選んだx86互換品
 I0043,technology,C11,ファブレス/ファウンドリ分業,primary,1,設計と製造の分業
 I0045,technology,C12,GPU登場,primary,1,PC向け三次元画像処理の標準化
 I0046,technology,C12,GPU登場,related,2,画像処理から汎用計算への展開
@@ -19,6 +21,9 @@ I0048,technology,C13,FPGA・スイッチASIC・SerDes,primary,1,書き換えら�
 I0028,technology,C13,FPGA・スイッチASIC・SerDes,related,2,書き換えられるスイッチ用半導体の中断
 I0047,technology,C14,ARMコアSoC、IPライセンス,primary,1,低電力の設計と使用許諾
 I0027,technology,C14,ARMコアSoC、IPライセンス,related,2,PC用プロセッサの携帯機器への展開との対照
+I0052,technology,C14,ARMコアSoC、IPライセンス,related,3,電話機に組み込む通信用半導体の自社開発
+I0053,technology,C14,ARMコアSoC、IPライセンス,related,4,一社の顧客に頼ったモデム事業の撤退
+I0069,technology,C14,ARMコアSoC、IPライセンス,related,5,省電力の処理装置に大きな需要を生んだ電話
 I0037,technology,C15,NANDフラッシュ,primary,1,直列構造による費用の低減
 I0010,technology,C15,NANDフラッシュ,related,2,NANDフラッシュの後続技術
 I0014,technology,C15,NANDフラッシュ,related,3,別の原理で容量と速さを狙った製品との対照
@@ -32,24 +37,31 @@ I0044,technology,C18,先端ファウンドリ3社に収斂、FinFET,primary,1,�
 I0021,technology,C18,先端ファウンドリ3社に収斂、FinFET,related,2,7nm世代の開発中止との対照
 I0041,technology,C19,EUV=ASML独占,primary,1,光源と鏡の開発から量産まで
 I0025,technology,C19,EUV=ASML独占,related,2,先に止まった157nm露光との対照
+I0060,technology,C19,EUV=ASML独占,related,3,EUV露光の原版材料を調べる装置
+I0061,technology,C19,EUV=ASML独占,related,4,原版を使わない電子線描画との対照
 I0010,technology,C20,3D NAND・HBM,primary,1,NANDの立体化と周辺回路の配置変更
 I0011,technology,C20,3D NAND・HBM,related,2,NANDの立体化と周辺回路の配置変更
 I0038,technology,C20,3D NAND・HBM,related,3,DRAMの積層と規格化
 I0016,technology,C20,3D NAND・HBM,related,4,別の接続方式を採った積層メモリとの対照
 I0046,technology,C21,GPGPU、AlexNet(2012),primary,1,科学計算の環境から深層学習へ
 I0023,technology,C21,GPGPU、AlexNet(2012),related,2,同じ時期の別構造との対照
+I0058,technology,C21,GPGPU、AlexNet(2012),related,3,自社の用途に絞ったAI専用チップ
 I0050,technology,C22,SiC,primary,1,結晶の改良から溝型の素子へ
 I0029,technology,C22,SiC,related,2,接合型素子を選んだ企業との対照
+I0064,technology,C22,SiC,related,3,SiCの前から使われるシリコンの電力素子
 I0005,technology,C23,車載CMOSセンサ、積層,primary,1,車載用途の課題と画素・回路の分離
 I0002,technology,C23,車載CMOSセンサ、積層,related,2,車載用途の課題と画素・回路の分離
 I0003,technology,C24,ハイブリッドボンディング量産（伏流）,primary,1,接合技術を撮像素子とメモリで見比べる
 I0011,technology,C24,ハイブリッドボンディング量産（伏流）,related,2,接合技術を撮像素子とメモリで見比べる
 I0046,technology,C25,GPU(Blackwell系),related,1,AI向けGPUのソフトウェアの基礎
 I0024,technology,C25,GPU(Blackwell系),related,2,AI専用チップの開発中止との対照
-I0038,technology,C26,CoWoS・HBM・チップレット,primary,1,計算チップの隣に置く積層メモリ
-I0016,technology,C26,CoWoS・HBM・チップレット,related,2,独自の接続方式との対照
+I0058,technology,C25,GPU(Blackwell系),related,3,GPUに頼らず自社で設計した専用チップ
+I0059,technology,C26,CoWoS・HBM・チップレット,primary,1,チップとメモリを並べてつなぐ技術
+I0038,technology,C26,CoWoS・HBM・チップレット,related,2,計算チップの隣に置く積層メモリ
+I0016,technology,C26,CoWoS・HBM・チップレット,related,3,独自の接続方式との対照
 I0050,technology,C27,SiC/GaN,primary,1,SiC素子の低損失化
 I0051,technology,C27,SiC/GaN,related,2,シリコン上のGaN素子
+I0065,technology,C27,SiC/GaN,related,3,GaN基板を使う縦型素子の中断
 I0044,technology,C28,2nm GAA、Rapidus・JASM,related,1,GAAの前の立体構造
 I0021,technology,C28,2nm GAA、Rapidus・JASM,related,2,先端世代の投資をやめた判断との対照
 I0049,technology,C29,光モジュール・CPO,primary,1,光部品をシリコンに集める技術
@@ -92,6 +104,7 @@ I0017,valuechain,E086,2008 東芝（→キオクシア）：ソニーの長崎 C
 I0021,valuechain,E090,2009 AMD：製造を GlobalFoundries として分離（ファブレス化）,related,1,分離した製造会社のその後
 I0050,valuechain,E091,2009 ローム：SiCrystal を買収（SiC 基板を内製）,related,1,SiC素子の開発
 I0047,valuechain,E094,2010 Apple：A4：自社設計 SoC,related,1,土台となったARMの設計
+I0069,valuechain,E094,2010 Apple：A4：自社設計 SoC,related,2,他社製の半導体で始まった初代
 I0041,valuechain,E099,2012 ASML：顧客3社の共同出資と Cymer 買収,primary,1,顧客が支えたEUV露光の開発
 I0019,valuechain,E100,2012 NEC（→エルピーダ）：エルピーダ破綻（翌年 Micron へ）,primary,1,エルピーダの開発と破綻
 I0002,valuechain,E101,2012 ソニー：積層型 CMOS センサ,primary,1,積層型CMOSの開発
@@ -102,9 +115,13 @@ I0016,valuechain,E105,2013 SK hynix：世界初の HBM,related,2,別の方式の
 I0019,valuechain,E107,2013 Micron：エルピーダを取得（広島工場）,related,1,取得されたエルピーダの開発
 I0021,valuechain,E110,2014 IBM：半導体製造を GlobalFoundries へ譲渡,related,1,譲渡先での先端開発の中止
 I0048,valuechain,E115,2015 Intel：Altera 買収（FPGA）,related,1,書き換えられる論理回路の始まり
-I0024,valuechain,E116,2015 Google（Alphabet）：TPU を自社設計,related,1,同じ用途を目指した専用チップの中止
-I0038,valuechain,E123,2016 TSMC：InFO・CoWoS で後工程を取り込む,related,1,計算チップの隣に置くメモリ
-I0041,valuechain,E131,2017 レーザーテック：EUV 光でのマスクブランクス検査装置,related,1,検査の対象となるEUV露光
+I0058,valuechain,E116,2015 Google（Alphabet）：TPU を自社設計,primary,1,計算量の見積もりから生まれた専用チップ
+I0024,valuechain,E116,2015 Google（Alphabet）：TPU を自社設計,related,2,同じ用途を目指した専用チップの中止
+I0071,valuechain,E116,2015 Google（Alphabet）：TPU を自社設計,related,3,検索の費用を機械から見直した前史
+I0059,valuechain,E123,2016 TSMC：InFO・CoWoS で後工程を取り込む,primary,1,CoWoSの開発と、安価なInFOへの展開
+I0038,valuechain,E123,2016 TSMC：InFO・CoWoS で後工程を取り込む,related,2,計算チップの隣に置くメモリ
+I0060,valuechain,E131,2017 レーザーテック：EUV 光でのマスクブランクス検査装置,primary,1,EUV光で内部の欠陥を見つける装置
+I0041,valuechain,E131,2017 レーザーテック：EUV 光でのマスクブランクス検査装置,related,2,検査の対象となるEUV露光
 I0010,valuechain,E134,2018 東芝（→キオクシア）：メモリ事業を分社・売却（キオクシア）,related,1,三次元NANDの開発
 I0011,valuechain,E134,2018 東芝（→キオクシア）：メモリ事業を分社・売却（キオクシア）,related,2,分社後に続いた接合技術
 I0050,valuechain,E139,2019 STMicroelectronics：Norstel 買収（SiC 基板を内製）,related,1,SiC素子の開発
@@ -118,9 +135,11 @@ I0041,valuechain,E164,2023 ASML：High-NA EUV の出荷開始,related,1,前の�
 I0046,valuechain,E169,2023 AMD：MI300 で AI アクセラレータに参入,related,1,先行したGPU計算の環境
 I0038,valuechain,E169,2023 AMD：MI300 で AI アクセラレータに参入,related,2,隣に置く積層メモリ
 I0051,valuechain,E175,2023 Infineon：GaN Systems 買収,related,1,GaN素子の開発
+I0065,valuechain,E175,2023 Infineon：GaN Systems 買収,related,2,別の構造を選んだGaN企業の中断
 I0050,valuechain,E176,2023 三菱電機：8 インチ SiC の新工場を決定,related,1,SiC素子の開発
 I0050,valuechain,E179,2023 ローム：ソーラーフロンティアの国富工場を取得（SiC 増産）,related,1,SiC素子の開発
-I0038,valuechain,E180,2024 TSMC：CoWoS の生産能力を倍増,related,1,計算チップの隣に置くメモリ
+I0059,valuechain,E180,2024 TSMC：CoWoS の生産能力を倍増,primary,1,客のない時期から続いた開発
+I0038,valuechain,E180,2024 TSMC：CoWoS の生産能力を倍増,related,2,計算チップの隣に置くメモリ
 I0038,valuechain,E181,2024 SK hynix：NVIDIA と設計段階から HBM を共創,primary,1,量産に至るHBMの開発
 I0038,valuechain,E182,2024 Micron：HBM3E を NVIDIA に供給,related,1,先行したHBMの開発
 I0016,valuechain,E182,2024 Micron：HBM3E を NVIDIA に供給,related,2,マイクロンが以前に開発した積層メモリ
@@ -129,3 +148,12 @@ I0023,valuechain,E189,2025 Intel：Falcon Shores を社内評価用に格下げ,
 I0038,valuechain,E190,2025 Samsung電子：HBM 認定で SK hynix に先行を許す,related,1,先行したHBMの開発
 I0042,valuechain,E191,2025 Synopsys：Ansys 買収（シミュレーション）,related,1,会社の出発点となった論理合成
 I0051,valuechain,E204,2026 住友電気工業：窒素極性 GaN HEMT の量産技術（NEDO）,related,1,GaNを電力素子に使う開発
+I0062,valuechain,E204,2026 住友電気工業：窒素極性 GaN HEMT の量産技術（NEDO）,related,2,電子を別の層へ移すHEMTの始まり
+I0066,valuechain,E012,1982 Texas Instruments：DSP（TMS320）を発売,primary,1,書き換えられる信号処理プロセッサ
+I0058,valuechain,E168,2023 Google（Alphabet）：Gemini を TPU 上で一体開発,related,1,最初の世代のTPUの開発
+I0052,valuechain,E192,2025 Apple：C1 モデムを自社設計,primary,1,試作のやり直しから製品まで
+I0053,valuechain,E192,2025 Apple：C1 モデムを自社設計,related,2,アップルが買い取った事業の経緯
+I0067,valuechain,E041,1997 トヨタ自動車：プリウス：HV 用パワー半導体を自社開発,primary,1,電力を扱う半導体の過熱に取り組んだ車
+I0068,valuechain,E041,1997 トヨタ自動車：プリウス：HV 用パワー半導体を自社開発,related,2,電池だけで走る車を先に作った対照
+I0069,valuechain,E089,2008 ソフトバンク：iPhone を国内で発売,primary,1,国内発売の前年に出た初代の開発
+I0070,valuechain,E089,2008 ソフトバンク：iPhone を国内で発売,related,2,約13年早く似た姿を描いた端末

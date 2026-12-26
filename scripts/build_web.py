@@ -4,8 +4,8 @@ import shutil
 import sys
 
 import validate
-from common import (ARTICLES, AXES, DOCS, GROUPS, LEVELS, QUESTIONS, ROOT, STAGES, STATUSES, TEMPLATES, article, esc, fill,
-                    load, markdown, org, period, values)
+from common import (ARTICLES, AXES, DOCS, GROUPS, LEVELS, QUESTIONS, ROOT, STAGES, STATUSES, TEMPLATES, USER_LABEL, article, esc, fill,
+                    is_user, load, markdown, org, period, values)
 from render_chart import GROUP_OF, chart
 
 CONTRAST = ("中断", "撤退", "転用")   # 年表で印を付ける対照事例
@@ -53,7 +53,7 @@ def pane(D, root, current):
         rows = "".join(
             f'<li data-id="{c["analysis_id"]}"><a href="{root}{c["analysis_id"]}/" data-keep="{c["analysis_id"]}"{" aria-current=page" if c is current else ""}>'
             f'<span class="y">{c["start_year"] or c["end_year"] or "—"}</span><span>{esc(c["short_title"])}</span>'
-            + (f'<small>{c["status"]}</small>' if c["status"] in CONTRAST else "") + "</a></li>" for c in cs)
+            + (f'<small>{"・".join(marks)}</small>' if (marks := ["使い手"] * is_user(c) + [c["status"]] * (c["status"] in CONTRAST)) else "") + "</a></li>" for c in cs)
         index += f'<details{" open" if current in cs else ""}><summary>{d}<span class="n">{len(cs)}</span></summary><ol>{rows}</ol></details>'
 
     def box(name, value, hit, text=None):
@@ -72,7 +72,6 @@ def pane(D, root, current):
     uniq = lambda it: list(dict.fromkeys(it))
     is_ = lambda k, v: lambda c: c[k] == v
     rest = (select("decade", "年代", list(years)) + select("org", "企業", uniq(o for c in cases for o in c["orgs"]))
-            + select("industry", "産業", uniq(c["industry"] for c in cases))
             + select("stage", "到達段階", [s for s in STAGES if any(c["stage"] == s for c in cases)]))
     return f'''<form id="find" action="{root}" role="search">
 <input type="search" name="q" placeholder="事例・企業を探す" aria-label="事例・企業を探す" autocomplete="off">
@@ -80,6 +79,7 @@ def pane(D, root, current):
 <section><h2>年表</h2><p class="hint">起点の年で並べています。</p><div id="years">{index}</div></section>
 <section><h2>類型で探す</h2>
 <h3>動かした力</h3><p class="hint">中核は値が5、弱いは1か2の軸です。</p>{"".join(map(power, AXES))}
+<h3>事例の種類</h3><div class="chips">{box("kind", "maker", lambda c: not is_user(c), "半導体の開発")}{box("kind", "user", is_user, USER_LABEL)}</div>
 <h3>その後</h3><div class="chips">{"".join(box("status", s, is_("status", s)) for s in STATUSES if any(c["status"] == s for c in cases))}</div>
 <h3>技術分野</h3><div class="chips">{"".join(box("field", f, is_("field", f)) for f in uniq(c["field"] for c in cases))}</div>
 <details class="rest"><summary>ほかの条件</summary>{rest}</details>
@@ -111,15 +111,16 @@ def lineup(D, links):
 </article>''' for a, c in D["cases"].items())
     data = {
         "axes": AXES, "groups": GROUPS, "groupOf": GROUP_OF, "questions": QUESTIONS, "links": links,
-        "cases": {a: {"short": c["short_title"], "orgs": c["orgs"], "period": period(c), "decade": decade(c), "industry": c["industry"],
+        "cases": {a: {"short": c["short_title"], "orgs": c["orgs"], "period": period(c), "decade": decade(c), "kind": "user" if is_user(c) else "maker",
                       "field": c["field"], "stage": c["stage"], "status": c["status"], "year": c["start_year"] or c["end_year"],
                       "scores": {x: {"value": s["value"], "level": s["level"], "rationale": s["rationale"], "confidence": s["confidence"],
                                      "sources": s["source_ids"]} for x, s in c["scores"].items()}}
                   for a, c in D["cases"].items()},
         "sources": {k: {"title": s["title"], "url": s["url"]} for k, s in D["sources"].items()},
     }
+    users = sum(map(is_user, D["cases"].values()))
     body = f'''<div class="lead"><h1>技術の開発を動かした力を、読み比べる</h1>
-<p>半導体の{len(D["cases"])}の開発事例を、同じ六軸の図で並べました。中央は、記した二つの出来事の間の年数です。2〜4件を選ぶと、軸ごとの根拠を並べて読めます。</p>{key()}</div>
+<p>半導体の{len(D["cases"]) - users}の開発事例と、参考として{USER_LABEL}の{users}事例を、同じ六軸の図で並べました。中央は、記した二つの出来事の間の年数です。2〜4件を選ぶと、軸ごとの根拠を並べて読めます。</p>{key()}</div>
 <div class="from" id="from" hidden></div>
 <div class="controls"><p class="count" id="count" role="status"></p>{controls}</div>
 <div class="lineup" id="lineup">{cards}</div>
@@ -189,6 +190,7 @@ def reading_rules():
     return f'''<p>六軸は、開発に参加した人々や組織が持ち寄った力を、事例ごとに読み取るためのものです。ミンツバーグの Art、Craft、Science を手掛かりにした独自の整理で、個人の能力評価や企業の順位付けには使いません。</p>
 <ul class="axes">{rows}</ul>
 <h3>値の目安</h3><p>{"、".join(f"{k}＝{v}" for k, v in LEVELS.items())}。3は、開発を進めるうえで通常の働きをしたと読める場合です。2は、弱さが開発の妨げになったと資料から分かる場合、1は、欠けていたことが中断や撤退の主な原因になったと分かる場合に限って付けます。読んだ資料に記述のない軸は「言及なし」とし、標準と同じ3の位置に白抜きの丸で示します。標準だったと確かめたわけではありません。止まったという結果だけを理由に、低い値は付けません。値は一つの事例の中での強弱で、事例どうしや企業の優劣は表しません。六軸の総合点は作りません。肝心の資料を読めていない軸は空欄とし、その軸を含む三角形は塗りません。</p>
+<h3>{USER_LABEL}</h3><p>左上に「{USER_LABEL}」と記した図は、参考事例です。車、情報機器、ネットサービスなど、半導体を使って製品や事業を作った側の開発を取り上げ、需要がどう生まれたかを読むために加えました。六軸の付け方は、半導体の開発事例と同じです。</p>
 <h3>中央の年数</h3><p>終点の年から起点の年を引いた概数です。着手、公表、サンプル、量産など、起点と終点の出来事は事例ごとに異なるため、年数だけで開発の速さは比べられません。時期が分からない場合は「—」とします。</p>
 <h3>確信度</h3><p>値ごとに、根拠、出典、確信度（高・中・低）を示します。値は公開資料に基づく読み取りで、新しい資料が見つかれば改めます。</p>'''
 
@@ -211,7 +213,7 @@ def embed(D):
                 rel.setdefault(r["case_id"], []).append({"id": r["analysis_id"], "relation": r["relation"]})
                 c = D["cases"][r["analysis_id"]]
                 used[r["analysis_id"]] = {"title": c["title"], "org": org(c), "period": period(c), "summary": c["summary"],
-                                          "scored": scored(c), "svg": chart(c, small=True)}
+                                          "scored": scored(c), "user": is_user(c), "svg": chart(c, small=True)}
         write(f"embed/{app}.json", json.dumps({"schema": 1, "site": D["apps"]["site"], "links": rel, "cases": used}, ensure_ascii=False, indent=1))
 
 

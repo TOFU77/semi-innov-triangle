@@ -8,7 +8,7 @@
 import sys
 from math import cos, hypot, radians, sin
 
-from common import AXES, GROUPS, center, esc, load, unmentioned, values
+from common import AXES, GROUPS, USER_LABEL, center, esc, is_user, load, unmentioned, values
 
 UNIT = 44.8   # 寄与1段階あたりの長さ
 HUB = 42      # 中央の円の半径
@@ -40,7 +40,7 @@ def point(axis, value):
     return value * UNIT * cos(a), -value * UNIT * sin(a)
 
 
-def svg(vals, mid, title, theme="screen", small=False, hollow=()):
+def svg(vals, mid, title, theme="screen", small=False, hollow=(), user=False):
     t, out = THEMES[theme], []
     n = lambda v: f"{v:.1f}".rstrip("0").rstrip(".").replace("-0", "0") if abs(v) < 0.05 else f"{v:.1f}"
 
@@ -93,14 +93,19 @@ def svg(vals, mid, title, theme="screen", small=False, hollow=()):
         if upper:
             body = f'<tspan x="{x}" y="{y - 21}">{upper}</tspan><tspan x="{x}" y="{y + 21}">{body}</tspan>'
         out.append(f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-size="35" fill="{t[GROUP_OF[a]][0]}">{body}</text>')
+    if user:   # 参考事例の印。左上の、軸名と図形のどちらにも掛からない場所に置く
+        x, y, w, h, size = (-286, -146, 128, 80, 28) if small else (-350, -204, 142, 90, 31)
+        out.append(f'<g class="user"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{t["hub"]}"/>'
+                   f'<text text-anchor="middle" font-size="{size}" fill="{t["hub_text"]}"><tspan x="{x + w // 2}" y="{y + h // 2 - 7}">半導体の</tspan>'
+                   f'<tspan x="{x + w // 2}" y="{y + h // 2 + size - 3}">使い手</tspan></text></g>')
     said = "、".join(f"{a} {vals[a] or '未評価'}{'（言及なし）' if a in hollow else ''}" for a in AXES)
-    label = esc(f"{title}。{said}。期間 {'未確認' if mid == '—' else mid}")
+    label = esc(f"{title}。{f'参考事例（{USER_LABEL}）。' if user else ''}{said}。期間 {'未確認' if mid == '—' else mid}")
     return (f'<svg class="tri" xmlns="http://www.w3.org/2000/svg" viewBox="{"-288 -194 576 392" if small else "-352 -276 704 552"}" role="img" aria-label="{label}" '
             f'font-family="\'Noto Sans JP\',\'Hiragino Sans\',\'Yu Gothic UI\',Meiryo,sans-serif" font-weight="400">{"".join(out)}</svg>')
 
 
 def chart(case, theme="screen", small=False):
-    return svg(values(case), center(case), case["short_title"], theme, small, unmentioned(case))
+    return svg(values(case), center(case), case["short_title"], theme, small, unmentioned(case), is_user(case))
 
 
 if __name__ == "__main__":   # 例: python scripts/render_chart.py I0001 print > I0001.svg

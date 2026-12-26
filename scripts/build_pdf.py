@@ -7,7 +7,7 @@ import sys
 
 import validate
 from build_web import case_links, reading_rules, scored
-from common import ARTICLES, AXES, DOCS, ROOT, TEMPLATES, article, esc, load, markdown, org, period
+from common import ARTICLES, AXES, DOCS, ROOT, TEMPLATES, USER_LABEL, article, esc, is_user, load, markdown, org, period
 from render_chart import GROUP_OF, chart
 
 FIT = """min => [...document.querySelectorAll('.flow')].map(el => {
@@ -38,8 +38,8 @@ def html_book(D):
     done = [c for c in cases if scored(c)][:3]
     add('<div class="cover"><div><h1>技術創出事例分析</h1><p>半導体の開発を動かした力を、読み比べる</p></div><div class="trio">'
         + "".join(f'<div>{chart(c, "print")}<p>{esc(c["short_title"])}</p></div>' for c in done)
-        + f'</div><p class="soft">通読版　{max(c["as_of"] for c in cases)}時点　全{len(cases)}件（六軸を評価済み {sum(map(scored, cases))}件）<br>© 2026 福田徹 · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ja">CC BY-NC 4.0</a><br><small>オリジナルの解説・図表・データに適用（第三者の権利を除く）。企業名・製品名は各社の商標です。出来事の解釈は資料に基づく試案です。</small></p></div>', flow=False)
-    toc = [("図の読み方", "", 4), ("分類と文献", "", 5)] + [(f'{c["analysis_id"]}　{c["title"]}', c["status"], start[c["analysis_id"]]) for c in cases] + [
+        + f'</div><p class="soft">通読版　{max(c["as_of"] for c in cases)}時点　全{len(cases)}件（うち{USER_LABEL}の参考事例{sum(map(is_user, cases))}件、六軸を評価済み {sum(map(scored, cases))}件）<br>© 2026 福田徹 · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ja">CC BY-NC 4.0</a><br><small>オリジナルの解説・図表・データに適用（第三者の権利を除く）。企業名・製品名は各社の商標です。出来事の解釈は資料に基づく試案です。</small></p></div>', flow=False)
+    toc = [("図の読み方", "", 4), ("分類と文献", "", 5)] + [(f'{c["analysis_id"]}　{c["title"]}', ("使い手・" if is_user(c) else "") + c["status"], start[c["analysis_id"]]) for c in cases] + [
         ("図版一覧", "", gallery), ("調査上の留保", "", notes), ("番号索引", "", index), ("出典", "", refs)]
     half = (len(toc) + 1) // 2
     for i, part in enumerate((toc[:half], toc[half:])):
@@ -53,7 +53,7 @@ def html_book(D):
         tech, force, column = article(a)
         no = add(f'<div class="head"><h1>{esc(c["title"])}</h1><p>{a}　{esc(org(c))}　{esc(period(c))}</p></div><h2>技術の変化</h2>{markdown(tech)}{markdown(column) if column else ""}')
         assert no == start[a] and no % 2 == 0
-        facts = [("技術の変化", c["change_tech"]), ("用途の変化", c["change_use"]), ("期間", period(c)), ("期間の注", c["period_note"]),
+        facts = [("事例の種類", f"{USER_LABEL}（参考事例）" if is_user(c) else ""), ("技術の変化", c["change_tech"]), ("用途の変化", c["change_use"]), ("期間", period(c)), ("期間の注", c["period_note"]),
                  ("到達段階", c["stage"]), ("継続状況", f'{c["status"]}（{c["as_of"]}時点）'),
                  ("出典", "、".join(s["source_id"] for s in c["sources"]))]
         dl = "<dl>" + "".join(f"<dt>{k}</dt><dd>{esc(v)}</dd>" for k, v in facts if v) + "</dl>"

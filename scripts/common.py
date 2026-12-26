@@ -23,6 +23,7 @@ LEVELS = {1: "欠如", 2: "不足", 3: "標準", 4: "重要", 5: "中核"}
 UNMENTIONED = "言及なし"   # 根拠欄をこの語で始めた軸。値は標準と同じ3に置き、図では白抜きにする
 STAGES = ["研究・技術発表", "参考展示", "サンプル", "製品発表", "商品化", "量産"]
 STATUSES = ["継続", "中断", "撤退", "転用", "未確認"]
+USER_LABEL = "半導体の使い手"   # 産業が「半導体」以外の事例。参考事例として図と一覧に印を付ける
 esc = html.escape
 
 
@@ -62,6 +63,10 @@ def values(case):
 
 def unmentioned(case):
     return {a for a, s in case["scores"].items() if s["unmentioned"]}
+
+
+def is_user(case):
+    return case["industry"] != "半導体"
 
 
 def org(case):

@@ -70,13 +70,13 @@
   const years = $$("#years details");
   function arrange() {
     const on = n => boxes.filter(b => b.name === n && b.checked).map(b => b.value);
-    const core = on("core"), weak = on("weak"), any = { status: on("status"), field: on("field") };
+    const core = on("core"), weak = on("weak"), any = { status: on("status"), field: on("field"), kind: on("kind") };
     const terms = plain(words.value).split(/\s+/).filter(Boolean);
     const f = Object.fromEntries(selects.map(s => [s.name, s.value]));
     const ids = Object.keys(C);
     const ok = i => (!f.decade || C[i].decade === f.decade) && (!f.org || C[i].orgs.includes(f.org)) &&
-      ["industry", "stage"].every(k => !f[k] || C[i][k] === f[k]) &&
-      ["status", "field"].every(k => !any[k].length || any[k].includes(C[i][k])) &&
+      ["stage"].every(k => !f[k] || C[i][k] === f[k]) &&
+      ["status", "field", "kind"].every(k => !any[k].length || any[k].includes(C[i][k])) &&
       core.every(a => C[i].scores[a].value === 5) && weak.every(a => (C[i].scores[a].value || 3) < 3) &&
       terms.every(t => text[i].includes(t));
     const val = i => f.sort === "id" ? 0 : f.sort ? score(C[i], f.sort) : C[i].year;
