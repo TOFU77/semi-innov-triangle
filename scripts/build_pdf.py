@@ -33,7 +33,9 @@ def html_book(D):
     gallery = first + 2 * len(cases)
     notes = gallery + len(chunks(cases, 9))
     numbered = chunks(sorted(D["cases"].items()), 26)
-    index, refs = notes + 1, notes + 2 + len(numbered)
+    items = chunks([(k, v) for k, v in sorted(case_links(D).items()) if v["app"] == "technology"], 24)
+    index = notes + 1
+    refs = index + len(numbered) + len(items)
 
     done = [c for c in cases if scored(c)][:3]
     add('<div class="cover"><div><h1>技術創出事例分析</h1><p>半導体の開発を動かした力を、読み比べる</p></div><div class="trio">'
@@ -74,13 +76,13 @@ def html_book(D):
             f'<div><h3>{esc(c["short_title"])}</h3>{chart(c, "print")}<p>{c["analysis_id"]}　{start[c["analysis_id"]]}ページ<br>{esc(period(c))}</p></div>' for c in part) + "</div>")
         assert no == gallery + i
     assert notes == add(markdown((ARTICLES / "notes.md").read_text(encoding="utf-8")))
-    links = case_links(D)
-    app = "".join(f'<tr><td>{k}　{esc(v["label"])}</td><td>{"、".join(v["ids"])}</td></tr>' for k, v in sorted(links.items()) if v["app"] == "technology")
     for i, part in enumerate(numbered):
         no = add(f'<h1>番号索引{"（続き）" if i else ""}</h1><table class="idx"><thead><tr><th>分析番号</th><th>原稿番号</th><th>見出し</th><th>ページ</th></tr></thead><tbody>'
             + "".join(f'<tr><td>{a}</td><td>{c["manuscript_id"]}</td><td>{esc(c["title"])}</td><td>{start[a]}</td></tr>' for a, c in part) + "</tbody></table>")
         assert no == index + i
-    add(f'<h1>技術開発マップの項目との対応</h1><table class="idx"><tbody>{app}</tbody></table>')
+    for i, part in enumerate(items):
+        add(f'<h1>技術開発マップの項目との対応{"（続き）" if i else ""}</h1><table class="idx"><tbody>'
+            + "".join(f'<tr><td>{k}　{esc(v["label"])}</td><td>{"、".join(v["ids"])}</td></tr>' for k, v in part) + "</tbody></table>")
     for i, part in enumerate(chunks(list(D["sources"].values()), 22)):
         no = add(f'<h1>出典{"（続き）" if i else ""}</h1><ul class="refs">' + "".join(
             f'<li><b>{s["source_id"]}</b>{esc(s["title"])}　{esc("、".join(x for x in (s["publisher"], s["date"], s["location"]) if x))}（{s["analysis_id"]}）<br><a href="{esc(s["url"])}">{esc(s["url"])}</a></li>' for s in part) + "</ul>")

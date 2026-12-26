@@ -94,7 +94,7 @@ I0040,valuechain,E042,1998 信越化学：KrF フォトレジストに参入,rel
 I0019,valuechain,E045,1999 NEC（→エルピーダ）：DRAM を日立との合弁（エルピーダ）へ切り出す,primary,1,合弁から始まったDRAM事業
 I0017,valuechain,E054,2001 ソニー：Cell を東芝・IBM と開発し、製造まで持つ,primary,1,Cellの開発
 I0019,valuechain,E059,2003 三菱電機：DRAM をエルピーダへ譲渡,related,1,事業を集めたエルピーダのその後
-I0051,valuechain,E061,2003 住友電気工業：GaN 基板の量産を始める,related,1,GaNを電力素子に使う別の道
+I0051,valuechain,E061,2003 住友電気工業：GaN 基板の量産を始める,related,2,GaNを電力素子に使う別の道
 I0001,valuechain,E062,2004 ソニー：CCD から CMOS へ軸足を移す,primary,1,裏面照射型CMOSの開発
 I0025,valuechain,E068,2006 ASML：液浸露光でニコンを逆転,related,1,液浸の登場で止まった157nm露光
 I0039,valuechain,E068,2006 ASML：液浸露光でニコンを逆転,related,2,競争相手だったニコンの出発点
@@ -162,4 +162,26 @@ I0069,valuechain,E089,2008 ソフトバンク：iPhone を国内で発売,primar
 I0070,valuechain,E089,2008 ソフトバンク：iPhone を国内で発売,related,2,約13年早く似た姿を描いた端末
 I0077,valuechain,E074,2006 アマゾン：S3・EC2 でクラウドを開業,primary,1,社内の必要から外へ売る基盤になるまで
 I0078,valuechain,E074,2006 アマゾン：S3・EC2 でクラウドを開業,related,2,同じ月に公開した時間貸しの対照
-I0077,valuechain,E135,2018 アマゾン：Arm ベースの自社 CPU「Graviton」を投入,related,1,自社CPUの土台となったクラウドの始まり
+I0077,valuechain,E135,2018 アマゾン：Arm ベースの自社 CPU「Graviton」を投入,related,2,自社CPUの土台となったクラウドの始まり
+I0081,technology,C14,ARMコアSoC、IPライセンス,related,6,電話用の自社設計をパソコンへ広げた例
+I0081,valuechain,E141,2020 Apple：M1：Mac の CPU を自社設計に,primary,1,電話で育てた設計をMacへ広げるまで
+I0081,valuechain,E085,2008 Apple：P.A. Semi 買収（SoC 設計の取り込み）,related,1,買収した設計会社から始まる自社チップ
+I0082,technology,C18,先端ファウンドリ3社に収斂、FinFET,related,3,先頭を走った会社の微細化の遅れ
+I0082,valuechain,E133,2018 Intel：10nm の遅延,primary,1,高い密度の目標と、延び続けた量産
+I0083,technology,C25,GPU(Blackwell系),related,4,クラウドの会社が自ら設計したAI用チップ
+I0083,valuechain,E117,2015 アマゾン：Annapurna Labs を買収（チップ設計を取り込む）,primary,1,協業から買収へ進んだチップ設計
+I0083,valuechain,E135,2018 アマゾン：Arm ベースの自社 CPU「Graviton」を投入,primary,1,市場の準備を待って出した自社CPU
+I0083,valuechain,E195,2025 アマゾン：Project Rainier：Trainium2 を50万基超つなぐ,primary,1,多数のチップを一つの計算機として使う
+I0083,valuechain,E202,2026 アマゾン：Trainium を社外にも売る方針を表明（2027 年後半の予定）,primary,1,社内用から社外への販売へ
+I0084,technology,C21,GPGPU、AlexNet(2012),related,4,学習の計算に絞った日本のAIチップ
+I0084,valuechain,E136,2018 Preferred Networks：MN-Core を自社設計,primary,1,天文の計算機から深層学習のチップへ
+I0085,technology,C14,ARMコアSoC、IPライセンス,related,7,設計の手間を減らして携帯電話の作り手を増やす
+I0085,valuechain,E064,2005 MediaTek：ターンキーで携帯の開発費を下げる,primary,1,半完成の電話を売り、作り手を増やす
+I0086,valuechain,E061,2003 住友電気工業：GaN 基板の量産を始める,primary,1,欠陥を集める結晶成長から量産まで
+I0087,technology,C08,EDAの自立（ケイデンス・シノプシス）,related,2,設計ソフトの首位企業がつまずいた作り直し
+I0087,valuechain,E205,1981 Siemens EDA（旧 Mentor Graphics）：ワークステーションで動く設計ツールで創業,related,1,創業時の製品を作り直した後の世代
+I0088,technology,C08,EDAの自立（ケイデンス・シノプシス）,related,3,設計図の検証で標準になったソフトウェア
+I0088,valuechain,E212,2017 Siemens EDA（旧 Mentor Graphics）：Siemens が Mentor Graphics を買収,related,1,買収された会社の柱に育った検証ソフト
+I0089,valuechain,E029,1989 トヨタ自動車：広瀬工場で車載半導体の内製を始める,primary,1,買う部品の中身を知るための内製
+I0089,valuechain,E143,2020 デンソー：トヨタの電子部品事業（広瀬工場）を集約,related,1,自社で育てた工場をグループの専門会社へ
+I0089,valuechain,E147,2020 トヨタ自動車：電子部品事業（広瀬工場）をデンソーへ移管,related,1,約30年続けた内製の移管
