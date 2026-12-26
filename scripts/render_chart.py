@@ -93,7 +93,7 @@ def svg(vals, mid, title, theme="screen", small=False):
     said = "、".join(f"{a} {vals[a] or '未評価'}" for a in AXES)
     label = esc(f"{title}。{said}。期間 {'未確認' if mid == '—' else mid}")
     return (f'<svg class="tri" xmlns="http://www.w3.org/2000/svg" viewBox="{"-288 -194 576 392" if small else "-352 -276 704 552"}" role="img" aria-label="{label}" '
-            f'font-family="\'Noto Sans JP\',\'Hiragino Sans\',\'Yu Gothic UI\',Meiryo,sans-serif" font-weight="{500 if small else 700}">{"".join(out)}</svg>')
+            f'font-family="\'Noto Sans JP\',\'Hiragino Sans\',\'Yu Gothic UI\',Meiryo,sans-serif" font-weight="400">{"".join(out)}</svg>')
 
 
 def chart(case, theme="screen", small=False):
