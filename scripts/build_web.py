@@ -174,7 +174,7 @@ def detail(D, links, c):
     body = f'''<div class="from" id="from" hidden></div>
 <article class="detail">
 <div class="top"><h1>{esc(c["title"])}</h1><p>{a}　{esc(org(c))}</p></div>
-<div class="fig">{chart(c)}<dl><dt>期間</dt><dd>{esc(period(c))}</dd>{note}
+<div class="fig">{chart(c, base="../")}<dl><dt>期間</dt><dd>{esc(period(c))}</dd>{note}
 <dt>技術の変化</dt><dd>{esc(c["change_tech"])}</dd><dt>用途の変化</dt><dd>{esc(c["change_use"])}</dd>
 <dt>到達段階</dt><dd>{c["stage"]}</dd><dt>継続状況</dt><dd>{c["status"]}（{c["as_of"]}時点）</dd></dl></div>
 <div class="text"><h2>技術の変化</h2>{markdown(tech)}
@@ -203,7 +203,7 @@ def guide(D, links):
 {markdown((ARTICLES / "theory.md").read_text(encoding="utf-8"))}
 {markdown((ARTICLES / "notes.md").read_text(encoding="utf-8"))}
 {notice(open_data.info(D))}</div>
-<div class="fig">{chart(D["cases"]["I0001"])}<p class="soft">例　{esc(D["cases"]["I0001"]["short_title"])}</p></div></div>'''
+<div class="fig">{chart(D["cases"]["I0001"], base="../")}<p class="soft">例　{esc(D["cases"]["I0001"]["short_title"])}</p></div></div>'''
     page("guide/index.html", D, "../", page="guide", title="図の読み方｜技術創出事例分析", body=body,
          data=script_json({"links": links}), description="六軸と三つの三角形の読み方")
 
@@ -217,7 +217,7 @@ def embed(D):
                 rel.setdefault(r["case_id"], []).append({"id": r["analysis_id"], "relation": r["relation"]})
                 c = D["cases"][r["analysis_id"]]
                 used[r["analysis_id"]] = {"title": c["title"], "org": org(c), "period": period(c), "summary": c["summary"],
-                                          "scored": scored(c), "user": is_user(c), "svg": chart(c, small=True)}
+                                          "scored": scored(c), "user": is_user(c), "svg": chart(c, small=True, base=D["apps"]["site"])}
         write(f"embed/{app}.json", json.dumps({"schema": 1, "site": D["apps"]["site"], "links": rel, "cases": used}, ensure_ascii=False, indent=1))
 
 

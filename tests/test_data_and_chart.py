@@ -67,8 +67,56 @@ class Chart(unittest.TestCase):
 
     def test_themes_share_coordinates(self):
         c = load()["cases"]["I0003"]
-        xy = lambda s: re.findall(r'class="(?:area|value)"[^>]*?(?: d="([^"]+)"| cx="([^"]+)" cy="([^"]+)")', s)
+        xy = lambda s: re.findall(r' cx="([^"]+)" cy="([^"]+)" r="(?:9|11)\.5"', s) + re.findall(r'class="area"[^>]*? (d)="([^"]+)"', s)
+        self.assertEqual(len(xy(chart(c, "screen"))), 9)
         self.assertEqual(xy(chart(c, "screen")), xy(chart(c, "print")))
+
+    def icons(self, s):
+        """軸名 → 絵柄のファイル、中心のx・y、一辺"""
+        out = {}
+        for a, href, *box in re.findall(r'data-axis="(\w+)">.*?<image href="([^"]+)" x="([^"]+)" y="([^"]+)" width="([^"]+)" height="([^"]+)"', s):
+            x, y, w, h = map(float, box)
+            self.assertEqual(w, h)
+            out[a] = (href, x + w / 2, y + h / 2, w)
+        return out
+
+    def test_icon_size_and_position(self):
+        for small in (False, True):
+            for v, px in {1: 12, 2: 17, 3: 22, 4: 27, 5: 32}.items():
+                s = svg(dict.fromkeys(AXES, v), "6年", "x", small=small)
+                width = float(re.search(r'viewBox="\S+ \S+ (\S+) ', s)[1])
+                scale = float(re.search(r'scale\(([\d.]+)\)', s)[1]) if small else 1
+                found = self.icons(s)
+                self.assertEqual(sorted(found), sorted(AXES))
+                for a, (_, x, y, side) in found.items():
+                    self.assertAlmostEqual(side * scale * 440 / width, px, delta=0.1)
+                    self.assertAlmostEqual(x, point(a, v)[0], delta=0.11)
+                    self.assertAlmostEqual(y, point(a, v)[1], delta=0.11)
+
+    def test_icon_files(self):
+        names = {"新技術着想": "01-invention", "実用牽引": "02-application", "順次解決": "03-problem-solving",
+                 "関係者協力": "04-cooperation", "組織動員": "05-organization", "計数管理": "06-metrics"}
+        for base in ("", "../", "https://example.com/site/"):
+            for a, (href, *_) in self.icons(svg(self.full, "6年", "x", base=base)).items():
+                self.assertEqual(href, f"{base}assets/axes/{names[a]}.png")
+        for name in names.values():
+            self.assertTrue((build_web.ROOT / f"assets/axes/{name}.png").is_file())
+
+    def test_icons_skip_hollow_missing_and_print(self):
+        s = svg(self.full | {"組織動員": 3, "計数管理": None}, "6年", "x", hollow={"組織動員"})
+        self.assertEqual(sorted(self.icons(s)), sorted(set(AXES) - {"組織動員", "計数管理"}))
+        self.assertIn('<circle class="value" data-axis="組織動員"', s)
+        self.assertNotIn("<image", svg(self.full, "6年", "x", "print"))
+
+    def test_published_icon_paths(self):
+        docs = build_web.DOCS
+        for page in [docs / "index.html", docs / "guide/index.html", *docs.glob("I*/index.html")]:
+            for href in set(re.findall(r'<image href="([^"]+)"', page.read_text(encoding="utf-8"))):
+                self.assertTrue((page.parent / href).is_file(), f"{page}: {href}")
+        site = load()["apps"]["site"]
+        for f in docs.glob("embed/*.json"):
+            for href in set(re.findall(r'<image href=\\"([^"\\]+)', f.read_text(encoding="utf-8"))):
+                self.assertTrue(href.startswith(site) and (docs / href.removeprefix(site)).is_file(), href)
 
     def test_doi_with_parentheses(self):
         self.assertIn('href="https://doi.org/10.1016/0048-7333(85)90021-6"', inline("[原著](https://doi.org/10.1016/0048-7333(85)90021-6)"))
