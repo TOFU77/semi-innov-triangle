@@ -5,7 +5,7 @@ import sys
 
 import open_data
 import validate
-from common import (ARTICLES, AXES, DOCS, GROUPS, LEVELS, QUESTIONS, ROOT, STAGES, STATUSES, TEMPLATES, USER_LABEL, article, esc, fill,
+from common import (ARTICLES, AXES, DATA, DOCS, GROUPS, LEVELS, QUESTIONS, ROOT, STAGES, STATUSES, TEMPLATES, USER_LABEL, article, esc, fill,
                     is_user, load, markdown, org, period, values)
 from open_data_core import notice
 from render_chart import GROUP_OF, chart
@@ -221,6 +221,23 @@ def embed(D):
         write(f"embed/{app}.json", json.dumps({"schema": 1, "site": D["apps"]["site"], "links": rel, "cases": used}, ensure_ascii=False, indent=1))
 
 
+def strategy_team(D):
+    """戦略共創室のプロジェクト組成。工程と事例の対応は data/strategy_team.json、抄録と図は台帳から差し込む。"""
+    S = json.loads((DATA / "strategy_team.json").read_text(encoding="utf-8"))
+    cases = {}
+    for a, x in S["cases"].items():
+        c = D["cases"][a]
+        cases[a] = x | {"title": esc(c["title"]), "org": esc(org(c)), "period": esc(period(c)), "stage": c["stage"], "status": c["status"],
+                        "summary": esc(c["summary"]), "svg": chart(c, small=True, base="../")}
+    G = json.loads((DATA / "strategy_guide.json").read_text(encoding="utf-8"))
+    guide = {"office": script_json({"phases": G["phases"], "terms": G["terms"]["office"]}), "team": script_json({"terms": G["terms"]["team"]})}
+    scenes = {f'{s["mode"]}-{s["step"]}': {k: esc(v) for k, v in s.items() if k not in ("mode", "step")} for s in S["scenes"]}
+    inner = lambda name, **kw: json.dumps(fill(f"strategy-team/{name}.html", **kw), ensure_ascii=False).replace("<", "\\u003c")
+    write("strategy-team/index.html", fill("strategy-team/index.html", canonical=D["apps"]["site"] + "strategy-team/", count=len(cases),
+                                           office=inner("office", guide=guide["office"]),
+                                           team=inner("team", guide=guide["team"], cases=script_json(cases), scenes=script_json(scenes))))
+
+
 def build():
     if problems := validate.check():
         sys.exit("\n".join(problems))
@@ -236,6 +253,7 @@ def build():
     for c in D["cases"].values():
         detail(D, links, c)
     embed(D)
+    strategy_team(D)
     open_data.build(D, page)
     print(f"docs/ に {len(D['cases'])} 件を生成しました")
 

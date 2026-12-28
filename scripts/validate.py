@@ -13,6 +13,23 @@ from pathlib import Path
 from common import ARTICLES, AXES, DATA, STAGES, STATUSES, UNMENTIONED, article, read_csv
 
 
+def strategy(S, ids):
+    """data/strategy_team.json：工程ごとに事例は一つ。事例は台帳にあり、どれかの工程で使われていること。"""
+    err, name = [], "strategy_team.json"
+    for k, n in Counter((s["mode"], s["step"]) for s in S["scenes"]).items():
+        if k[0] not in ("Needs", "Seeds", "Vision", "Team") or k[1] not in range(1, 17):
+            err.append(f"{name}: 起点か工程番号が不明 {k}")
+        if n > 1:
+            err.append(f"{name}: {k} に事例が {n} 件ある")
+    used = {s["case"] for s in S["scenes"]}
+    err += [f"{name}: 台帳に無い事例 {a}" for a in sorted((used | set(S["cases"])) - ids)]
+    err += [f"{name}: cases と scenes の事例がそろわない {a}" for a in sorted(used ^ set(S["cases"]))]
+    err += [f'{name}: {s["mode"]} {s["step"]} の見出しか場面が空' for s in S["scenes"] if not (s["phase"] and s["story"])]
+    err += [f'{name}: {s["mode"]} {s["step"]} のリンクが不正' for s in S["scenes"]
+            if ("url" in s) != ("link" in s) or not s.get("url", "https://").startswith("https://") or "drive.google" in s.get("url", "")]
+    return err
+
+
 def check(folder=DATA, articles=ARTICLES, dashboard=None, valuechain=None):
     err = []
     cases, scores, rels, sources = (read_csv(f"{n}.csv", folder) for n in ("cases", "scores", "relations", "sources"))
@@ -31,6 +48,8 @@ def check(folder=DATA, articles=ARTICLES, dashboard=None, valuechain=None):
     unique(rels, lambda r: (r["app_id"], r["case_id"], r["analysis_id"]), "relations.csv 対応")
     unique([r for r in rels if r["relation"] == "primary"], lambda r: (r["app_id"], r["case_id"]), "relations.csv 主事例")
     ids, src = {c["analysis_id"] for c in cases}, {s["source_id"]: s for s in sources}
+
+    err += strategy(json.loads((Path(folder) / "strategy_team.json").read_text(encoding="utf-8")), ids)
 
     for c in cases:
         a = c["analysis_id"]

@@ -1,4 +1,5 @@
 """python -m unittest discover tests"""
+import json
 import re
 import shutil
 import sys
@@ -120,6 +121,39 @@ class Chart(unittest.TestCase):
 
     def test_doi_with_parentheses(self):
         self.assertIn('href="https://doi.org/10.1016/0048-7333(85)90021-6"', inline("[原著](https://doi.org/10.1016/0048-7333(85)90021-6)"))
+
+
+class StrategyTeam(unittest.TestCase):
+    page = (build_web.DOCS / "strategy-team/index.html")
+
+    def test_every_origin_has_five_cases(self):
+        S = json.loads((DATA / "strategy_team.json").read_text(encoding="utf-8"))
+        for m in ("Needs", "Seeds", "Vision", "Team"):
+            self.assertEqual(len({s["case"] for s in S["scenes"] if s["mode"] == m}), 5, m)
+
+    def test_detects_problems(self):
+        S = {"cases": {"I0001": {}}, "scenes": [{"mode": "Needs", "step": 17, "case": "I9999", "phase": "x", "story": "x"}]}
+        e = "\n".join(validate.strategy(S, {"I0001"}))
+        for w in ("工程番号が不明", "台帳に無い事例 I9999", "そろわない I0001"):
+            self.assertIn(w, e)
+
+    def test_guide(self):
+        G = json.loads((DATA / "strategy_guide.json").read_text(encoding="utf-8"))
+        self.assertEqual((set(G), len(G["phases"])), ({"phases", "terms"}, 7))
+        self.assertTrue(all(a and b for v in G["terms"].values() for a, b in v))
+
+    def test_page_carries_current_abstracts(self):
+        s, D = self.page.read_text(encoding="utf-8"), load()
+        for a in json.loads((DATA / "strategy_team.json").read_text(encoding="utf-8"))["cases"]:
+            self.assertIn(D["cases"][a]["summary"], s)
+        self.assertNotIn("{{", s.split("srcdoc")[0])
+
+    def test_private_sketch(self):
+        """私的な想定図と断り、公的機関の実名を出さない（取材記事の URL は除く）。"""
+        s = self.page.read_text(encoding="utf-8")
+        self.assertGreater(s.count("私的な想定図"), 5)
+        for w in ("NEDO", "経産省", "コンピタンス", "職務"):
+            self.assertNotIn(w, s)
 
 
 class Pane(unittest.TestCase):

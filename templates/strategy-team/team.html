@@ -1,0 +1,515 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>戦略共創室のプロジェクト組成（私的な想定図）</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3ede3;color:#f3ede3;font:14px/1.6 -apple-system,BlinkMacSystemFont,"Noto Sans JP",sans-serif}main{max-width:1840px;margin:auto;padding:24px 3vw}header,.flex,nav,footer{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,footer{justify-content:space-between}small,.sub{color:#f3ede3;font-size:12px}h1{font-size:clamp(20px,2vw,30px);letter-spacing:.03em;margin:0}b.k{color:#f3ede3;letter-spacing:.14em;font-size:11px}button{cursor:pointer;font:inherit;color:inherit;background:white;border:1px solid #f3ede3;border-radius:7px;padding:6px 12px}button:hover,button:focus-visible{background:#f3ede3;outline:2px solid #f3ede3;z-index:6}button.on{background:#f3ede3;color:white;border-color:#f3ede3}nav{margin:18px 0 10px;gap:5px}nav button{font-size:13px;border-color:transparent;background:transparent;padding:5px 9px}nav b{color:#4d7c71;margin-right:6px}nav .on b{color:#f3ede3}.card{background:white;border-radius:12px;border:1px solid #f3ede3;overflow:hidden;box-shadow:0 4px 12px #f3ede306}.legend{padding:12px 16px;gap:16px;font-size:13px}.legend button{padding:3px 2px;border:none}.legend button.off{opacity:.4;text-decoration:line-through}i{display:inline-block;width:19px;height:7px;border-radius:2px;margin-right:6px;vertical-align:2px}.sp{margin-left:auto}#view{overflow:auto;position:relative;border-block:1px solid #f3ede3;scrollbar-color:#f3ede3 #f3ede3}#fig{position:relative}svg{display:block;font-size:12px;fill:#f3ede3}#side{position:sticky;left:0;z-index:8;float:left;background:#f3ede3;border-right:1px solid #f3ede3;box-shadow:4px 0 8px #f3ede308}#side div{position:absolute;width:100%;text-align:center;line-height:1.5;font-size:15px;font-weight:bold}#side small{display:block;font-weight:400;font-size:11px}.task{position:absolute;transform:translate(-50%,-50%);padding:0px 6px;font-weight:600;font-size:12px;white-space:nowrap;height:28px;border-radius:5px;border-color:#f3ede3;box-shadow:0 2px 4px #f3ede30c}.compact .task{font-size:11px;padding:0 3px}.task.hot{background:#f3ede3;color:white;border-color:#f3ede3}.band{position:absolute;padding:0;border:none;border-radius:3px;opacity:.88}.band:hover,.band:focus{outline:2px solid #f3ede3;opacity:1}.picked{outline:3px solid #f2bb4e!important}footer{padding:9px 14px;font-size:12px}input{accent-color:#f3ede3;flex:1;min-width:60px}footer button{padding:3px 12px}dialog{padding:0;border:0;border-radius:14px;width:min(465px,94vw);max-height:88dvh;color:inherit;box-shadow:0 15px 90px #f3ede340}dialog::backdrop{background:#f3ede355}.top{position:sticky;top:0;background:#fff;border-bottom:1px solid #f3ede3;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;z-index:1}article{padding:16px 22px 24px}h2{margin:0 0 10px;font-size:21px}h3{font-size:14px;margin:16px 0 6px}ul{margin:5px 0;padding-left:20px}li{margin:5px 0}.note{padding:12px 15px;background:#f3ede3;border-left:4px solid #f3ede3;border-radius:4px;margin:12px 0}.link{display:block;width:100%;text-align:left;margin:5px 0;font-size:13px}a{color:#f3ede3}p{margin:10px 0}#info{margin:12px 2px}#plot{position:absolute;top:0}#plot svg{position:absolute;inset:0}#plot{cursor:grab}.task,.band{touch-action:manipulation}
+@media(max-width:720px){main{padding:12px 8px}header{gap:6px}nav{overflow:auto;flex-wrap:nowrap;margin:8px 0}nav button{flex-shrink:0}.legend{padding:6px 9px;gap:5px 10px;font-size:11px}.sp{margin:0}#side div{font-size:12px}#side small{font-size:10px}header button{font-size:12px;padding:5px 9px}footer{padding:7px}footer .sub{display:none}}
+:root{color-scheme:dark}body{background:#1e1610;color:#f3ede3}main{max-width:1230px;padding:18px 2vw;margin:auto}small,.sub{color:#d3ad8b}b.k{color:#f2bb4e}button,select{background:#1f2f49;border:1px solid #405987;border-radius:6px;color:#f3ede3;font:inherit}button:hover,button:focus-visible{background:#405987;outline-color:#fcce8d}#dock{position:sticky;top:0;z-index:10;background:#1f2f49;box-shadow:0 3px 9px #0004}#side{position:static;display:grid;float:none;background:#405987;border:0;align-items:center;text-align:center;padding:9px 0}#side div{position:static;border-left:1px solid #84a3a5}#plot{position:relative;width:100%;cursor:auto;overflow:hidden}svg{fill:#d3ad8b;font-size:12px}.task{transform:translateY(-50%);background:#f3ede3;border-color:#84a3a5;color:#f3ede3;height:32px;padding:0;font-weight:500}.task.hot{background:#4d7c71;border-color:#f3ede3;color:#f3ede3}.band{opacity:1}.band:hover,.band:focus{outline-color:#fff}.legend{padding:6px 8px;gap:12px}.legend button{background:none}#bar{display:flex;gap:6px;align-items:center;border-block:1px solid #405987;padding:6px}#bar button,select{padding:5px 9px}#pos{margin-right:auto;font-size:12px;color:#fcce8d}dialog,.top{background:#1f2f49;color:#f3ede3}.top{border-color:#f3ede3}dialog::backdrop{background:#1e1610b8}.note{background:#405987;color:#f3ede3;border-color:#ff8f46}a{color:#f2bb4e}#info{margin:9px 0}#home{color:#f2bb4e}
+@media(max-width:700px){main{padding:0}header{padding:12px 9px 0}#info{padding:0 9px;gap:0}.legend{padding:5px 6px;justify-content:center;gap:0 9px}.legend .sub:first-child,#side div small{display:none}.legend .sp{width:100%;text-align:center;font-size:11px}.legend button{font-size:12px}#bar{font-size:12px;gap:4px}#bar button,select{padding:5px 7px}i{width:13px;margin-right:3px}#side{padding:8px 0}#side div{font-size:13px}#pos{font-size:11px}}
+#keys,.key,#keys span{display:flex;align-items:center;gap:5px}#keys{justify-content:center;gap:24px;font-size:13px;padding:3px 0 7px;color:#f3ede3}#keys button{padding:2px 8px;color:#f3ede3;border-color:#f3ede3}#keys button[aria-pressed=false]{opacity:.52;text-decoration:line-through}
+#plot .glyph,.glyph{position:static;display:inline-block;width:17px;height:17px;fill:none;flex:none}
+.route,.symbol{position:absolute;display:flex;align-items:center;justify-content:center;background:transparent;padding:0;border:0;z-index:2;transform:translateY(-50%);height:26px;touch-action:manipulation}
+.route:hover,.route:focus-visible{background:#f3ede325;outline:none}.wire{height:1px;background:#84a3a5;box-shadow:0 0 0 .5px #1f2f49;position:absolute;left:0;right:0;top:12px}
+.wire:after{content:"";position:absolute;top:-4px;border:4.5px solid transparent;filter:drop-shadow(0 0 1px #000)}
+.go .wire:after{right:-4px;border-left:8px solid #84a3a5}.back .wire:after{left:-4px;border-right:8px solid #84a3a5}
+#plot .route .glyph,#plot .symbol .glyph{position:relative;inset:auto;background:#1e1610;border:1px solid currentColor;border-radius:5px;padding:1px;width:20px;height:20px}.symbol{width:18px;height:20px}.route.picked{background:#f3ede3}.task{z-index:3}.band{z-index:1}
+@media(max-width:650px){#keys{gap:8px;font-size:11px}#keys span{gap:2px}#keys button{padding:2px 3px}.glyph{width:14px;height:14px}#plot .symbol .glyph{width:16px;height:16px}#plot .route .glyph{width:17px;height:17px}}
+@media(max-width:360px){#keys{gap:3px;font-size:10px}}
+.pop{position:fixed;inset:auto;margin:0;z-index:100;max-width:none;max-height:none;overflow:hidden;border:1px solid #84a3a5;box-shadow:0 8px 34px #0008}
+.pop[open]{display:flex;flex-direction:column}
+.pop .top{position:static;flex:none;gap:6px;padding:7px 10px;background:#405987;touch-action:none;cursor:move;user-select:none;-webkit-user-select:none}
+.who{display:flex;align-items:center;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.who:before{content:"⠿";font-size:23px;margin-right:7px;color:#fcce8d}
+.closeBtn{font-size:13px;flex:none;padding:6px 9px}
+.body{overflow:auto;min-height:0;flex:1;overscroll-behavior:contain;padding:12px 16px;scrollbar-color:#4d7c71 #1f2f49}
+.body h2{font-size:18px}
+.foot{height:34px;display:flex;flex:none;align-items:center;justify-content:space-between;background:#1f2f49;border-top:1px solid #405987;color:#d3ad8b;font-size:11px}
+.foot button{padding:0;width:38px;height:33px;touch-action:none;background:transparent;border:none;color:#fcce8d;font-size:21px;line-height:1}
+.west{cursor:nesw-resize}.east{cursor:nwse-resize}
+.pop.moving, .pop.moving *{user-select:none;-webkit-user-select:none}
+#bar{display:flex;flex-wrap:nowrap;white-space:nowrap;overflow-x:auto;scrollbar-width:thin;gap:6px;align-items:center}
+#bar>*{flex:none}#bar button,#bar select{font-size:13px;padding:5px 9px}#bar button:disabled{opacity:.5}
+#legend{display:inline-flex;flex-wrap:nowrap;padding:0;gap:4px}#legend button{background:#1f2f49;border:1px solid #405987}#legend button.off{opacity:.55}
+#keys{display:flex;flex-wrap:wrap;gap:6px 18px;padding:6px 3px;color:#f3ede3}#keys .sub{margin:0;color:#fcce8d}
+#dock,#bar,#keys{background:#1f2f49}#side{background:#405987;color:#f3ede3}#side small{color:#f3ede3}#tile{color:#f2bb4e}#clear{color:#fcce8d}
+body{background:#1e1610;color:#f3ede3}button,select,.task{background:#1f2f49;color:#f3ede3;border-color:#84a3a5}
+.task.hot{color:#1e1610;background:#fcce8d;border-color:#f2bb4e}.task:hover,button:hover{background:#405987;color:#f3ede3}
+.picked{outline:2px solid #f2bb4e!important;outline-offset:2px}
+#plot .symbol .glyph,#plot .route .glyph{background:#1e1610}
+dialog.pop{background:#1f2f49;color:#f3ede3;border-color:#d3ad8b}
+.pop .top{background:#405987;color:#f3ede3}
+.pop[data-role="send"] .top{border-left:6px solid #ff8f46}
+.pop[data-role="receive"] .top{border-left:6px solid #f2bb4e}
+.pop .note{background:#1e1610;color:#fcce8d;border-color:#ff8f46}
+.pop .foot{background:#1e1610;color:#d3ad8b}.pop .foot button{background:transparent;color:#fcce8d}
+.paper{background:#f3ede3;color:#1e1610;padding:8px 11px;border-radius:5px;font-size:13px}
+.paper b{color:#405987}.paper ul{margin:2px 0}.paper li{margin:1px 0}
+#plot svg text{fill:#f3ede3!important}.sub,small{color:#d3ad8b}
+@media(max-width:680px){#keys{gap:4px 8px;font-size:11px}#keys .sub{font-size:10px}#bar button,#bar select{padding:5px 7px;font-size:12px}#bar{gap:4px}#legend{gap:3px}#bar i{width:10px}#pos{font-size:10px}.pop .body{padding:9px 12px}.pop .body h2{font-size:16px}.pop h3{margin-top:9px}}
+.paper{margin:9px 0}.pop .body h2{margin:0 0 6px}.pop .body h3{margin-top:10px}
+@media(max-width:700px){#bar{mask-image:linear-gradient(90deg,black 96%,transparent);padding-right:20px}.paper{padding:6px 9px;font-size:12px}.paper li{display:inline}.paper li+li:before{content:" ／ "}.paper ul{padding:0}.pop .body li{margin:2px 0}.pop .body{font-size:13px}.pop .body h3{margin:4px 0}.pop .body .note{margin-top:6px}.pop .body .paper{margin:5px 0}}
+#plot svg .band,#plot .post{cursor:pointer;opacity:1;outline:none;touch-action:manipulation}
+#plot svg .band:hover,#plot svg .band:focus-visible{stroke:#fcce8d;stroke-width:3}
+#plot .post:hover{stroke-width:6}
+.pop .foot{font-size:10px}
+.route{transform:translateY(-50%) rotate(var(--tilt))}.route .glyph{transform:rotate(calc(0rad - var(--tilt)))}
+#pan{overflow-x:auto;overflow-y:hidden;scrollbar-color:#84a3a5 #1f2f49}#side{will-change:transform}#side div{overflow-wrap:anywhere}.body,.paper{overflow-wrap:anywhere}#info{color:#d3ad8b;font-size:13px;margin:9px 0 16px}#info b{color:#f2bb4e}#keys{display:none}#side div:nth-child(4){color:#fcce8d}#side div{font-size:14px}
+#plot .task{height:44px;border-radius:7px;white-space:normal;padding:2px 5px;line-height:1.32;font-size:13px;transform:translate(-50%,-50%)}#plot .core{background:#4d7c71;border-color:#84a3a5;font-weight:700}#plot .core.hot{background:#fcce8d;color:#1e1610}#plot .core:hover{outline-color:#f2bb4e}#plot .route .cap{background:#1f2f49;color:#f3ede3;border:1px solid #4d7c71;border-radius:5px;padding:1px 5px;font-size:11px;position:relative;transform:rotate(calc(-1 * var(--tilt)));white-space:nowrap}#plot .route:hover .cap{color:#f2bb4e}#plot .route.picked{background:transparent}.way{display:block;border-color:#f2bb4e;color:#fcce8d;width:100%;margin:6px 0;text-align:left}#evidence{padding:15px 6px;color:#d3ad8b}#evidence a{color:#fcce8d}#evidence h3{color:#f3ede3}#evidence summary{cursor:pointer}#bar #pos{flex:1;min-width:55px}#bar{mask-image:none}
+@media(max-width:680px){h1{font-size:clamp(15px,4.65vw,20px)}#info{padding:0 10px;font-size:12px}#side div{font-size:12px}#plot .task{font-size:12px}#side div small{display:block}#evidence{padding:12px}}
+#returnBtn{color:#fcce8d}#bar{scrollbar-width:thin}#plot .fold{position:absolute;left:0;height:65px;display:grid;align-items:stretch;border:0;border-bottom:1px solid #405987;background:#1f2f49;padding:0;border-radius:0;color:#f3ede3;font-size:13px}
+#plot .fold:hover{background:#405987;outline:none}#plot .fold>span{display:flex;align-items:center;justify-content:center;padding:0 4px;line-height:1.4;border-right:1px solid #405987}
+#plot .fold .headline{color:#fcce8d;background:#4d7c7140;flex-direction:column;font-weight:bold}#plot .fold small{font-size:11px;margin-bottom:3px;color:#d3ad8b}
+#plot .associated .headline{box-shadow:inset 3px 0 #f2bb4e}
+#plot .task{background:#1f2f49;border-color:#84a3a5;border-radius:5px;height:34px;font-size:12px}
+#plot .core{background:#1f2f49;color:#f3ede3}#plot .task.hot{background:#fcce8d;color:#1e1610;border-color:#f2bb4e}
+#plot .core.correspond{outline:2px solid #f2bb4e;outline-offset:2px;background:#4d7c71;color:#fff}
+#plot .core.focusStep{background:#f2bb4e;color:#1e1610}
+#plot .route .cap{background:#1f2f49;color:#d3ad8b;border:0}
+#side div:nth-child(4){background:#1f2f49;border-radius:4px}
+.portal{display:block;text-align:center;background:#1f2f49!important;border:1px solid #f2bb4e!important;color:#fcce8d!important;border-radius:6px;padding:8px 12px;font-size:13px;font-weight:bold}
+.portal:hover{background:#405987!important}
+#exit{margin:15px auto;width:min(360px,97%)}#entry{position:absolute;z-index:5;height:40px;transform:translate(-50%,-50%);line-height:1.25;padding:2px 4px;font-size:12px}
+.fact{display:block;color:#d3ad8b;font-size:11.5px;line-height:1.65;border-left:2px solid #84a3a5;margin:10px 0;padding:3px 8px}.fact a{color:#fcce8d}
+@media(max-width:720px){#plot .fold{font-size:12px}#entry{font-size:11px}#side div small{font-size:10px}}
+#plot .fold small{white-space:nowrap} @media(max-width:720px){#plot .fold>span{font-size:11px}} #plot .fold .headline{padding:0 40px 0 3px;line-height:1.28}
+#plot .fold .headline small{font:11px monospace;margin-bottom:3px}
+#plot .fold.associated{background:#334c5d;box-shadow:inset 4px 0 #f2bb4e}
+#plot .fold.associated .headline{background:#fcce8d;color:#1e1610}
+#plot .associated .headline small{color:#1f2f49}
+#plot .expander{position:absolute;z-index:10;display:grid;place-items:center;width:36px;height:40px;padding:0;font:22px/1 sans-serif;color:#fcce8d;background:#1f2f49;border:1px solid #84a3a5}
+#plot .expander[aria-expanded=true]{background:#405987;color:#f3ede3}
+#plot .expander:hover,#plot .expander:focus-visible{outline:2px solid #ff8f46}
+#plot .fold:focus-visible{outline:2px solid #f2bb4e;outline-offset:-2px}
+#modepanel{display:flex;align-items:center;gap:15px;padding:7px 8px;background:#19273c;border-top:1px solid #405987}
+#switcher{display:flex;position:relative;flex:1 0 44%;border-radius:8px;background:#1e1610;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize}
+.thumb{position:absolute;left:2px;top:2px;width:calc(25% - 4px);bottom:2px;background:#fcce8d;border-radius:6px;transform:translateX(calc(var(--index) * (100% + 4px)));transition:transform .16s;pointer-events:none}
+.choice{width:25%;border:0;background:transparent!important;position:relative;display:grid;gap:1px;padding:5px 0;align-content:center;justify-items:center;line-height:1.3;font-size:12px;cursor:ew-resize;color:#f3ede3}
+.choice b{font-size:14px}.choice[aria-checked=true]{color:#1e1610}.choice:hover{outline:none}.choice:focus-visible{outline:2px solid #f2bb4e}
+#cue{flex:1 1 55%;font-size:13px;line-height:1.45}#pathAxes{color:#d3ad8b;font-size:11px;display:block}
+.pop .body dl{margin:7px 0 10px}.body dt{color:#d3ad8b;font-size:12px;font-weight:600;margin-top:9px}.body dd{margin:2px 0;line-height:1.55;font-size:14px}.body dt:last-of-type{color:#f2bb4e}
+.trace{display:block;font-size:12px;line-height:1.55;padding:9px 10px;color:#f3ede3;background:#19273c;border-left:3px solid #84a3a5;text-decoration:none;margin:10px 0}.trace strong{color:#fcce8d}.axis{font-size:11px;color:#fcce8d;margin:0 0 5px}.axis.C,.axis.P{color:#8bd2c3}.axis.O,.axis.M{color:#a4c8ff}.handoff{display:block;border-top:1px solid #405987;padding-top:7px}.way{font-size:12px}.pop .body h2{font-size:17px}
+#plot .fold .headline{font-size:12px}#plot .fold .headline small{font-size:10px}
+@media(max-width:960px){#modepanel{display:block;padding:4px}#cue{margin:4px;font-size:12px}.choice{font-size:11px}.choice b{font-size:12px}}
+@media(max-width:580px){#pathAxes{display:none}#modepanel{padding:3px}.choice{font-size:10px}.choice b{font-size:11px}#cue{font-size:11px;line-height:1.45}#plot .fold .headline{font-size:11px}.pop .body dd{font-size:13px}.pop .body dt{margin-top:6px}.pop .body{padding:8px 11px}}
+@media(prefers-reduced-motion:reduce){.thumb{transition:none}}
+@media(max-width:360px){.choice{padding-inline:0;font-size:9px}}
+#examples,.storySteps,.sourceRow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12px}
+#examples{background:#19273c;padding:0 8px 6px;gap:6px}#examples button,.storySteps button{font-size:12px;padding:3px 8px;border-color:#547071}#examples button{color:#b0dad0}
+.sourceRow{margin:6px 0;gap:14px}.trace .sourceRow a{color:#b0dad0;font-size:12px}.storySteps b{color:#fcce8d;padding:2px 4px}.storySteps button{padding:3px 6px}.trace strong{font-size:13px}
+@media(max-width:580px){#examples{padding:2px 3px 5px;gap:3px}#examples small{display:none}#examples button{padding:3px 4px;font-size:10px}}
+:root{color-scheme:dark}
+body{background-color:#1e1610;background-image:radial-gradient(#f3ede306 .6px,transparent .8px);background-size:3px 4px}
+main>header{border-top:3px solid #84a3a5;padding-top:9px;margin-bottom:5px}
+h1{line-height:1.45;font-size:clamp(19px,2.1vw,30px);margin:4px 0 0}
+b.k{font-size:11px;letter-spacing:.14em}
+#info{margin:5px 0 11px;font-size:12px;color:#d3ad8b}
+#info b{color:#fcce8d}
+#dock{z-index:15}#plot{isolation:isolate}
+#examples button[aria-pressed=true],#examples #sceneSteps button[aria-current=true]{background:#fcce8d;color:#1e1610;border-color:#fcce8d}
+#examples #sceneSteps{display:inline-flex;gap:4px;align-items:center;color:#f2bb4e;font-size:11px}
+#examples #sceneSteps button{color:#fcce8d;border-color:#d3ad8b}
+#examples #sceneSteps:empty{display:none}
+#plot .fold.associated .headline small{font-weight:bold}
+#plot .core.correspond{background:#fcce8d;color:#1e1610;outline-color:#f2bb4e}
+#plot .core.correspond.focusStep{outline:3px double #ff8f46}
+.homeLink{font-size:12px;color:#b0dad0;text-decoration:none;border-bottom:1px solid #547071;padding:4px 0}
+.homeLink:hover{color:#fcce8d}
+@media(max-width:650px){main>header{padding:7px 7px 0}#info{font-size:11px;margin:4px 0 7px}b.k{font-size:10px;letter-spacing:.03em}h1{font-size:17px}}
+.abs{margin:7px 0}.abs summary{cursor:pointer;color:#fcce8d;font-size:12px;padding:3px 0}.abstract svg{width:222px;max-width:100%;height:auto;margin:8px auto}.abstract p{font-size:13px;line-height:1.7;margin:7px 0}.pop .abstract h2{font-size:15px;line-height:1.5}.abstract a{color:#b0dad0;font-size:12px}
+.startBtn{color:#1e1610!important;background:#fcce8d!important;border-color:#f2bb4e!important;font-weight:700;font-size:13px;margin-right:10px}
+.lesson h3{color:#fcce8d;border-top:1px solid #405987;padding-top:10px;margin:14px 0 4px}.lesson p,.lesson li,.lesson dd{font-size:14px;line-height:1.75}.lesson dt{color:#f2bb4e;font-size:13px;font-weight:700}.lesson dd{margin:0 0 7px}.lesson ol,.lesson ul{padding-left:22px}
+.body .brief{margin:3px 0;font-size:14px;line-height:1.65}.body .ask{color:#fcce8d;margin-bottom:9px}.pop .body .axis{margin:0 0 2px}
+@media(max-width:1300px){#plot .task{height:38px;font-size:11.5px;line-height:1.25}}
+.foot span{text-align:center}.own{font-size:12px;line-height:1.7;color:#d3ad8b}main>.own{margin:14px 8px 22px}.own a{color:#a9d8cd}.lesson .own{font-size:13px;border-left:3px solid #fcce8d;padding-left:9px}
+</style><body><main><header><div><b class=k>私的な想定図　／　共同研究の組み立て方</b><h1>戦略共創室は、4つの起点から共同研究を組み立てる</h1></div><div class=flex><a target="_top" class="homeLink" href="../">← 技術創出事例分析</a></div></header>
+<div id=info><button class=startBtn id=start>概要と用語</button><b>私的な想定図</b>　架空の部門「戦略共創室」の仕事を、個人が5段階・16工程で描いた。実在する組織の部署、手順、見解を示すものではない。</div><div id=dock><div id=modepanel><div id=switcher role=radiogroup aria-label="戦略の起点"></div><div id=cue aria-live="polite"><b id=question></b><span id=pathAxes></span></div></div><div id=examples aria-label="類例から工程を開く"></div><div id=bar><button id=returnBtn onclick="parent.switchView(false)">↙ 事務フロー</button><button id=expandAll>全展開</button><button id=foldAll>全てたたむ</button><select id=phase aria-label="工程へ移動"></select><div class="flex legend" id=legend></div><button id=center>中央へ</button><button id=tile disabled>整列</button><button id=clear disabled>全閉じ</button><span id=pos></span><button id=minus aria-label="縮小">−</button><button id=plus aria-label="拡大">＋</button><button id=home>↑ 先頭</button><button id=how>図の読み方</button></div>
+<div id=keys></div><div id=side></div></div><div id=plot></div><button class=portal id=exit onclick="parent.switchView(false)">プロジェクト組成<br>↙ 事務フローへ</button><p class=own><b>私的な想定図</b>　個人が考えた架空の流れです。実在する組織の部署、手続き、見解を示すものではありません。企業名と製品名は各社の商標です。　© 2026 福田徹　<a target="_blank" rel="noopener license" href="https://creativecommons.org/licenses/by-nc/4.0/deed.ja">CC BY-NC 4.0</a>（プログラムを除く）</p></main><template id=tpl><dialog class=pop><div class="top grip" title="ドラッグして全窓を移動"><b class=who></b><button class=closeBtn>閉じる ×</button></div><article class=body></article><div class=foot><button class=west aria-label="左下でサイズ変更">↙</button><span>私的な想定図<br>背景で閉じる · 隅で伸縮</span><button class=east aria-label="右下でサイズ変更">↘</button></div></dialog></template>
+<script>
+const $=id=>document.getElementById(id),names=['公的機関','チャンピオン','戦略共創室','技術専門室','外部企業・大学'],roles=['公募利用時のみ','戦略共創室の推進役','構想・連携の設計','技術の評価・実証','用途・評価・協業'];
+const plot=$('plot');
+let scale=5.2;
+const count=names.length;
+// 一行の高さと、その中での箱と矢印の中心。矢印は同じ行の箱と次の行の箱の間を通る
+const rowH=()=>scale*16,BOX=.32,ARROW=.81;
+$('plot').parentElement.insertBefore(Object.assign(document.createElement('div'),{id:'pan'}),plot).append(plot);
+$('pan').onscroll=()=>{$('side').style.transform='translateX('+(-$('pan').scrollLeft)+'px)'};
+$('dock').style.overflow='hidden';
+$('legend').style.setProperty('display','none','important');
+const modeSet=[
+{"name": "Needs", "label": "課題", "question": "使い手が困っている。どの制約を外せば採用されるか。", "axes": "実用牽引 → 計数管理 → 順次解決", "groups": [["現場を知る", "困り事を確かめる", "探索を絞る", "—", "利用場面を示す"], ["要求を分解", "技術の壁を探る", "—", "代替案を測る", "用途を比べる"], ["共同課題化", "共同で測る範囲を決める", "参加者をつなぐ", "反例を提示", "検証に合意"], ["戦略を選ぶ", "研究案を絞り込む", "異論を出す", "試作を見積もる", "—"], ["実機で確認", "採用意向を再確認", "次の判断", "—", "導入を再評価"]], "tasks": [
+ {"id": 0, "r": 2, "d": 15, "n": "困る場面を聞く", "title": "困る場面を聞く", "check": "誰のどの作業が止まるか", "axis": "U", "major": true, "text": "利用者の作業記録をたどりながら、待ちや中断が起こる瞬間を聞く。"}, 
+ {"id": 1, "r": 4, "d": 15, "n": "現場を示す", "title": "現場を示す", "check": "頻度と影響を説明できるか", "axis": "U", "major": true, "text": "利用記録を見返し、直近の一件を再現してみせる。"}, 
+ {"id": 2, "r": 2, "d": 45, "n": "問題の大きさを比べる", "title": "問題の大きさを比べる", "check": "優先する用途を一つ選べるか", "axis": "U", "major": false, "text": "発生の頻度と今の代替手段を調べ、AIで分類した事例の損失を原文で確かめる。"}, 
+ {"id": 3, "r": 1, "d": 45, "n": "優先を問う", "title": "優先を問う", "check": "先送りした場合の影響が見えるか", "axis": "U", "major": false, "text": "候補を比べた表を見て、今取り組む理由を問い直す。"}, 
+ {"id": 4, "r": 2, "d": 75, "n": "導入の条件を聞く", "title": "導入の条件を聞く", "check": "何が変われば試用するか", "axis": "U", "major": false, "text": "現行機の制約と使う場面を聞き取り、購入担当と利用者の要求を分ける。"}, 
+ {"id": 5, "r": 4, "d": 75, "n": "条件を示す", "title": "条件を示す", "check": "実機評価に協力できるか", "axis": "U", "major": false, "text": "現行機を使う立場から、許容できる待ち時間と費用を示す。"}, 
+ {"id": 6, "r": 2, "d": 105, "n": "用途ごとの尺度を分ける", "title": "用途ごとの尺度を分ける", "check": "同じ尺度で比べられる範囲はどこか", "axis": "U", "major": false, "text": "複数の利用場面を見比べ、一括処理と連続処理で別々の遅延を定義する。"}, 
+ {"id": 7, "r": 4, "d": 105, "n": "条件を確認", "title": "条件を確認", "check": "現場の待ち時間を捉えるか", "axis": "U", "major": false, "text": "用途別の指標案を受け取り、実機での測り方を点検する。"}, 
+ {"id": 8, "r": 2, "d": 135, "n": "要求を数値に直す", "title": "要求を数値に直す", "check": "どの処理の差を測るべきか", "axis": "M", "major": false, "text": "入力から出力までの制約を洗い出し、転送、演算、表示に時間と電力を割り振る。"}, 
+ {"id": 9, "r": 3, "d": 135, "n": "測定を設計", "title": "測定を設計", "check": "支配的な処理を特定できるか", "axis": "M", "major": false, "text": "分解した要求に沿って、現行構成の各区間を測る。"}, 
+ {"id": 10, "r": 2, "d": 165, "n": "既存品で足りるか", "title": "既存品で足りるか", "check": "新規開発でしか埋まらない差は何か", "axis": "P", "major": true, "text": "現行品とソフト改善の実測値を見て、既存品で間に合う案は製品側へ返す。"}, 
+ {"id": 11, "r": 3, "d": 165, "n": "代替を試す", "title": "代替を試す", "check": "差が測定誤差を超えるか", "axis": "P", "major": true, "text": "同じ処理負荷をかけて、既存品と専用回路を比べる。"}, 
+ {"id": 12, "r": 2, "d": 195, "n": "反対意見を集める", "title": "反対意見を集める", "check": "判断を変え得る人がそろうか", "axis": "C", "major": false, "text": "採用者と開発側の見解の差を整理し、不採用を決めた人も検討会に招く。"}, 
+ {"id": 13, "r": 1, "d": 195, "n": "接点を探す", "title": "接点を探す", "check": "意思決定者にも話を聞けるか", "axis": "C", "major": false, "text": "足りない立場を一覧にし、業界をまたいで紹介先を探す。"}, 
+ {"id": 14, "r": 2, "d": 225, "n": "検討会で反例を試す", "title": "検討会で反例を試す", "check": "次の試験で何を判別できるか", "axis": "P", "major": false, "text": "技術案と不採用の理由を並べ、実機で効果が消える条件を議論する。"}, 
+ {"id": 15, "r": 3, "d": 225, "n": "反例を示す", "title": "反例を示す", "check": "予想に反する結果も説明できるか", "axis": "P", "major": false, "text": "試験用の入力を使い、負荷が偏る条件を再現する。"}, 
+ {"id": 16, "r": 2, "d": 255, "n": "共同の問いにする", "title": "共同の問いにする", "check": "誰が実証環境を提供するか", "axis": "C", "major": true, "text": "共通の条件と各社固有の制約を見分け、共通試験と非公開仕様を切り分ける。"}, 
+ {"id": 17, "r": 4, "d": 255, "n": "分担を確認", "title": "分担を確認", "check": "公開範囲を合意できるか", "axis": "C", "major": true, "text": "試験項目の案を受けて、企業は実機、大学は評価方法を検討する。"}, 
+ {"id": 18, "r": 2, "d": 285, "n": "候補を比較する", "title": "候補を比較する", "check": "国内の複数機関で取り組む理由は何か", "axis": "M", "major": false, "text": "需要の根拠と技術の差を踏まえ、専用化と共通基盤化の費用や波及先を比べる。"}, 
+ {"id": 19, "r": 1, "d": 285, "n": "前提を問う", "title": "前提を問う", "check": "判断を支える証拠があるか", "axis": "M", "major": false, "text": "推奨案と次点案を見比べ、優先順位が逆転する条件を聞く。"}, 
+ {"id": 20, "r": 2, "d": 315, "n": "重点案を選ぶ", "title": "重点案を選ぶ", "check": "どの結果なら撤退するか", "axis": "U", "major": false, "text": "比較の結果と反論を踏まえ、採用条件を満たす最小の検証に絞る。"}, 
+ {"id": 21, "r": 1, "d": 315, "n": "方向を相談", "title": "方向を相談", "check": "試験の結果で次の判断が変わるか", "axis": "U", "major": false, "text": "競合する案の差を見て、先に確かめる仮説を選ぶ。"}, 
+ {"id": 22, "r": 2, "d": 345, "n": "実験の担当を決める", "title": "実験の担当を決める", "check": "試作から現場まで担当がつながるか", "axis": "O", "major": true, "text": "試作案と評価環境を照らし合わせ、開発担当と利用者の試験時期を合わせる。"}, 
+ {"id": 23, "r": 3, "d": 345, "n": "資源を確認", "title": "資源を確認", "check": "実証に間に合うか", "axis": "O", "major": true, "text": "必要な試作と測定を洗い出し、設備、担当者、期間を見積もる。"}, 
+ {"id": 24, "r": 2, "d": 375, "n": "実施経路を選ぶ", "title": "実施経路を選ぶ", "check": "公的支援が必要な理由は何か", "axis": "O", "major": false, "text": "採用側の条件と公募の研究項目を照らし合わせ、共同で直接試す案と公募を使う案を比べる。"}, 
+ {"id": 25, "r": 0, "d": 375, "n": "条件の公開", "title": "条件の公開", "check": "提案が対象範囲に入るか", "axis": "O", "major": false, "text": "制度の方針に沿って公募を行う場合、応募資格と対象を示す。"}, 
+ {"id": 26, "r": 2, "d": 405, "n": "公募時の提案を整える", "title": "公募時の提案を整える", "check": "不成立ならどこまで自力で試せるか", "axis": "M", "major": false, "text": "実機での導入試験と必要な資源をまとめ、正式な応募主体に達成指標と費用の根拠を渡す。"}, 
+ {"id": 27, "r": 0, "d": 405, "n": "審査の例", "title": "審査の例", "check": "実施体制と評価方法が成立するか", "axis": "M", "major": false, "text": "応募主体から届いた提案書を、制度ごとの審査基準に照らす。"}, 
+ {"id": 28, "r": 2, "d": 435, "n": "採用意向の変化を聞く", "title": "採用意向の変化を聞く", "check": "導入を妨げるものが残るか", "axis": "M", "major": false, "text": "新旧の実機の測定と操作記録を見比べ、数値の改善が導入の判断につながったかを聞く。"}, 
+ {"id": 29, "r": 4, "d": 435, "n": "再評価する", "title": "再評価する", "check": "継続利用する理由があるか", "axis": "M", "major": false, "text": "実機を試した記録を振り返り、当初の採用条件に沿って判定する。"}, 
+ {"id": 30, "r": 2, "d": 465, "n": "要求を更新する", "title": "要求を更新する", "check": "次は技術と需要のどちらを問い直すか", "axis": "P", "major": true, "text": "技術の差と採用意向のずれを読み取り、仕様の見直しか別用途への展開を提案する。"}, 
+ {"id": 31, "r": 1, "d": 465, "n": "方針を議論", "title": "方針を議論", "check": "判断を変える情報は何か", "axis": "P", "major": true, "text": "当初の条件との差を見て、追加試験と終了を比較する。"}], "docs": [{"a": 1, "b": 0, "d": 15, "n": "現場の不便", "k": -1}, {"a": 2, "b": 3, "d": 45, "n": "優先候補", "k": -1}, {"a": 5, "b": 4, "d": 75, "n": "採用条件", "k": -1}, {"a": 6, "b": 7, "d": 105, "n": "用途比較表", "k": -1}, {"a": 8, "b": 9, "d": 135, "n": "測定条件", "k": -1}, {"a": 11, "b": 10, "d": 165, "n": "改善限界", "k": -1}, {"a": 13, "b": 12, "d": 195, "n": "招待候補", "k": -1}, {"a": 15, "b": 14, "d": 225, "n": "反証案", "k": -1}, {"a": 16, "b": 17, "d": 255, "n": "共通試験案", "k": -1}, {"a": 18, "b": 19, "d": 285, "n": "戦略比較表", "k": -1}, {"a": 21, "b": 20, "d": 315, "n": "優先条件", "k": -1}, {"a": 23, "b": 22, "d": 345, "n": "試作体制", "k": -1}, {"a": 25, "b": 24, "d": 375, "n": "公募要領", "k": -1}, {"a": 26, "b": 27, "d": 405, "n": "提案書案", "k": -1}, {"a": 29, "b": 28, "d": 435, "n": "試用結果", "k": -1}, {"a": 30, "b": 31, "d": 465, "n": "次の提案", "k": -1}]}, 
+{"name": "Seeds", "label": "技術シーズ", "question": "新しい現象や構造がある。どこで初めて価値になるか。", "axes": "新技術着想 → 順次解決 → 実用牽引", "groups": [["原理をつかむ", "新しい効果を見極める", "—", "現象を再現", "独立に追試"], ["用途を発見", "特性を必要とする人を探す", "探索を広げる", "—", "価値を発見"], ["弱点を潰す", "実用化を阻む一因を選ぶ", "—", "工程を改良", "試験を設計"], ["事業化を探る", "研究と量産の境界を置く", "継続案を吟味", "製造性を評価", "試験先を確保"], ["用途を拡張", "初号機から次の市場へ", "横展開を相談", "—", "導入後を測る"]], "tasks": [
+ {"id": 0, "r": 2, "d": 15, "n": "発見を一文にする", "title": "発見を一文にする", "check": "既存構造と何が違うか", "axis": "I", "major": true, "text": "発明者の実験ノートと素子構造を読み、何を変えた時に何が改善したかを抜き出す。"}, 
+ {"id": 1, "r": 3, "d": 15, "n": "原理を示す", "title": "原理を示す", "check": "構造と効果を結び付けられるか", "axis": "I", "major": true, "text": "試作品の断面と測定値を見せ、効果を生む構造を描く。"}, 
+ {"id": 2, "r": 2, "d": 45, "n": "優位が出る範囲を探す", "title": "優位が出る範囲を探す", "check": "差が最大になる条件はどこか", "axis": "M", "major": false, "text": "初回のデータと既存品の仕様を照らし合わせ、温度や負荷ごとに優位と不利を並べる。"}, 
+ {"id": 3, "r": 3, "d": 45, "n": "特性を測る", "title": "特性を測る", "check": "測り方の差を除けたか", "axis": "M", "major": false, "text": "測定条件表に沿って、既存品も同じ条件で測る。"}, 
+ {"id": 4, "r": 2, "d": 75, "n": "再現性を確かめる", "title": "再現性を確かめる", "check": "別の装置でも同じ差が出るか", "axis": "P", "major": false, "text": "効果が出た測定手順を書き起こし、試料とともに第三者へ渡す。"}, 
+ {"id": 5, "r": 4, "d": 75, "n": "独立に追試", "title": "独立に追試", "check": "差が消える原因は何か", "axis": "P", "major": false, "text": "渡された試料と比較手順を使い、大学が条件を変えて再測定する。"}, 
+ {"id": 6, "r": 2, "d": 105, "n": "特性を用途へ読み替える", "title": "特性を用途へ読み替える", "check": "その条件が日常になる分野はどこか", "axis": "U", "major": false, "text": "効果が出る特殊な条件に注目し、AIで論文と機器仕様を探して原文と照合する。"}, 
+ {"id": 7, "r": 1, "d": 105, "n": "異分野を問う", "title": "異分野を問う", "check": "別分野の相談先があるか", "axis": "U", "major": false, "text": "用途の候補と除外した理由を見て、既存顧客の外にも候補を求める。"}, 
+ {"id": 8, "r": 2, "d": 135, "n": "異分野に見せる", "title": "異分野に見せる", "check": "具体的な利用環境を語る相手がいるか", "axis": "C", "major": false, "text": "条件を明記した試作データを学会や実演で見せ、使い方を募る。"}, 
+ {"id": 9, "r": 4, "d": 135, "n": "用途を提案", "title": "用途を提案", "check": "試料を評価したいか", "axis": "C", "major": false, "text": "特性データを見て、自分の装置で効く条件を示す。"}, 
+ {"id": 10, "r": 2, "d": 165, "n": "最初の使い手を選ぶ", "title": "最初の使い手を選ぶ", "check": "最初に組み込む機器は何か", "axis": "U", "major": true, "text": "実演後の反応と評価の希望を整理し、代替品で困る相手と面談する。"}, 
+ {"id": 11, "r": 4, "d": 165, "n": "受入条件", "title": "受入条件", "check": "試作品を接続できるか", "axis": "U", "major": true, "text": "既存機器の実測値を添えて、要求仕様と交換できる部分を示す。"}, 
+ {"id": 12, "r": 2, "d": 195, "n": "最大の弱点を選ぶ", "title": "最大の弱点を選ぶ", "check": "最初に減らすべきリスクは何か", "axis": "P", "major": false, "text": "最初の機器に必要な条件を踏まえ、有望な性能と量産時のばらつきを分けて考える。"}, 
+ {"id": 13, "r": 3, "d": 195, "n": "欠陥を分類", "title": "欠陥を分類", "check": "再発条件が分かるか", "axis": "P", "major": false, "text": "試作ごとの特性の差を調べ、材料と加工の寄与を分ける。"}, 
+ {"id": 14, "r": 2, "d": 225, "n": "一つずつ対策を試す", "title": "一つずつ対策を試す", "check": "改善と引き換えに何が悪化するか", "axis": "P", "major": false, "text": "原因の候補と工程の差を見比べ、一つの変更で判別できる試作を頼む。"}, 
+ {"id": 15, "r": 3, "d": 225, "n": "工程を変更", "title": "工程を変更", "check": "狙った特性がそろうか", "axis": "P", "major": false, "text": "試作条件の差分を確かめ、別の工程で試料を作り直す。"}, 
+ {"id": 16, "r": 2, "d": 255, "n": "装置で効くか測る", "title": "装置で効くか測る", "check": "利用者に有意な差が残るか", "axis": "M", "major": true, "text": "搭載の前と後を同じ条件で記録し、素子単体と装置全体の利得を比較する。"}, 
+ {"id": 17, "r": 4, "d": 255, "n": "装置で比較", "title": "装置で比較", "check": "置換の価値があるか", "axis": "M", "major": true, "text": "新旧の試料を利用環境で入れ替え、効果を測る。"}, 
+ {"id": 18, "r": 2, "d": 285, "n": "拡張性を試算する", "title": "拡張性を試算する", "check": "量が増えても利点は残るか", "axis": "M", "major": false, "text": "加工工程と試作の歩留まりを調べ、量が増えた時の原価を新旧の方式で比べる。"}, 
+ {"id": 19, "r": 3, "d": 285, "n": "工程を積算", "title": "工程を積算", "check": "どの仮定で優劣が逆転するか", "axis": "M", "major": false, "text": "工程の数と試作の値を使い、構造別に原価を見積もる。"}, 
+ {"id": 20, "r": 2, "d": 315, "n": "研究の範囲を決める", "title": "研究の範囲を決める", "check": "共同化で何を短縮できるか", "axis": "O", "major": false, "text": "用途側の評価と製造上の壁を見渡し、一社で抱えにくい加工や計測の課題を選ぶ。"}, 
+ {"id": 21, "r": 1, "d": 315, "n": "継続を問う", "title": "継続を問う", "check": "次の試作に意味があるか", "axis": "O", "major": false, "text": "量産前のリスクを踏まえ、追加投資に先立つ証拠を求める。"}, 
+ {"id": 22, "r": 2, "d": 345, "n": "共同検証を組む", "title": "共同検証を組む", "check": "評価結果が発明者に戻るか", "axis": "C", "major": true, "text": "評価する側と試作する側の制限をすり合わせ、試料提供、知財、公開の範囲を決める。"}, 
+ {"id": 23, "r": 4, "d": 345, "n": "条件を示す", "title": "条件を示す", "check": "機密を守って共有できるか", "axis": "C", "major": true, "text": "試料提供の条件に応じて、返せる実験記録を指定する。"}, 
+ {"id": 24, "r": 2, "d": 375, "n": "実施経路を選ぶ", "title": "実施経路を選ぶ", "check": "公的支援が必要な理由は何か", "axis": "O", "major": false, "text": "再現できた技術の優位と公募の研究項目を照らし合わせ、共同で直接試す案と公募を使う案を比べる。"}, 
+ {"id": 25, "r": 0, "d": 375, "n": "条件の公開", "title": "条件の公開", "check": "提案が対象範囲に入るか", "axis": "O", "major": false, "text": "制度の方針に沿って公募を行う場合、応募資格と対象を示す。"}, 
+ {"id": 26, "r": 2, "d": 405, "n": "公募時の提案を整える", "title": "公募時の提案を整える", "check": "不成立ならどこまで自力で試せるか", "axis": "M", "major": false, "text": "試作と第三者評価の結果、必要な資源をまとめ、正式な応募主体に達成指標と費用の根拠を渡す。"}, 
+ {"id": 27, "r": 0, "d": 405, "n": "審査の例", "title": "審査の例", "check": "実施体制と評価方法が成立するか", "axis": "M", "major": false, "text": "応募主体から届いた提案書を、制度ごとの審査基準に照らす。"}, 
+ {"id": 28, "r": 2, "d": 435, "n": "初採用の条件を残す", "title": "初採用の条件を残す", "check": "最初の用途を再現できるか", "axis": "U", "major": false, "text": "実機の利用記録を見ながら、どの条件なら既存品に戻れないかを聞く。"}, 
+ {"id": 29, "r": 4, "d": 435, "n": "効果を確認", "title": "効果を確認", "check": "継続需要はあるか", "axis": "U", "major": false, "text": "組み込んだ後の実測値を、採用時の期待と照合する。"}, 
+ {"id": 30, "r": 2, "d": 465, "n": "次の用途へ広げる", "title": "次の用途へ広げる", "check": "共通化と専用品のどちらを選ぶか", "axis": "I", "major": true, "text": "初号機で価値が出た条件を手掛かりに、同じ効果を必要とする別の市場を提案する。"}, 
+ {"id": 31, "r": 1, "d": 465, "n": "展開を問う", "title": "展開を問う", "check": "別の使い手にも効く根拠があるか", "axis": "I", "major": true, "text": "次の市場の候補を見て、特定の条件に頼りすぎていないかを点検する。"}], "docs": [{"a": 1, "b": 0, "d": 15, "n": "実験記録", "k": -1}, {"a": 2, "b": 3, "d": 45, "n": "比較条件", "k": -1}, {"a": 4, "b": 5, "d": 75, "n": "追試手順", "k": -1}, {"a": 6, "b": 7, "d": 105, "n": "探索先一覧", "k": -1}, {"a": 8, "b": 9, "d": 135, "n": "公開デモ", "k": -1}, {"a": 11, "b": 10, "d": 165, "n": "最初の用途", "k": -1}, {"a": 13, "b": 12, "d": 195, "n": "未解決一覧", "k": -1}, {"a": 14, "b": 15, "d": 225, "n": "対策実験", "k": -1}, {"a": 17, "b": 16, "d": 255, "n": "機器評価", "k": -1}, {"a": 19, "b": 18, "d": 285, "n": "原価曲線", "k": -1}, {"a": 20, "b": 21, "d": 315, "n": "投資候補", "k": -1}, {"a": 23, "b": 22, "d": 345, "n": "評価契約案", "k": -1}, {"a": 25, "b": 24, "d": 375, "n": "公募要領", "k": -1}, {"a": 26, "b": 27, "d": 405, "n": "提案書案", "k": -1}, {"a": 29, "b": 28, "d": 435, "n": "初号機の結果", "k": -1}, {"a": 30, "b": 31, "d": 465, "n": "次用途候補", "k": -1}]}, 
+{"name": "Vision", "label": "未来像", "question": "まだない体験を描いた。何を実演すれば人が信じるか。", "axes": "実用牽引 → 新技術着想 → 計数管理", "groups": [["場面を描く", "実現したい瞬間を描く", "体験を語る", "—", "価値を語る"], ["実演に変換", "成功の見え方を定める", "—", "尺度を試す", "比較方法を検討"], ["原理を探す", "最初の実証をつくる", "異分野を招く", "試作で確かめる", "反応を返す"], ["開発を逆算", "実演から製品へつなぐ", "優先順を相談", "工程を逆算", "搭載条件を示す"], ["未来像を更新", "製品で体験を確かめる", "次の体験を問う", "—", "利用者が判定"]], "tasks": [
+ {"id": 0, "r": 2, "d": 15, "n": "未来の一場面を切り取る", "title": "未来の一場面を切り取る", "check": "その場面を他人も思い描けるか", "axis": "U", "major": true, "text": "構想者の言葉やスケッチから、誰がどこで何をできるようになるかを一文にする。"}, 
+ {"id": 1, "r": 1, "d": 15, "n": "構想を語る", "title": "構想を語る", "check": "今と何が変わるか", "axis": "U", "major": true, "text": "将来の暮らしを想像し、象徴となる一場面を描く。"}, 
+ {"id": 2, "r": 2, "d": 45, "n": "未来の使い方を見せる", "title": "未来の使い方を見せる", "check": "現状と違う価値を感じるか", "axis": "U", "major": false, "text": "場面のスケッチを使い、利用者に操作の順番を演じてもらう。"}, 
+ {"id": 3, "r": 4, "d": 45, "n": "体験を再現", "title": "体験を再現", "check": "どの一瞬に意味があるか", "axis": "U", "major": false, "text": "操作の絵コンテを、自分の利用場面で試す。"}, 
+ {"id": 4, "r": 2, "d": 75, "n": "守る価値を一つ選ぶ", "title": "守る価値を一つ選ぶ", "check": "機能を削っても何を残すか", "axis": "U", "major": false, "text": "利用者の語った魅力と違和感を聞き比べ、演出と本当に必要な条件を分ける。"}, 
+ {"id": 5, "r": 1, "d": 75, "n": "軸を選ぶ", "title": "軸を選ぶ", "check": "比較の物差しを一つ選べるか", "axis": "U", "major": false, "text": "評価が分かれた場面を振り返り、優先する体験を言い直す。"}, 
+ {"id": 6, "r": 2, "d": 105, "n": "比較実演を設計する", "title": "比較実演を設計する", "check": "誰が何を見れば成功と言えるか", "axis": "M", "major": false, "text": "守りたい体験と現在の代替策を並べ、同じ条件で新旧の差を見せる実演を設計する。"}, 
+ {"id": 7, "r": 4, "d": 105, "n": "判定を提案", "title": "判定を提案", "check": "見せ方で結論が変わらないか", "axis": "M", "major": false, "text": "利用者の評価の言葉を拾い、差を知覚できる条件を指定する。"}, 
+ {"id": 8, "r": 2, "d": 135, "n": "体験を測定量に直す", "title": "体験を測定量に直す", "check": "体験の差を説明する値があるか", "axis": "M", "major": false, "text": "比較実演の成功条件に合わせ、機器全体の要求から素子の目標を逆算する。"}, 
+ {"id": 9, "r": 3, "d": 135, "n": "指標を試す", "title": "指標を試す", "check": "数値と見え方が対応するか", "axis": "M", "major": false, "text": "人が知覚できる差を手掛かりに、既存機と試作品の指標を比べる。"}, 
+ {"id": 10, "r": 2, "d": 165, "n": "実現手段を並べる", "title": "実現手段を並べる", "check": "従来構成で越えられない制約は何か", "axis": "I", "major": true, "text": "素子に必要な性能と熱や面積の制約を踏まえ、光学、回路、処理ソフトの組合せを比べる。"}, 
+ {"id": 11, "r": 3, "d": 165, "n": "別案を出す", "title": "別案を出す", "check": "新原理を必要とする理由は何か", "axis": "I", "major": true, "text": "実演に必要な値に対し、既存方式と新構造がどこまで届くかを示す。"}, 
+ {"id": 12, "r": 2, "d": 195, "n": "知識を持つ人を探す", "title": "知識を持つ人を探す", "check": "従来と逆の使い方を試せるか", "axis": "C", "major": false, "text": "未解決の物理現象を説明し、同じ現象を別の目的に使う分野の人を招く。"}, 
+ {"id": 13, "r": 1, "d": 195, "n": "専門家をつなぐ", "title": "専門家をつなぐ", "check": "検討に参加する人がいるか", "axis": "C", "major": false, "text": "未解決の現象の説明を携え、関係の薄い分野へ相談を広げる。"}, 
+ {"id": 14, "r": 2, "d": 225, "n": "体験の核心を試す", "title": "体験の核心を試す", "check": "仮説を支持する差が見えたか", "axis": "I", "major": false, "text": "別分野の原理と既存の限界を突き合わせ、核心の一機能だけを試作で確かめる。"}, 
+ {"id": 15, "r": 3, "d": 225, "n": "原理を実装", "title": "原理を実装", "check": "効果の原因を切り分けられるか", "axis": "I", "major": false, "text": "試したい構造を形にし、比べるための対照試料も作る。"}, 
+ {"id": 16, "r": 2, "d": 255, "n": "初見の反応を拾う", "title": "初見の反応を拾う", "check": "当初の価値が他者にも伝わるか", "axis": "U", "major": true, "text": "試作品と基準機の出力を見せ、説明前の反応と実演後の要望を分けて記録する。"}, 
+ {"id": 17, "r": 4, "d": 255, "n": "実演を評価", "title": "実演を評価", "check": "期待した価値と一致するか", "axis": "U", "major": true, "text": "新旧の出力を見比べ、選ぶ理由を自分の言葉で返す。"}, 
+ {"id": 18, "r": 2, "d": 285, "n": "最初の製品を絞る", "title": "最初の製品を絞る", "check": "搭載先が判断する時点はいつか", "axis": "O", "major": false, "text": "実演への反応を踏まえ、採用を検討する製品とその設計期限を確認する。"}, 
+ {"id": 19, "r": 4, "d": 285, "n": "機種を選ぶ", "title": "機種を選ぶ", "check": "試作機を評価する枠があるか", "axis": "O", "major": false, "text": "実演で得た効果を見て、候補機種の設計上の制限を伝える。"}, 
+ {"id": 20, "r": 2, "d": 315, "n": "未解決点を並べ替える", "title": "未解決点を並べ替える", "check": "次の試作で何を捨てられるか", "axis": "P", "major": false, "text": "製品化の期限と残る課題を並べ、先に判定しないと他が止まる課題を選ぶ。"}, 
+ {"id": 21, "r": 3, "d": 315, "n": "工程を逆算", "title": "工程を逆算", "check": "最長の待ち時間はどこか", "axis": "P", "major": false, "text": "搭載を評価する時期から逆算し、試作、測定、設計変更の順序を示す。"}, 
+ {"id": 22, "r": 2, "d": 345, "n": "段階ごとの約束を作る", "title": "段階ごとの約束を作る", "check": "次の資源を投入する条件があるか", "axis": "O", "major": true, "text": "機種側の期限と技術課題を照らし合わせ、実演、試作、搭載ごとに担当と予算を分ける。"}, 
+ {"id": 23, "r": 1, "d": 345, "n": "優先を議論", "title": "優先を議論", "check": "最初の実証に人を割けるか", "axis": "O", "major": true, "text": "段階別の提案を見て、どこまでを共同投資とするか協議する。"}, 
+ {"id": 24, "r": 2, "d": 375, "n": "実施経路を選ぶ", "title": "実施経路を選ぶ", "check": "公的支援が必要な理由は何か", "axis": "O", "major": false, "text": "実演で証明する体験と公募の研究項目を照らし合わせ、共同で直接試す案と公募を使う案を比べる。"}, 
+ {"id": 25, "r": 0, "d": 375, "n": "条件の公開", "title": "条件の公開", "check": "提案が対象範囲に入るか", "axis": "O", "major": false, "text": "制度の方針に沿って公募を行う場合、応募資格と対象を示す。"}, 
+ {"id": 26, "r": 2, "d": 405, "n": "公募時の提案を整える", "title": "公募時の提案を整える", "check": "不成立ならどこまで自力で試せるか", "axis": "M", "major": false, "text": "実演から搭載までの計画と必要な資源をまとめ、正式な応募主体に達成指標と費用の根拠を渡す。"}, 
+ {"id": 27, "r": 0, "d": 405, "n": "審査の例", "title": "審査の例", "check": "実施体制と評価方法が成立するか", "axis": "M", "major": false, "text": "応募主体から届いた提案書を、制度ごとの審査基準に照らす。"}, 
+ {"id": 28, "r": 2, "d": 435, "n": "最初の場面を再現する", "title": "最初の場面を再現する", "check": "性能向上が体験の変化につながったか", "axis": "U", "major": false, "text": "製品候補と当初の絵コンテを見比べ、実環境で同じ体験が成立するかを見る。"}, 
+ {"id": 29, "r": 4, "d": 435, "n": "実機で試す", "title": "実機で試す", "check": "日常的に使えるか", "axis": "U", "major": false, "text": "当初の利用場面で実機を使い、実演では見えない負担を記録する。"}, 
+ {"id": 30, "r": 2, "d": 465, "n": "未来像を描き直す", "title": "未来像を描き直す", "check": "次に見せる場面は何か", "axis": "U", "major": true, "text": "期待と実使用のずれを振り返り、当初の体験を守るか別の価値を伸ばすかを提案する。"}, 
+ {"id": 31, "r": 1, "d": 465, "n": "再定義する", "title": "再定義する", "check": "誰の暮らしが変わるか", "axis": "U", "major": true, "text": "利用者の予想外の反応を受けて、次の製品群に残す価値を選ぶ。"}], "docs": [{"a": 1, "b": 0, "d": 15, "n": "未来の一場面", "k": -1}, {"a": 2, "b": 3, "d": 45, "n": "絵コンテ", "k": -1}, {"a": 4, "b": 5, "d": 75, "n": "外せない価値", "k": -1}, {"a": 7, "b": 6, "d": 105, "n": "判定条件", "k": -1}, {"a": 8, "b": 9, "d": 135, "n": "必要性能", "k": -1}, {"a": 11, "b": 10, "d": 165, "n": "構成候補", "k": -1}, {"a": 13, "b": 12, "d": 195, "n": "越境候補", "k": -1}, {"a": 14, "b": 15, "d": 225, "n": "仮説試作", "k": -1}, {"a": 17, "b": 16, "d": 255, "n": "実演の反応", "k": -1}, {"a": 19, "b": 18, "d": 285, "n": "搭載の条件", "k": -1}, {"a": 21, "b": 20, "d": 315, "n": "開発順序", "k": -1}, {"a": 22, "b": 23, "d": 345, "n": "投資の順序", "k": -1}, {"a": 25, "b": 24, "d": 375, "n": "公募要領", "k": -1}, {"a": 26, "b": 27, "d": 405, "n": "提案書案", "k": -1}, {"a": 29, "b": 28, "d": 435, "n": "実使用の評価", "k": -1}, {"a": 30, "b": 31, "d": 465, "n": "改訂した構想", "k": -1}]}, 
+{"name": "Team", "label": "体制候補", "question": "組みたい相手がいる。その組合せで何が初めてできるか。", "axes": "関係者協力 → 組織動員 → 実用牽引", "groups": [["相手を知る", "持ち寄れる強みを確認", "接点を示す", "自前の力を確認", "技術を開示"], ["組合せを試す", "二者でしかできない実験", "—", "接続の壁を特定", "試料を交換"], ["用途を呼び込む", "最初の顧客を見つける", "第三者を招く", "評価環境を用意", "利用法を提案"], ["責任を決める", "分担と継続条件を固める", "資源を相談", "量産を確認", "権利を協議"], ["体制を更新", "次も組む理由を問う", "体制の再検討", "—", "顧客試験を実施"]], "tasks": [
+ {"id": 0, "r": 2, "d": 15, "n": "なぜこの相手かを聞く", "title": "なぜこの相手かを聞く", "check": "名前を伏せても組む理由が残るか", "axis": "C", "major": true, "text": "紹介された企業や大学との関係の経緯をたどり、相手に期待する能力を具体的に聞く。"}, 
+ {"id": 1, "r": 1, "d": 15, "n": "候補を紹介", "title": "候補を紹介", "check": "実務担当につながるか", "axis": "C", "major": true, "text": "過去の技術交流を振り返り、誰となら何を試せるかを伝える。"}, 
+ {"id": 2, "r": 2, "d": 45, "n": "持ち出せる強みを知る", "title": "持ち出せる強みを知る", "check": "何をいつ誰が渡せるか", "axis": "C", "major": false, "text": "候補先の技術、設備、データを調べ、保有するものと今回使えるものを分ける。"}, 
+ {"id": 3, "r": 4, "d": 45, "n": "開示を確認", "title": "開示を確認", "check": "試料やソフトを提供できるか", "axis": "C", "major": false, "text": "利用の制約と研究成果を確かめ、試せる機能と公開できる範囲を伝える。"}, 
+ {"id": 4, "r": 2, "d": 75, "n": "こちらの資源を確認する", "title": "こちらの資源を確認する", "check": "専任者や試作枠を確保できるか", "axis": "O", "major": false, "text": "自組織で使える工程と人員を調べ、相手の弱点を補える工程を洗い出す。"}, 
+ {"id": 5, "r": 3, "d": 75, "n": "実働を確認", "title": "実働を確認", "check": "いつ試験できるか", "axis": "O", "major": false, "text": "設備の予約と担当者の予定を見て、試作から検査までの空きを調べる。"}, 
+ {"id": 6, "r": 2, "d": 105, "n": "一社でできない理由を示す", "title": "一社でできない理由を示す", "check": "片方を外すと何ができなくなるか", "axis": "I", "major": false, "text": "双方の技術と使える設備を並べ、単独で試す場合と共同で試す場合を比べる。"}, 
+ {"id": 7, "r": 3, "d": 105, "n": "接続を設計", "title": "接続を設計", "check": "互いの成果をつなげられるか", "axis": "I", "major": false, "text": "双方の試作品を持ち寄り、信号、実装、ソフトの境界を確認する。"}, 
+ {"id": 8, "r": 2, "d": 135, "n": "小さな交換を試す", "title": "小さな交換を試す", "check": "受け取った側だけで再現できるか", "axis": "C", "major": false, "text": "接続する試料と仕様案を用意し、渡す形式と受け手の作業を検討会で決める。"}, 
+ {"id": 9, "r": 4, "d": 135, "n": "交換を試す", "title": "交換を試す", "check": "不足情報を特定できるか", "axis": "C", "major": false, "text": "相手の仕様案に沿って試料を受け取り、独立に動作させる。"}, 
+ {"id": 10, "r": 2, "d": 165, "n": "新しい性能を測る", "title": "新しい性能を測る", "check": "双方が納得する測定条件は何か", "axis": "M", "major": true, "text": "接続試験の結果を見て、既存の指標で捉えられない差を言葉にする。"}, 
+ {"id": 11, "r": 3, "d": 165, "n": "測定法を作る", "title": "測定法を作る", "check": "測定者で結果が変わらないか", "axis": "M", "major": true, "text": "既存の測定では見えない点を補うため、新しい刺激と応答の測定系を試す。"}, 
+ {"id": 12, "r": 2, "d": 195, "n": "仲間以外に見せる", "title": "仲間以外に見せる", "check": "出資者以外に使いたい人がいるか", "axis": "U", "major": false, "text": "二者の試作品とまだ検証していない強みを携え、別業界の利用者を実演に招く。"}, 
+ {"id": 13, "r": 1, "d": 195, "n": "顧客を探す", "title": "顧客を探す", "check": "独立した意見を聞けるか", "axis": "U", "major": false, "text": "共同試作の特徴を伝え、利害関係の薄い評価者を紹介する。"}, 
+ {"id": 14, "r": 2, "d": 225, "n": "試してもらう道具を作る", "title": "試してもらう道具を作る", "check": "開発者がいなくても試せるか", "axis": "P", "major": false, "text": "利用者が自分で試したい操作を聞き、最小の試用キットと評価手順を設計する。"}, 
+ {"id": 15, "r": 3, "d": 225, "n": "試用環境", "title": "試用環境", "check": "比較対象を用意したか", "axis": "P", "major": false, "text": "利用者の操作手順に合わせて、試料、ソフト、説明をそろえる。"}, 
+ {"id": 16, "r": 2, "d": 255, "n": "用途と顧客を選ぶ", "title": "用途と顧客を選ぶ", "check": "実証を引き受ける顧客がいるか", "axis": "U", "major": true, "text": "外部の試用者の使い方を調べ、最も強い用途を選び、選ばなかった理由も残す。"}, 
+ {"id": 17, "r": 4, "d": 255, "n": "用途を提案", "title": "用途を提案", "check": "今の代替手段より有利か", "axis": "U", "major": true, "text": "試用キットを使ってみて、採用する用途と条件を返す。"}, 
+ {"id": 18, "r": 2, "d": 285, "n": "成果物の受け渡しを決める", "title": "成果物の受け渡しを決める", "check": "成果物の責任が宙に浮かないか", "axis": "C", "major": false, "text": "試作で生じた手戻りを振り返り、開発物、公開範囲、不良時の窓口を決める。"}, 
+ {"id": 19, "r": 4, "d": 285, "n": "条件を詰める", "title": "条件を詰める", "check": "成果を次の開発に使えるか", "axis": "C", "major": false, "text": "分担と権利の提案を検討し、利用許諾と共同研究の制約を返す。"}, 
+ {"id": 20, "r": 2, "d": 315, "n": "試作から供給へつなぐ", "title": "試作から供給へつなぐ", "check": "品質保証まで担う相手がいるか", "axis": "P", "major": false, "text": "初期不良と試作工程を調べ、共同で手当てする品質課題を決める。"}, 
+ {"id": 21, "r": 3, "d": 315, "n": "量産を点検", "title": "量産を点検", "check": "検査で不良を選別できるか", "axis": "P", "major": false, "text": "試験での不良の分布を調べ、量産の判定基準を設計する。"}, 
+ {"id": 22, "r": 2, "d": 345, "n": "体制の弱点を点検する", "title": "体制の弱点を点検する", "check": "次世代まで費用を負うのは誰か", "axis": "O", "major": true, "text": "専任者、設備、負担を一覧にし、一社が抜けた場合の代替案を用意する。"}, 
+ {"id": 23, "r": 1, "d": 345, "n": "資源を相談", "title": "資源を相談", "check": "継続意思は一致しているか", "axis": "O", "major": true, "text": "共同開発の継続案を見て、組織ごとの利害を比較する。"}, 
+ {"id": 24, "r": 2, "d": 375, "n": "実施経路を選ぶ", "title": "実施経路を選ぶ", "check": "公的支援が必要な理由は何か", "axis": "O", "major": false, "text": "参画者の役割と責任、公募の研究項目を照らし合わせ、共同で直接試す案と公募を使う案を比べる。"}, 
+ {"id": 25, "r": 0, "d": 375, "n": "条件の公開", "title": "条件の公開", "check": "提案が対象範囲に入るか", "axis": "O", "major": false, "text": "制度の方針に沿って公募を行う場合、応募資格と対象を示す。"}, 
+ {"id": 26, "r": 2, "d": 405, "n": "公募時の提案を整える", "title": "公募時の提案を整える", "check": "不成立ならどこまで自力で試せるか", "axis": "M", "major": false, "text": "分担、引き渡しの条件、必要な資源をまとめ、正式な応募主体に達成指標と費用の根拠を渡す。"}, 
+ {"id": 27, "r": 0, "d": 405, "n": "審査の例", "title": "審査の例", "check": "実施体制と評価方法が成立するか", "axis": "M", "major": false, "text": "応募主体から届いた提案書を、制度ごとの審査基準に照らす。"}, 
+ {"id": 28, "r": 2, "d": 435, "n": "共同成果を顧客に返す", "title": "共同成果を顧客に返す", "check": "担当が決まっていない工程は残るか", "axis": "M", "major": false, "text": "顧客の合格条件と最新の試作を照らし合わせ、不合格の原因ごとに修正する担当を決める。"}, 
+ {"id": 29, "r": 4, "d": 435, "n": "顧客試験", "title": "顧客試験", "check": "誰が追試を担うか", "axis": "M", "major": false, "text": "事前に合意した条件で実機を試し、不合格になる条件を報告する。"}, 
+ {"id": 30, "r": 2, "d": 465, "n": "協力関係を組み直す", "title": "協力関係を組み直す", "check": "次の課題にも同じ組合せが必要か", "axis": "C", "major": true, "text": "顧客の評価と各社の継続意向を踏まえ、継続、分離、新しい協力者の追加を比べる。"}, 
+ {"id": 31, "r": 1, "d": 465, "n": "次を相談", "title": "次を相談", "check": "当初の組合せに固執していないか", "axis": "C", "major": true, "text": "各社の負担と成果を振り返り、追加すべき専門性を協議する。"}], "docs": [{"a": 1, "b": 0, "d": 15, "n": "協力候補", "k": -1}, {"a": 3, "b": 2, "d": 45, "n": "提供可能な技術", "k": -1}, {"a": 5, "b": 4, "d": 75, "n": "利用可能な設備", "k": -1}, {"a": 6, "b": 7, "d": 105, "n": "組合せ案", "k": -1}, {"a": 8, "b": 9, "d": 135, "n": "交換仕様", "k": -1}, {"a": 11, "b": 10, "d": 165, "n": "共同測定", "k": -1}, {"a": 13, "b": 12, "d": 195, "n": "利用者の候補", "k": -1}, {"a": 14, "b": 15, "d": 225, "n": "試用キット", "k": -1}, {"a": 17, "b": 16, "d": 255, "n": "採用の根拠", "k": -1}, {"a": 18, "b": 19, "d": 285, "n": "役割合意案", "k": -1}, {"a": 21, "b": 20, "d": 315, "n": "量産の壁", "k": -1}, {"a": 22, "b": 23, "d": 345, "n": "継続条件", "k": -1}, {"a": 25, "b": 24, "d": 375, "n": "公募要領", "k": -1}, {"a": 26, "b": 27, "d": 405, "n": "提案書案", "k": -1}, {"a": 29, "b": 28, "d": 435, "n": "顧客試験", "k": -1}, {"a": 30, "b": 31, "d": 465, "n": "体制更新案", "k": -1}]}];
+const axes={I:'新技術着想',U:'実用牽引',C:'関係者協力',O:'組織動員',M:'計数管理',P:'順次解決'};
+const routes=[
+{3:[1,1,'既に技術があるなら、効果から再検討'],6:[1,1,'独自の原理を見つけたら技術へ'],9:[3,1,'協力相手が足りなければ体制へ'],16:[0,3,'採用されない理由を聞き直す']},
+{3:[1,1,'再現できなければ原理に戻る'],6:[0,3,'使い手が現れたら採用条件へ'],9:[3,1,'製造能力を補う相手を探す'],16:[2,1,'別の体験を描く']},
+{3:[0,1,'価値が曖昧なら現場を訪ねる'],6:[1,1,'新しい原理の検討へ'],9:[2,1,'価値が伝わらなければ場面を描き直す'],16:[3,1,'製品化の仲間を探す']},
+{3:[3,1,'実働できなければ相手を再選定'],6:[1,2,'新しい現象の再現範囲を探る'],9:[0,3,'顧客が現れたら採用条件へ'],16:[2,1,'次に実現する体験を描く']}];
+const study='../';
+// 事例と工程の対応は data/strategy_team.json、抄録は台帳から build_web.py が差し込む
+const CASES={{cases}},SCENES={{scenes}},GUIDE={{guide}};
+for(const m of modeSet)for(const t of m.tasks){const s=SCENES[m.name+'-'+(Math.floor(t.d/30)+1)];t.ex=s?s.case:'';t.s=s}
+function scenes(id){return data.filter(t=>t.r===2&&t.ex===id).map(t=>idx(t.d))}
+let activeCase='';
+function chooseCase(k){
+ const id=data[2*k-2].ex;
+ activeCase=activeCase===id?'':id;
+ matches=activeCase?scenes(id):[];chosen=-1;pin=0;
+ glow();centerLane();
+ if(activeCase)goY(openGroups.size?starts[groupOf(matches[0])]:0);
+}
+function jumpExample(k){
+ activeCase=data[2*k-2].ex;
+ const g=groupOf(k);openGroups.add(g);draw();centerLane();goY(Ys[k]-rowH()*BOX);detail(data[2*k-2]);
+}
+function renderExamples(){
+ const ids=[...new Set(data.map(t=>t.ex).filter(Boolean))];
+ $('examples').innerHTML='<small>事例</small>'+ids.map(id=>'<button data-scene="'+scenes(id)[0]+'">'+CASES[id].name+'</button>').join('')+'<span id=sceneSteps></span>';
+ $('examples').scrollLeft=0;
+}
+$('examples').onclick=e=>{if(e.target.dataset.scene)chooseCase(+e.target.dataset.scene);else if(e.target.dataset.jump)jumpExample(+e.target.dataset.jump);else if(e.target.dataset.abstract)show('抄録',abstract(e.target.dataset.abstract))};
+let mode=0,overview=[],caps=[],docs=[],ph=[],data=[],slide=null;
+function setMode(i,step=0){activeCase='';
+ const prev=chosen, previousMatches=matches, Y=scrollY;
+ hideWindows();mode=i;
+ const m=modeSet[i];data=m.tasks;docs=m.docs.map((x,k)=>({...x,a:data[x.a],b:data[x.b],i:k}));caps=docs.map(x=>x.n);
+ ph=m.groups.map(x=>x[0]);overview=m.groups.map(x=>[x===m.groups[4]?'公募利用時':"—",x[2],x[1],x[3],x[4]]);
+ renderExamples();matches=[];pin=0;chosen=-1;
+ if(prev===-2){chosen=prev;matches=previousMatches}
+ $('switcher').style.setProperty('--index',i);
+ document.querySelectorAll('.choice').forEach((b,k)=>{b.setAttribute('aria-checked',k===i);b.tabIndex=k===i?0:-1});
+ $('question').textContent=m.question;$('pathAxes').textContent=m.axes;
+ $('phase').innerHTML=ph.map((n,j)=>'<option value="'+j+'">0'+(j+1)+'　'+n+'</option>').join('');
+ draw();centerLane();window.scrollTo(0,Y);sync();
+ if(step){reveal([step]);linkStep(step)}
+}
+function bindSwitch(){
+ const sw=$('switcher');
+ sw.innerHTML='<span class=thumb></span>'+modeSet.map((m,j)=>'<button class=choice type=button role=radio data-index="'+j+'"><b>'+m.name+'</b><span>'+m.label+'</span></button>').join('');
+ const indexAt=x=>Math.max(0,Math.min(3,Math.floor((x-sw.getBoundingClientRect().left)*4/sw.clientWidth)));
+ sw.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;slide={id:e.pointerId,x:e.clientX};sw.setPointerCapture(e.pointerId)};
+ sw.onpointermove=e=>{if(slide?.id===e.pointerId&&Math.abs(e.clientX-slide.x)>4)sw.style.setProperty('--index',indexAt(e.clientX))};
+ sw.onpointerup=e=>{if(slide?.id!==e.pointerId)return;slide=null;let i=indexAt(e.clientX);sw.style.setProperty('--index',i);if(i!==mode)setMode(i)};
+ sw.onlostpointercapture=()=>{slide=null;sw.style.setProperty('--index',mode)};
+ sw.onclick=e=>{let b=e.target.closest('.choice');if(!e.detail&&b)setMode(+b.dataset.index)};
+ sw.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();let i=e.key==='Home'?0:e.key==='End'?3:(mode+(e.key==='ArrowRight'?1:3))%4;setMode(i);sw.querySelectorAll('.choice')[i].focus({preventScroll:true})};
+}
+function centerLane(){let p=$('pan');p.scrollLeft=(p.scrollWidth-p.clientWidth+parseFloat(plot.dataset.left))/2}
+$('center').onclick=centerLane;
+const ranges=[[1,3],[4,6],[7,9],[10,12],[13,16]],openGroups=new Set(),Ys=[],starts=[];
+let matches=[],pin=0,chosen=-1;
+const idx=d=>Math.floor(d/30)+1,groupOf=n=>Math.min(4,Math.floor((n-1)/3)),num=n=>String(n).padStart(2,'0');
+function glow(){
+ if(activeCase)matches=scenes(activeCase);
+ document.querySelectorAll('#examples [data-scene]').forEach(b=>b.setAttribute('aria-pressed',activeCase===data[2*b.dataset.scene-2].ex));
+ $('sceneSteps').innerHTML=activeCase?'工程 '+matches.map(k=>'<button aria-current="'+(pin===k)+'" data-jump="'+k+'">'+num(k)+'</button>').join('')+'<button data-abstract="'+activeCase+'">抄録</button>':'';
+ for(const b of plot.querySelectorAll('.fold')){
+  const i=+b.dataset.group,ns=matches.filter(n=>groupOf(n)===i),label=activeCase&&ns.length?ns.map(num).join(' · '):ranges[i].map(num).join('–');
+  b.querySelector('small').textContent=label;
+  b.setAttribute('aria-label',ph[i]+' '+label+(activeCase&&ns.length?' '+CASES[activeCase].name:''))
+ }
+
+ plot.querySelectorAll('.core').forEach(b=>{let n=idx(data[b.dataset.id].d);b.classList.toggle('correspond',matches.includes(n));b.classList.toggle('focusStep',pin===n)});
+ plot.querySelectorAll('.fold').forEach(b=>{let yes=matches.some(n=>groupOf(n)===+b.dataset.group);b.classList.toggle('associated',yes);b.setAttribute('aria-pressed',yes)});
+}
+function hideWindows(){[...windows.values()].forEach(p=>p.remove())}
+function pickGroup(i){activeCase='';
+ const [a,b]=ranges[i],same=chosen===-2&&matches[0]===a;
+ matches=same?[]:Array.from({length:b-a+1},(_,j)=>a+j);
+ pin=0;chosen=same?-1:-2;glow();
+}
+function reveal(ns,sel=-1){activeCase='';
+ hideWindows();matches=ns;chosen=sel;pin=ns[0]||0;openGroups.clear();ns.forEach(n=>openGroups.add(groupOf(n)));draw();centerLane();
+ if(pin){let y=starts[groupOf(pin)];if(pin!==ranges[groupOf(pin)][0])y=Ys[pin]-rowH()*BOX;goY(y)}else scrollTo(0,0)
+}
+function goY(y){window.scrollTo(0,plot.getBoundingClientRect().top+scrollY+y-$('dock').offsetHeight-3)}
+function linkStep(n){pin=n;matches=[n];chosen=-1;glow()}
+$('foldAll').onclick=()=>{hideWindows();openGroups.clear();draw();centerLane();scrollTo(0,0)};
+$('expandAll').onclick=()=>{for(let i=0;i<5;i++)openGroups.add(i);draw();centerLane();scrollTo(0,0)};
+function flip(i){
+ let y=starts[i]+plot.getBoundingClientRect().top;
+ if(openGroups.has(i))openGroups.delete(i);else openGroups.add(i);
+ draw();if(y<0||y>innerHeight-180)goY(starts[i])
+}
+function draw(){
+const L=innerWidth<680?26:42,C=Math.max(122,($('pan').clientWidth-L)/5),w=L+C*5,X=r=>L+C*(r+.5);
+let H=0,svg='',html='';
+for(let i=0;i<5;i++){
+ const [a,b]=ranges[i],opened=openGroups.has(i);
+ starts[i]=H;
+ html+='<button class=fold data-group="'+i+'" aria-pressed="false" aria-label="'+ph[i]+'の関連工程を強調" style="top:'+H+'px;width:'+w+'px;grid-template-columns:'+L+'px repeat(5,1fr)"><span>'+num(i+1)+'</span>'+overview[i].map((v,r)=>'<span class="'+(r===2?'headline':'')+'">'+(r===2?'<small>'+num(a)+'–'+num(b)+'</small>':'')+v+'</span>').join('')+'</button>';
+ html+='<button class=expander data-toggle="'+i+'" aria-expanded="'+opened+'" aria-label="'+ph[i]+(opened?'をたたむ':'を開く')+'" style="left:'+(L+3*C-39)+'px;top:'+(H+13)+'px">'+(opened?'−':'+')+'</button>';
+ H+=66;
+ if(!opened)continue;
+ const sy=H;
+ for(let j=a;j<=b;j++){let h=rowH();Ys[j]=H+h*BOX;
+ svg+='<rect width="'+w+'" height="'+h+'" y="'+H+'" fill="'+(j%2?'#19273c':'#1f2f49')+'"/><text x="'+L/2+'" y="'+(Ys[j]+4)+'" text-anchor="middle">'+num(j)+'</text>';H+=h}
+ svg+='<rect x="'+(L+C*2)+'" y="'+sy+'" width="'+C+'" height="'+(H-sy)+'" fill="#4d7c7138"/>';
+ for(let r=0;r<5;r++){if(r===0&&i!==4)continue;svg+='<path d="M'+X(r)+' '+sy+'V'+(r===0?sy+2*rowH():H)+'" stroke="'+(r===2?'#f2bb4e':'#84a3a5')+'" stroke-width="'+(r===2?2:1)+'" '+(r===0?'stroke-dasharray="4 5"':'')+'/>'}
+}
+plot.dataset.left=L;plot.style.height=H+'px';plot.style.width=$('side').style.width=w+'px';$('side').style.gridTemplateColumns=L+'px repeat(5,1fr)';
+$('side').innerHTML='<small>順</small>'+names.map((n,i)=>'<div>'+n+'<small>'+roles[i]+'</small></div>').join('');
+for(let t of data){
+if(!openGroups.has(groupOf(idx(t.d))))continue;
+const n=t.title;
+html+='<button class="task '+(t.r===2?'core ':'')+(t.major?'hot':'')+'" data-id="'+t.id+'" title="'+t.title+'" style="left:'+X(t.r)+'px;top:'+Ys[idx(t.d)]+'px;width:'+(C-20)+'px">'+n+'</button>'}
+for(let o of docs){
+if(!openGroups.has(groupOf(idx(o.d))))continue;
+const right=o.b.r>o.a.r,lo=X(Math.min(o.a.r,o.b.r)),dx=Math.abs(o.a.r-o.b.r)*C,span=Math.hypot(dx,12),angle=Math.atan2(right?12:-12,dx);
+let y=Ys[idx(o.d)]+rowH()*(ARROW-BOX);
+html+='<button class="route '+(right?'go':'back')+'" data-doc="'+o.i+'" title="'+names[o.a.r]+' → '+names[o.b.r]+' ｜ '+o.n+'" style="--tilt:'+angle+'rad;left:'+(lo+(dx-span)/2)+'px;top:'+y+'px;width:'+span+'px"><span class=wire></span><span class=cap>'+caps[o.i]+'</span></button>'}
+plot.innerHTML='<svg width="'+w+'" height="'+H+'">'+svg+'</svg>'+html;sync();paint();glow();$('side').style.transform='translateX('+(-$('pan').scrollLeft)+'px)'}
+function sync(){let y=$('dock').offsetHeight-plot.getBoundingClientRect().top+20;$('phase').value=Math.max(0,starts.findLastIndex(v=>v<=y));$('pos').textContent=openGroups.size+' / 5 展開';$('minus').disabled=scale<=4.3;$('plus').disabled=scale>=7}
+window.onscroll=sync;let old=innerWidth;window.onresize=()=>{if(innerWidth!==old){old=innerWidth;draw();centerLane()}};
+function resize(z){let i=+$('phase').value;scale=z;draw();goY(starts[i])}
+$('plus').onclick=()=>resize(Math.min(7,scale+1.1));$('minus').onclick=()=>resize(Math.max(4.3,scale-1.1));
+$('phase').innerHTML=ph.map((n,i)=>'<option value="'+i+'">0'+(i+1)+'　'+n+'</option>').join('');$('phase').onchange=e=>{let i=+e.target.value;pickGroup(i);goY(starts[i])};
+$('home').onclick=()=>window.scrollTo(0,0);
+const windows=new Map();let z=100,uid=0,lastBox=null;
+function paint(){
+ plot.querySelectorAll('.picked').forEach(b=>b.classList.remove('picked'));
+ for(let p of windows.values()){
+  if(p.t)plot.querySelectorAll('.task[data-id="'+p.t.id+'"]').forEach(b=>b.classList.add('picked'));
+  if(p.o)plot.querySelectorAll('.route[data-doc="'+p.o.i+'"]').forEach(b=>b.classList.add('picked'))
+ }
+ $('tile').disabled=!windows.size;$('clear').disabled=!windows.size;
+}
+function arrange(items=[...windows.values()]){
+ let n=items.length;if(!n)return;
+ let W=document.documentElement.clientWidth,H=innerHeight,cols=Math.min(n,Math.max(1,Math.floor((W-8)/295))),rows=Math.ceil(n/cols);
+ let w=Math.min(423,(W-8)/cols-8),top=Math.min($('dock').getBoundingClientRect().bottom+10,H*.35),h=Math.min(500,(H-top-8)/rows-8);
+ if(cols===1&&n===2){h=Math.min(h,H*.35);w=Math.min(w,W*.90)}
+ if(h<158){top=4;h=Math.max(154,(H-8)/rows-6)}
+ let x=(W-(w+8)*cols+8)/2;
+ items.forEach((p,i)=>{p.position({x:x+i%cols*(w+8),y:top+Math.floor(i/cols)*Math.min(h+8,(H-top-h-6)/Math.max(1,rows-1)),w,h});p.raise()})
+}
+$('tile').onclick=()=>arrange();
+$('clear').onclick=()=>[...windows.values()].forEach(p=>p.remove());
+let previousWidth=innerWidth;window.addEventListener('resize',()=>{if(windows.size>1&&innerWidth!==previousWidth)arrange();else for(let p of windows.values())p.position();previousWidth=innerWidth});
+window.addEventListener('keydown',e=>{if(e.key==='Escape')[...windows.values()].sort((a,b)=>b.pop.style.zIndex-a.pop.style.zIndex)[0]?.remove()});
+function dismiss(){for(const panel of [...windows.values()])panel.remove()}
+document.addEventListener('click',e=>{
+ if(!e.target.closest('dialog,#tile'))dismiss()
+},true);
+function transfer(o){
+ dismiss();
+ let pair=[o.a,o.b].map(t=>detail(t,t.d,o));arrange(pair)
+}
+function show(w,h,t=null,o=null){
+ if(!o)dismiss();let key=o?'doc'+o.i+'-'+t.id:t?'task'+t.id:'help';
+ if(windows.has(key)){let p=windows.get(key);p.set(w,h);p.raise();return p}
+ const pop=$('tpl').content.firstElementChild.cloneNode(true),local=id=>pop.querySelector('.'+id);
+ const title=local('who');title.id='title'+(++uid);pop.setAttribute('aria-labelledby',title.id);
+ document.body.append(pop);
+ const p={pop,t,o,position:positionPanel,raise(){pop.style.zIndex=++z},set(w,h){title.textContent=w;local('body').innerHTML=h;local('body').scrollTop=0},remove(){if(!windows.has(key))return;if(!o&&w!=='概要と用語')lastBox=panel;windows.delete(key);pop.close();pop.remove();paint()}};
+ windows.set(key,p);p.raise();p.set(w,h);
+ pop.addEventListener('pointerdown',p.raise,true);local('closeBtn').onclick=p.remove;
+ local('body').onclick=e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.scene){p.remove();jumpExample(+b.dataset.scene);return}if(b.dataset.branch!==undefined){setMode(+b.dataset.branch,+b.dataset.to);return}if(b.dataset.step){let k=+b.dataset.step;reveal([k]);return}if(b.dataset.doc!==undefined)transfer(docs[b.dataset.doc]);else detail(data[b.dataset.id],+b.dataset.day)};
+
+let panel=null,gesture=null;
+const limit=(n,l,h)=>Math.max(Math.min(l,h),Math.min(n,h));
+function positionPanel(box){
+ const W=document.documentElement.clientWidth,H=innerHeight,m=6;
+ if(!box&&!panel){
+  const w=Math.min(405,W*.85),h=Math.min(520,H*(W<650?((t?.ex && !o) ? 0.54 : 0.42):.62));
+  const focus=plot.querySelector('.picked.task,.picked.route')?.getBoundingClientRect();
+  const low=focus&&focus.top>H*.53;
+  box={w,h,x:focus&&focus.left>W*.55?12:W-w-12,y:W<650?(low?8:H-h-9):Math.max(10,(H-h)/2)};
+ }
+ const p=box||panel,w=limit(p.w,226,W-2*m),h=limit(p.h,154,H-2*m);
+ panel={x:limit(p.x,m,W-w-m),y:limit(p.y,m,H-h-m),w,h};
+ Object.assign(pop.style,{width:w+'px',height:h+'px',left:panel.x+'px',top:panel.y+'px'});
+}
+for(const id of ['grip','west','east']){
+ const el=local(id);
+ el.onpointerdown=e=>{
+  if(gesture||e.button!==0||e.target.closest('.closeBtn'))return;
+  e.preventDefault();el.setPointerCapture(e.pointerId);
+  gesture={group:id==='grip'?[...windows.values()].map(p=>({p,r:p.pop.getBoundingClientRect()})):[],pid:e.pointerId,sx:e.clientX,sy:e.clientY,...panel};pop.classList.add('moving')
+ };
+ el.onpointermove=e=>{
+  let g=gesture;if(!g||g.pid!==e.pointerId)return;
+  let dx=e.clientX-g.sx,dy=e.clientY-g.sy;
+  if(id==='grip'){
+   const rects=g.group.map(item=>item.r);
+   dx=limit(dx,6-Math.min(...rects.map(r=>r.left)),document.documentElement.clientWidth-6-Math.max(...rects.map(r=>r.right)));
+   dy=limit(dy,6-Math.min(...rects.map(r=>r.top)),innerHeight-6-Math.max(...rects.map(r=>r.bottom)));
+   for(const {p,r} of g.group)p.position({x:r.left+dx,y:r.top+dy,w:r.width,h:r.height});
+  }
+  else{
+   let left=id==='west',right=g.x+g.w;
+   let w=limit(g.w+(left?-dx:dx),226,left?right-6:document.documentElement.clientWidth-g.x-6);
+   positionPanel({x:left?right-w:g.x,y:g.y,w,h:limit(g.h+dy,154,innerHeight-g.y-6)})
+  }
+ };
+ el.onlostpointercapture=e=>{if(gesture?.pid===e.pointerId){gesture=null;pop.classList.remove('moving')}};
+ el.onkeydown=e=>{
+  if(id==='grip'||!e.key.startsWith('Arrow'))return;
+  e.preventDefault();let dx=({ArrowLeft:-16,ArrowRight:16})[e.key]||0,dy=({ArrowUp:-16,ArrowDown:16})[e.key]||0;
+  positionPanel({...panel,w:panel.w+dx,h:panel.h+dy})
+ }
+}
+if(o)pop.dataset.role=t===o.a?'send':'receive';
+ pop.show();paint();positionPanel(o?null:lastBox);return p
+}
+function abstract(id){
+ const c=CASES[id];
+ return '<div class="abstract"><h2>'+c.title+'</h2><p class=sub>'+c.org+'<br>'+c.period+'<br>'+c.stage+'　／　'+c.status+'</p>'+c.svg+'<p>'+c.summary+'</p><a target="_blank" rel="noopener" href="'+study+id+'/">事例分析を読む ↗</a></div>'
+}
+function detail(t,d=t.d,o=null){
+ const step=idx(t.d),m=modeSet[mode],k=t.r===2;
+ if(activeCase&&t.ex!==activeCase)activeCase='';if(k)linkStep(step);else glow();
+ const h=(o?(t===o.a?'送付 · ':'受取 · '):'')+names[t.r]+'　'+num(step);
+ let ex=k?'<p class=sub>この工程に対応する事例はありません。</p>':'',abs='';
+ if(t.ex){
+  const list=scenes(t.ex),{phase,story,url,link}=t.s,c=CASES[t.ex];
+  ex='<div class="trace"><strong>'+c.name+'　'+c.era+'</strong><br><b>'+phase+'</b>　'+story+'<div class="sourceRow"><a target="_blank" rel="noopener" href="'+study+t.ex+'/">事例分析 ↗</a>'+(url?'<a target="_blank" rel="noopener" href="'+url+'">'+link+' ↗</a>':'')+'</div><div class="storySteps">関連工程 '+list.map(n=>n===step?'<b>'+num(n)+'</b>':'<button data-scene="'+n+'">'+num(n)+'</button>').join('')+'</div></div>';
+  abs='<p class=own>事例と工程の対応は筆者の解釈です。この企業がこの手順で進めたという意味ではありません。</p><details class="abs" open><summary>抄録</summary>'+abstract(t.ex)+'</details>';
+ }
+ let path=k&&routes[mode][step],button='';
+ if(path)button='<button class=way data-branch="'+path[0]+'" data-to="'+path[1]+'">'+path[2]+'　→ '+modeSet[path[0]].label+' '+num(path[1])+'</button>';
+ if(k&&step===13)button='<button class=way data-step="15">共同で直接進める場合 → 15</button>';
+ const axis='<div class="axis '+t.axis+'">'+m.name+'　／　'+axes[t.axis]+'</div>';
+ const hand=o?'<small class="handoff">'+names[o.a.r]+' → '+names[o.b.r]+'　'+o.n+'</small>':'';
+ return show(h,axis+'<h2>'+t.title+'</h2><p class=brief>'+t.text+'</p><p class="brief ask">'+t.check+'？</p>'+hand+ex+button+abs,t,o)
+}
+plot.onkeydown=e=>{if(e.target.matches('.band')&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}};
+plot.onclick=e=>{let f=e.target.closest('.expander');if(f){let i=+f.dataset.toggle;flip(i);plot.querySelectorAll('.expander')[i].focus({preventScroll:true});return}let g=e.target.closest('.fold');if(g){pickGroup(+g.dataset.group);return}let b=e.target.closest('button,.band,.post');if(!b)return;if(b.dataset.doc!==undefined)return transfer(docs[b.dataset.doc]);let t=data[b.dataset.id];detail(t,b.matches('.band,.post')&&e.detail?Math.max(t.l,Math.min(t.h,Math.floor((e.clientY-plot.getBoundingClientRect().top)/scale))):t.d)};
+$('how').onclick=()=>show('四つの起点','<h2>最初にあるものから選ぶ</h2><p>上のスイッチを横に滑らせるか、選択肢を押します。開いた段階は切替後も開いたままです。＋／− は開閉、段階名はその段階の工程の強調です。</p><p>矢印は双方の作業、中央の工程は判断と別経路への分岐を示します。</p><h3>事例の読み方</h3><p><a href="'+study+'" target="_blank" rel="noopener">技術創出事例分析 ↗</a> の六軸を、どの場面で何を見極めるかに使いました。新技術着想・実用牽引、順次解決・関係者協力、組織動員・計数管理の三対です。</p><p>事例名で関連する全段階を強調します。番号を押すとその工程が開き、「抄録」で事例の要約と六軸の図が出ます。同じ事例名で強調を解除できます。背景を押すと詳細が閉じます。年は事例全体の対象期間または発表年です。各場面は要約です。事例全体を一つの型に分類したものではありません。戦略共創室、チャンピオン、技術専門室は機能を説明するための仮称です。事例と工程の対応は公開資料に基づく解釈です。公募を使わない場合は13から15へ進みます。</p>');
+function lesson(){
+ const h='<div class=lesson><p class=own><b>私的な想定図</b>　個人が考えた架空の流れです。実在する組織の部署、手続き、見解を示すものではありません。</p><h2>この部門は、共同研究の提案を育てる</h2><p>まだ形のない困り事や技術を、複数の組織で取り組める研究に組み立てる仕事です。自分で製品を開発するのではなく、調べ、人をつなぎ、案を比べます。</p>'
+ +'<h3>登場する五者</h3><dl><dt>戦略共創室</dt><dd>中央の列。問いを立て、案をまとめる。</dd><dt>チャンピオン</dt><dd>構想を後押しし、前提を問い直す推進役。</dd><dt>技術専門室</dt><dd>測定、試作、工程の見積もりを受け持つ技術者。</dd><dt>外部企業・大学</dt><dd>困り事や用途を示し、試して評価する相手。</dd><dt>公的機関</dt><dd>公募を使う時だけ現れ、条件を示して審査する。</dd></dl>'
+ +'<h3>四つの起点</h3><p>最初に手元にあるものが違えば、始め方も違います。使い手の困り事があれば<b>課題</b>、新しい現象や構造があれば<b>技術シーズ</b>、実現したい体験があれば<b>未来像</b>、組みたい相手がいれば<b>体制候補</b>から始まります。</p>'
+ +'<h3>用語</h3><dl>'+GUIDE.terms.map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('')+'</dl></div>';
+ const p=show('概要と用語',h),W=document.documentElement.clientWidth,H=innerHeight,w=Math.min(680,W-16),t=Math.min(H-20,760);p.position({x:(W-w)/2,y:(H-t)/2,w,h:t})
+}
+$('start').onclick=lesson;
+bindSwitch();setMode(0);
+</script></html>

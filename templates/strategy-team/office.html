@@ -1,0 +1,388 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>公的研究開発｜三者の事務フロー（私的な想定図）</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3ede3;color:#f3ede3;font:14px/1.6 -apple-system,BlinkMacSystemFont,"Noto Sans JP",sans-serif}main{max-width:1840px;margin:auto;padding:24px 3vw}header,.flex,nav,footer{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,footer{justify-content:space-between}small,.sub{color:#f3ede3;font-size:12px}h1{font-size:clamp(20px,2vw,30px);letter-spacing:.03em;margin:0}b.k{color:#f3ede3;letter-spacing:.14em;font-size:11px}button{cursor:pointer;font:inherit;color:inherit;background:white;border:1px solid #f3ede3;border-radius:7px;padding:6px 12px}button:hover,button:focus-visible{background:#f3ede3;outline:2px solid #f3ede3;z-index:6}button.on{background:#f3ede3;color:white;border-color:#f3ede3}nav{margin:18px 0 10px;gap:5px}nav button{font-size:13px;border-color:transparent;background:transparent;padding:5px 9px}nav b{color:#4d7c71;margin-right:6px}nav .on b{color:#f3ede3}.card{background:white;border-radius:12px;border:1px solid #f3ede3;overflow:hidden;box-shadow:0 4px 12px #f3ede306}.legend{padding:12px 16px;gap:16px;font-size:13px}.legend button{padding:3px 2px;border:none}.legend button.off{opacity:.4;text-decoration:line-through}i{display:inline-block;width:19px;height:7px;border-radius:2px;margin-right:6px;vertical-align:2px}.sp{margin-left:auto}#view{overflow:auto;position:relative;border-block:1px solid #f3ede3;scrollbar-color:#f3ede3 #f3ede3}#fig{position:relative}svg{display:block;font-size:12px;fill:#f3ede3}#side{position:sticky;left:0;z-index:8;float:left;background:#f3ede3;border-right:1px solid #f3ede3;box-shadow:4px 0 8px #f3ede308}#side div{position:absolute;width:100%;text-align:center;line-height:1.5;font-size:15px;font-weight:bold}#side small{display:block;font-weight:400;font-size:11px}.task{position:absolute;transform:translate(-50%,-50%);padding:0px 6px;font-weight:600;font-size:12px;white-space:nowrap;height:28px;border-radius:5px;border-color:#f3ede3;box-shadow:0 2px 4px #f3ede30c}.compact .task{font-size:11px;padding:0 3px}.task.hot{background:#f3ede3;color:white;border-color:#f3ede3}.band{position:absolute;padding:0;border:none;border-radius:3px;opacity:.88}.band:hover,.band:focus{outline:2px solid #f3ede3;opacity:1}.picked{outline:3px solid #f2bb4e!important}footer{padding:9px 14px;font-size:12px}input{accent-color:#f3ede3;flex:1;min-width:60px}footer button{padding:3px 12px}dialog{padding:0;border:0;border-radius:14px;width:min(465px,94vw);max-height:88dvh;color:inherit;box-shadow:0 15px 90px #f3ede340}dialog::backdrop{background:#f3ede355}.top{position:sticky;top:0;background:#fff;border-bottom:1px solid #f3ede3;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;z-index:1}article{padding:16px 22px 24px}h2{margin:0 0 10px;font-size:21px}h3{font-size:14px;margin:16px 0 6px}ul{margin:5px 0;padding-left:20px}li{margin:5px 0}.note{padding:12px 15px;background:#f3ede3;border-left:4px solid #f3ede3;border-radius:4px;margin:12px 0}.link{display:block;width:100%;text-align:left;margin:5px 0;font-size:13px}a{color:#f3ede3}p{margin:10px 0}#info{margin:12px 2px}#plot{position:absolute;top:0}#plot svg{position:absolute;inset:0}#plot{cursor:grab}.task,.band{touch-action:manipulation}
+@media(max-width:720px){main{padding:12px 8px}header{gap:6px}nav{overflow:auto;flex-wrap:nowrap;margin:8px 0}nav button{flex-shrink:0}.legend{padding:6px 9px;gap:5px 10px;font-size:11px}.sp{margin:0}#side div{font-size:12px}#side small{font-size:10px}header button{font-size:12px;padding:5px 9px}footer{padding:7px}footer .sub{display:none}}
+:root{color-scheme:dark}body{background:#1e1610;color:#f3ede3}main{max-width:1230px;padding:18px 2vw;margin:auto}small,.sub{color:#d3ad8b}b.k{color:#f2bb4e}button,select{background:#1f2f49;border:1px solid #405987;border-radius:6px;color:#f3ede3;font:inherit}button:hover,button:focus-visible{background:#405987;outline-color:#fcce8d}#dock{position:sticky;top:0;z-index:10;background:#1f2f49;box-shadow:0 3px 9px #0004}#side{position:static;display:grid;float:none;background:#405987;border:0;align-items:center;text-align:center;padding:9px 0}#side div{position:static;border-left:1px solid #84a3a5}#plot{position:relative;width:100%;cursor:auto;overflow:hidden}svg{fill:#d3ad8b;font-size:12px}.task{transform:translateY(-50%);background:#f3ede3;border-color:#84a3a5;color:#f3ede3;height:32px;padding:0;font-weight:500}.task.hot{background:#4d7c71;border-color:#f3ede3;color:#f3ede3}.band{opacity:1}.band:hover,.band:focus{outline-color:#fff}.legend{padding:6px 8px;gap:12px}.legend button{background:none}#bar{display:flex;gap:6px;align-items:center;border-block:1px solid #405987;padding:6px}#bar button,select{padding:5px 9px}#pos{margin-right:auto;font-size:12px;color:#fcce8d}dialog,.top{background:#1f2f49;color:#f3ede3}.top{border-color:#f3ede3}dialog::backdrop{background:#1e1610b8}.note{background:#405987;color:#f3ede3;border-color:#ff8f46}a{color:#f2bb4e}#info{margin:9px 0}#home{color:#f2bb4e}
+@media(max-width:700px){main{padding:0}header{padding:12px 9px 0}#info{padding:0 9px;gap:0}.legend{padding:5px 6px;justify-content:center;gap:0 9px}.legend .sub:first-child,#side div small{display:none}.legend .sp{width:100%;text-align:center;font-size:11px}.legend button{font-size:12px}#bar{font-size:12px;gap:4px}#bar button,select{padding:5px 7px}i{width:13px;margin-right:3px}#side{padding:8px 0}#side div{font-size:13px}#pos{font-size:11px}}
+#keys,.key,#keys span{display:flex;align-items:center;gap:5px}#keys{justify-content:center;gap:24px;font-size:13px;padding:3px 0 7px;color:#f3ede3}#keys button{padding:2px 8px;color:#f3ede3;border-color:#f3ede3}#keys button[aria-pressed=false]{opacity:.52;text-decoration:line-through}
+#plot .glyph,.glyph{position:static;display:inline-block;width:17px;height:17px;fill:none;flex:none}
+.route,.symbol{position:absolute;display:flex;align-items:center;justify-content:center;background:transparent;padding:0;border:0;z-index:2;transform:translateY(-50%);height:26px;touch-action:manipulation}
+.route:hover,.route:focus-visible{background:#f3ede325;outline:none}.wire{height:1px;background:#84a3a5;box-shadow:0 0 0 .5px #1f2f49;position:absolute;left:0;right:0;top:12px}
+.wire:after{content:"";position:absolute;top:-4px;border:4.5px solid transparent;filter:drop-shadow(0 0 1px #000)}
+.go .wire:after{right:-4px;border-left:8px solid #84a3a5}.back .wire:after{left:-4px;border-right:8px solid #84a3a5}
+#plot .route .glyph,#plot .symbol .glyph{position:relative;inset:auto;background:#1e1610;border:1px solid currentColor;border-radius:5px;padding:1px;width:20px;height:20px}.symbol{width:18px;height:20px}.route.picked{background:#f3ede3}.task{z-index:3}.band{z-index:1}
+@media(max-width:650px){#keys{gap:8px;font-size:11px}#keys span{gap:2px}#keys button{padding:2px 3px}.glyph{width:14px;height:14px}#plot .symbol .glyph{width:16px;height:16px}#plot .route .glyph{width:17px;height:17px}}
+@media(max-width:360px){#keys{gap:3px;font-size:10px}}
+.pop{position:fixed;inset:auto;margin:0;z-index:100;max-width:none;max-height:none;overflow:hidden;border:1px solid #84a3a5;box-shadow:0 8px 34px #0008}
+.pop[open]{display:flex;flex-direction:column}
+.pop .top{position:static;flex:none;gap:6px;padding:7px 10px;background:#405987;touch-action:none;cursor:move;user-select:none;-webkit-user-select:none}
+.who{display:flex;align-items:center;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.who:before{content:"⠿";font-size:23px;margin-right:7px;color:#fcce8d}
+.closeBtn{font-size:13px;flex:none;padding:6px 9px}
+.body{overflow:auto;min-height:0;flex:1;overscroll-behavior:contain;padding:12px 16px;scrollbar-color:#4d7c71 #1f2f49}
+.body h2{font-size:18px}
+.foot{height:34px;display:flex;flex:none;align-items:center;justify-content:space-between;background:#1f2f49;border-top:1px solid #405987;color:#d3ad8b;font-size:11px}
+.foot button{padding:0;width:38px;height:33px;touch-action:none;background:transparent;border:none;color:#fcce8d;font-size:21px;line-height:1}
+.west{cursor:nesw-resize}.east{cursor:nwse-resize}
+.pop.moving, .pop.moving *{user-select:none;-webkit-user-select:none}
+#bar{display:flex;flex-wrap:nowrap;white-space:nowrap;overflow-x:auto;scrollbar-width:thin;gap:6px;align-items:center}
+#bar>*{flex:none}#bar button,#bar select{font-size:13px;padding:5px 9px}#bar button:disabled{opacity:.5}
+#legend{display:inline-flex;flex-wrap:nowrap;padding:0;gap:4px}#legend button{background:#1f2f49;border:1px solid #405987}#legend button.off{opacity:.55}
+#keys{display:flex;flex-wrap:wrap;gap:6px 18px;padding:6px 3px;color:#f3ede3}#keys .sub{margin:0;color:#fcce8d}
+#dock,#bar,#keys{background:#1f2f49}#side{background:#405987;color:#f3ede3}#side small{color:#f3ede3}#tile{color:#f2bb4e}#clear{color:#fcce8d}
+body{background:#1e1610;color:#f3ede3}button,select,.task{background:#1f2f49;color:#f3ede3;border-color:#84a3a5}
+.task.hot{color:#1e1610;background:#fcce8d;border-color:#f2bb4e}.task:hover,button:hover{background:#405987;color:#f3ede3}
+.picked{outline:2px solid #f2bb4e!important;outline-offset:2px}
+#plot .symbol .glyph,#plot .route .glyph{background:#1e1610}
+dialog.pop{background:#1f2f49;color:#f3ede3;border-color:#d3ad8b}
+.pop .top{background:#405987;color:#f3ede3}
+.pop[data-role="send"] .top{border-left:6px solid #ff8f46}
+.pop[data-role="receive"] .top{border-left:6px solid #f2bb4e}
+.pop .note{background:#1e1610;color:#fcce8d;border-color:#ff8f46}
+.pop .foot{background:#1e1610;color:#d3ad8b}.pop .foot button{background:transparent;color:#fcce8d}
+.paper{background:#f3ede3;color:#1e1610;padding:8px 11px;border-radius:5px;font-size:13px}
+.paper b{color:#405987}.paper ul{margin:2px 0}.paper li{margin:1px 0}
+#plot svg text{fill:#f3ede3!important}.sub,small{color:#d3ad8b}
+@media(max-width:680px){#keys{gap:4px 8px;font-size:11px}#keys .sub{font-size:10px}#bar button,#bar select{padding:5px 7px;font-size:12px}#bar{gap:4px}#legend{gap:3px}#bar i{width:10px}#pos{font-size:10px}.pop .body{padding:9px 12px}.pop .body h2{font-size:16px}.pop h3{margin-top:9px}}
+.paper{margin:9px 0}.pop .body h2{margin:0 0 6px}.pop .body h3{margin-top:10px}
+@media(max-width:700px){#bar{mask-image:linear-gradient(90deg,black 96%,transparent);padding-right:20px}.paper{padding:6px 9px;font-size:12px}.paper li{display:inline}.paper li+li:before{content:" ／ "}.paper ul{padding:0}.pop .body li{margin:2px 0}.pop .body{font-size:13px}.pop .body h3{margin:4px 0}.pop .body .note{margin-top:6px}.pop .body .paper{margin:5px 0}}
+#plot svg .band,#plot .post{cursor:pointer;opacity:1;outline:none;touch-action:manipulation}
+#plot svg .band:hover,#plot svg .band:focus-visible{stroke:#fcce8d;stroke-width:3}
+#plot .post:hover{stroke-width:6}
+.pop .foot{font-size:10px}
+.route{transform:translateY(-50%) rotate(var(--tilt))}.route .glyph{transform:rotate(calc(0rad - var(--tilt)))}
+.portal{display:block;text-align:center;background:#1f2f49!important;border:1px solid #f2bb4e!important;color:#fcce8d!important;border-radius:6px;padding:8px 12px;font-size:13px;font-weight:bold}
+.portal:hover{background:#405987!important}
+#exit{margin:15px auto;width:min(360px,97%)}#entry{position:absolute;z-index:5;height:40px;transform:translate(-50%,-50%);line-height:1.25;padding:2px 4px;font-size:12px}
+@media(max-width:620px){#entry{font-size:11px}} :root{color-scheme:dark}
+body{background-color:#1e1610;background-image:radial-gradient(#f3ede306 .6px,transparent .8px);background-size:3px 4px}
+main>header{border-top:3px solid #84a3a5;padding-top:9px;margin-bottom:5px}
+h1{line-height:1.45;font-size:clamp(19px,2.1vw,30px);margin:4px 0 0}
+b.k{font-size:11px;letter-spacing:.14em}
+#info{margin:5px 0 11px;font-size:12px;color:#d3ad8b}
+#info b{color:#fcce8d}
+#dock{z-index:15}#plot{isolation:isolate}
+#examples button[aria-pressed=true],#examples #sceneSteps button[aria-current=true]{background:#fcce8d;color:#1e1610;border-color:#fcce8d}
+#examples #sceneSteps{display:inline-flex;gap:4px;align-items:center;color:#f2bb4e;font-size:11px}
+#examples #sceneSteps button{color:#fcce8d;border-color:#d3ad8b}
+#examples #sceneSteps:empty{display:none}
+#jd .job:after{content:none}#jd .job{margin-bottom:6px}
+#jd header b{line-height:1.4}#jd .mission small{display:block;font-size:11px}
+#plot .fold.associated .headline small{font-weight:bold}
+#plot .core.correspond{background:#fcce8d;color:#1e1610;outline-color:#f2bb4e}
+#plot .core.correspond.focusStep{outline:3px double #ff8f46}
+.homeLink{font-size:12px;color:#b0dad0;text-decoration:none;border-bottom:1px solid #547071;padding:4px 0}
+.homeLink:hover{color:#fcce8d}
+@media(max-width:650px){main>header{padding:7px 7px 0}#info{font-size:11px;margin:4px 0 7px}#jd .mission small{font-size:10px}#jd header b{font-size:11px}#jd .job strong{font-size:11px}b.k{font-size:10px;letter-spacing:.03em}h1{font-size:17px}}
+.startBtn{color:#1e1610!important;background:#fcce8d!important;border-color:#f2bb4e!important;font-weight:700;font-size:13px;margin-right:10px}
+.lesson h3{color:#fcce8d;border-top:1px solid #405987;padding-top:10px;margin:14px 0 4px}.lesson p,.lesson li,.lesson dd{font-size:14px;line-height:1.75}.lesson dt{color:#f2bb4e;font-size:13px;font-weight:700}.lesson dd{margin:0 0 7px}.lesson ol,.lesson ul{padding-left:22px}
+#info>span{flex:1;min-width:200px;line-height:1.6}.foot span{text-align:center}.own{font-size:12px;line-height:1.7;color:#d3ad8b}main>.own{margin:14px 8px 22px}.own a{color:#a9d8cd}.lesson .own{font-size:13px;border-left:3px solid #fcce8d;padding-left:9px}
+</style><main><header><div><b class=k>私的な想定図　／　36か月モデル</b><h1>公的研究開発の事務フロー</h1></div><div class=flex><a target="_top" class="homeLink" href="../">← 技術創出事例分析</a></div></header>
+<div class="flex sub" id=info><button class=startBtn id=start>概要と用語</button><span><b>私的な想定図</b>　実在する機関の手続きではありません。日程と人日は仮の値です。上から下へ時間が進み、矢印は書類の送付を示します。工程を押すと窓が開きます。</span></div>
+<div id=dock><div id=bar><button style="color:#fcce8d" onclick="parent.switchView(true,false)">戦略共創室へ ↗</button><select id=phase aria-label="工程へ移動"></select><div class="flex legend" id=legend></div><button id=tile disabled>整列</button><button id=clear disabled>全閉じ</button><span id=pos></span><button id=minus aria-label="縮小">−</button><button id=plus aria-label="拡大">＋</button><button id=home>↑ 先頭</button><button id=how>図の読み方</button></div>
+<div id=keys></div><div id=side></div></div><div id=plot></div><p class=own><b>私的な想定図</b>　個人が考えた架空の流れです。実在する組織の部署、手続き、見解を示すものではありません。企業名と製品名は各社の商標です。　© 2026 福田徹　<a target="_blank" rel="noopener license" href="https://creativecommons.org/licenses/by-nc/4.0/deed.ja">CC BY-NC 4.0</a>（プログラムを除く）</p></main><template id=tpl><dialog class=pop><div class="top grip" title="ドラッグして全窓を移動"><b class=who></b><button class=closeBtn>閉じる ×</button></div><article class=body></article><div class=foot><button class=west aria-label="左下でサイズ変更">↙</button><span>私的な想定図<br>背景で閉じる · 隅で伸縮</span><button class=east aria-label="右下でサイズ変更">↘</button></div></dialog></template>
+<script>
+const $=id=>document.getElementById(id),names=['所管省庁','公的機関','企業・大学'],roles=['担当課','事業事務局','研究・経理担当'],cats=['一般事務','書類の版管理','会議準備'],colors=['#84a3a5','#4d7c71','#ff8f46'],ph=['構想・予算','公募','審査・契約','研究開発','中間評価','実証・終了','精算・追跡'],edges=[0,180,240,360,540,660,900,1080],enabled=[true,true,true];
+const data=`
+0 46 40 4 9-15 0 政策調査|重点分野の課題整理|統計と既存施策を確認／公的機関へ調査を依頼／論点メモを共有
+0 96 55 8 10-20 2 事前評価|事業の必要性を説明|評価資料の提出を依頼／審議日程と想定問答を調整／指摘を記録
+0 137 62 15 15-30 1 予算要求|概算要求資料の取りまとめ|機関別積算を集約／総額と年度別内訳を突合／照会回答ごとに変更履歴を残す
+0 176 60 5 12-22 1 予算配分|事業方針と予算の確定|予算措置を確認／対象範囲と財源を整理／決裁版を公的機関に送付
+0 211 44 4 4-8 0 条件確認|公募条件の調整|研究項目と支援条件を点検／担当部署へ照会／回答を公的機関に返す
+0 294 22 6 3-6 2 選定報告|選定状況の報告受領|報告日程を確保／選定経過と条件を確認／追加照会を整理
+0 350 45 5 4-7 1 計画確認|採択後の事業計画確認|採択結果を反映／予算総額と開発項目を照合／年度版を保存
+0 449 30 4 3-5 2 進捗確認|進捗報告の受領|説明事項を通知／課題を確認／回答期限を記録
+0 524 72 10 8-16 1 次年度予算|翌年度分の積算調整|進捗と執行見込みを照合／積算根拠を更新／変更前後の差分を保存
+0 605 42 10 5-10 2 評価協議|評価論点の確認|各部署から論点を回収／打合せ資料を配布／対応方針を記録
+0 655 39 8 4-9 1 方針更新|評価後の計画見直し|評価意見を確認／計画修正箇所を合意／改訂版を共有
+0 756 36 5 3-6 2 進捗確認|実証状況の確認|報告日を調整／目標値と実績を比較／要対応事項を整理
+0 869 60 12 8-15 1 終了準備|事業終了見込みの整理|執行見込みを回収／残課題を更新／説明資料の数字を統一
+0 957 38 12 5-10 2 成果確認|終了時の報告会|議題を通知／成果と残課題を確認／照会回答を記録
+0 1050 57 15 6-12 0 効果検証|政策効果の初期整理|実用化見込みを整理／追跡指標を設定／次回の調査時期を決める
+1 36 30 7 15-30 0 動向調査|技術動向調査|調査仕様を整理／調査結果の出典を点検／所管省庁向け概要を作成
+1 72 40 7 10-20 2 聞き取り|企業・大学へのヒアリング|候補10～20機関に依頼／質問票と面談枠を配布／議事録の確認を依頼
+1 109 59 10 15-30 1 構想書|事業構想書の作成|目標値と根拠を集約／体制図と予算を照合／事前評価用の版を確定
+1 146 44 7 15-25 1 事業計画|事業計画と年度方針|所管省庁と研究項目を調整／年度ごとの目標を確認／決裁版を登録
+1 180 56 3 15-25 1 公募開始|公募要領の作成と公開|応募様式と審査基準を整備／契約・経理部門と協議／掲載版と決裁版を照合
+1 205 21 3 5-8 2 説明会|公募説明会の運営|参加登録と配信を準備／資料を事前配布／当日の質問を整理
+1 223 43 4 5-15 0 質問回答|応募者への回答|質問を一元管理／担当部署の回答を確認／公開用の回答集を更新
+1 240 6 3 3-6 0 応募締切|応募書類の受付確認|受付時刻を記録／10件の応募資格と添付書類を確認／委員と応募者の利益相反を再確認
+1 260 68 5 16-30 2 審査会|委員選定からヒアリングまで|委員7名の委嘱・守秘確認／締切後に資料配布と評点回収／進行台本・議事録・謝金を処理
+1 276 14 5 4-8 2 付議|採択を決める会議|評点を集計／採択条件と付議資料を準備／議事と指摘事項を記録
+1 291 17 6 8-13 1 採択通知|審査結果の確定・公表|審査結果と通知文を照合／採否10件を通知／公表版から非公開情報を除く
+1 327 33 10 15-30 0 経費精査|実施計画と費用の確認|人件費と設備費を点検／再委託範囲を確認／差戻しと回答期限を管理
+1 356 54 4 13-27 1 契約締結|委託契約の締結|実施計画と経費表の差分確認／知財条件と役割を照合／双方の決裁版を保管
+1 380 21 4 4-8 2 開始会議|キックオフ会議|10機関の出欠確認／報告様式を配布／議事録と宿題を送付
+1 441 33 6 5-10 2 推進会議|進捗会議の開催|各機関の進捗を回収／課題一覧と議題を作成／所管省庁への報告を整理
+1 482 35 7 2-5 1 計画変更|計画変更の受付と承認|変更理由を確認／経費・工程表の差分を突合／変更後の計画を再配布
+1 535 52 8 20-50 0 中間検査|経理資料の確認|検査日を調整／証憑と経費集計表を突合／指摘と修正状況を記録
+1 565 60 8 20-40 1 評価用資料|評価資料の統合|機関別の目標と達成度を集計／記述の重複を整理／公開版と非公開版を分ける
+1 589 39 5 7-19 1 資料送付|評価資料の公開範囲確認|未発表情報と特許を確認／配布先別に版を固定／委員に送付し閲覧を確認
+1 610 85 7 13-25 2 評価会議|中間評価の委員会|委員選定と会場確保／事前質問を振り分け回答を配布／評点・コメント・議事録を回収
+1 640 29 7 13-25 1 評価確定|評価報告書案の確定|委員意見を統合／実施者の応答を回収／委員長の確認を経て版を固定
+1 689 46 7 6-12 2 継続審査|ステージゲートのある事業の例|通過条件を整理／実施者の根拠資料を確認／継続条件を通知
+1 745 35 8 5-10 2 実証会議|実証進捗の共有|実証結果を回収／議題と質問を配布／残課題を整理
+1 796 50 7 10-20 1 年度報告|中間実績報告書・年次報告書|未提出先を確認／費目別集計と研究実績を照合／修正後の提出版を保存
+1 841 54 6 5-10 2 終了説明|終了手続き説明会|終了時の提出物を一覧化／資産・知財の手続きを説明／検査日を予約
+1 900 55 9 10-20 0 業務完了|完了状況の把握|各機関の完了日を確認／報告期限を算定／未完了事項の担当を決める
+1 939 72 10 40-80 2 事後評価|事後評価の運営|目標と実績を一覧化／委員配布と事前質問を処理／評価結果を確定
+1 961 43 8 10-30 1 最終報告|成果・実績報告の受領|公開範囲と知財を確認／技術成果と経理実績を区別／確定版を登録
+1 988 45 8 30-70 0 確定検査|10機関の経費検査|証憑と集計表を突合／対象外経費の修正を依頼／検査記録を保管
+1 1021 31 6 20-50 0 精算|額の確定と支払処理|検査後の金額を集約／既払額との差額を確認／支払と資産処理を記録
+1 1060 30 10 5-15 0 追跡調査|初回調査の準備|調査先を更新／実用化見込みを照会／次年度以降の追跡台帳に登録
+2 55 43 4 4-8 1 技術資料|技術シーズの整理|既存研究を棚卸し／公表可能な数値を選定／説明資料を承認
+2 77 24 4 3-6 2 面談|ヒアリングへの対応|説明担当を決定／質問票を返送／議事録と公開範囲を確認
+2 155 60 7 6-12 0 連携調整|共同提案の準備|連携先の意向を確認／秘密保持契約を調整／代表機関を決定
+2 193 48 9 8-16 2 分担協議|研究分担・費用協議|共同研究先を招集／機関別の役割を協議／費用分担を記録
+2 221 39 6 10-25 1 提案書|提案書の統合|各機関の原稿を集約／経費表と分担表を照合／代表機関が版を固定
+2 239 19 1 4-9 0 応募提出|社内・学内決裁と提出|応募資格と登録を確認／承認記録を保管／提出時刻と受付結果を確認
+2 260 14 2 4-8 2 審査対応|ヒアリング準備|発表担当を確保／想定問答を準備／追加説明を提出
+2 314 22 7 8-15 1 実施計画|採択条件の反映|指摘事項を分担／費目ごとに再積算／計画書と年度別予算を統一
+2 356 45 3 6-12 0 契約決裁|契約書の確認と決裁|知財・再委託条件を確認／差戻しを処理／契約書を保管
+2 419 30 4 2-5 0 進捗提出|月次報告の例|担当研究者から実績を収集／費用と進捗を照合／代表機関へ送付
+2 463 30 8 3-6 1 変更申請|計画変更の申請|変更理由を整理／新旧対照表を作成／研究計画と設備費を更新
+2 519 45 7 5-12 0 証憑提出|中間検査の準備|勤務記録を確認／発注・納品・検収を突合／資産台帳を更新
+2 558 52 9 8-16 1 原稿提出|評価資料の作成|成果指標を集計／図表と出典を整理／非公開情報を指定
+2 600 7 2 3-6 1 質問回答|委員からの質問への回答|担当を割り振る／数値根拠を確認／回答版を事務局へ返送
+2 610 30 3 4-9 2 評価出席|評価委員会の説明準備|説明者を確保／発表練習／質疑の記録を共有
+2 635 15 2 2-5 1 意見確認|評価案の確認|事実関係を照合／意見書を整理／期限内に返送
+2 687 35 5 4-8 2 継続説明|継続審査の準備|通過条件に沿ってデータ集約／説明順を調整／追加条件を記録
+2 738 42 5 4-9 1 実証記録|実証結果の集約|測定条件を記録／試験結果を点検／承認版を保存
+2 784 44 5 6-12 0 年度提出|中間実績と年次報告書の提出|経費集計表を作成／年次報告書を取りまとめ／提出を確認
+2 858 50 5 4-10 0 資産整理|取得資産の確認|現物を照合／管理番号と所在を確認／処理方針を相談
+2 900 40 3 5-10 2 完了会議|共同研究の完了確認|各機関の成果を確認／残課題を記録／報告担当と期限を設定
+2 937 54 8 8-18 1 成果報告|技術成果の最終報告|原稿と図表を統合／特許出願状況を確認／公開版を提出
+2 958 54 3 7-15 0 実績報告|実績報告書の提出|契約全期間の経費を集計／再委託先の実績を反映／報告書を提出
+2 989 32 6 4-9 1 検査対応|指摘事項の修正|差異の根拠を提示／修正前後を照合／確定版を保存
+2 1053 21 5 2-5 0 追跡回答|事業化状況の回答|研究継続と実用化見込みを確認／連絡先を更新／調査票を返送
+`.trim().split('\n').map((line,id)=>{let [s,title,work]=line.split('|'),[r,d,p,a,e,c,n]=s.split(' ');return {id,r:+r,d:+d,p:+p,a:+a,e,c:+c,n,title,work,l:d-p,h:+d + +a}});
+const plot=$('plot'),GUIDE={{guide}};
+let scale=5.2;
+function jump(i){window.scrollTo(0,plot.offsetHeight?plot.getBoundingClientRect().top+scrollY+edges[i]*scale-$('dock').offsetHeight-25:0)}
+const fmt=d=>Math.floor(d/30)+1+'か月目 '+(d%30+1)+'日',active=t=>enabled[t.c],at=(r,d)=>data.filter(t=>t.r===r&&t.l<=d&&d<=t.h);
+cats.forEach((n,i)=>{let b=document.createElement('button');b.innerHTML='<i style="background:'+colors[i]+'"></i>'+n;b.setAttribute('aria-pressed',true);b.onclick=()=>{enabled[i]=!enabled[i];b.classList.toggle('off',!enabled[i]);b.setAttribute('aria-pressed',enabled[i]);draw()};$('legend').append(b)});
+$('legend').insertAdjacentHTML('beforeend','<span class="sp sub">同時処理数　'+['1件','2件','3件','4件以上'].map((n,i)=>'<i style="height:'+(3+i*4)+'px;background:'+['#84a3a5','#ff8f46','#f95142','#f95142'][i]+'"></i>'+n).join('　 ')+'</span>');
+const glyph=[
+'<rect x="7" y="3" width="12" height="14" rx="1"/><path d="M4 7v14h12M10 8h6M10 12h5"/>',
+'<path d="M3 20h18M5 16h8M5 5l6-3 4 7-6 3zM12 8l8 8"/>',
+'<path d="M5 4l7 9 7-9M6 12h12M6 16h12M12 12v9"/>'
+],ink=['#4d7c71','#ff8f46','#f2bb4e'],kind=['版数管理','審査会議','研究費額策定'];
+function badge(k){return '<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" style="color:'+ink[k]+'" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">'+glyph[k]+'</svg>'}
+const mark=t=>[2,3,8,26,44,49].includes(t.id)?2:[1,23,24,34,36,41,52,60,62].includes(t.id)?1:t.c===1?0:-1;
+const docs=`
+0 15 21 -1 調査依頼書／調査項目表
+15 0 38 0 技術動向調査の概要／出典一覧
+16 47 56 -1 面談依頼／ヒアリング質問票
+46 16 58 0 技術説明資料／公開可能な性能値の一覧
+47 16 74 -1 質問票への回答／議事録の確認結果
+17 1 87 1 事業構想書／事前評価用の説明資料／想定問答
+17 2 112 2 研究項目別の積算根拠／年度別予算案
+18 3 144 2 事業計画案／年度別資金計画
+3 19 172 2 配分額の通知／年度方針
+4 19 181 0 公募条件の確認結果／要領の修正指示
+19 49 183 0 公募要領／研究開発項目一覧／提案書様式
+20 50 202 -1 説明会資料／応募手続きの案内
+50 21 211 -1 公募条件に関する質問票
+21 50 220 0 質問への回答集／様式の更新案内
+51 22 239 0 研究開発提案書／経費積算表／実施体制図／応募資格確認書類
+23 52 251 1 ヒアリング案内／事前質問票／発表要領
+52 23 260 1 発表資料／審査委員への回答書
+25 5 286 1 選定経過の説明資料／採択条件の一覧
+25 53 294 0 採択通知書／採択条件／実施計画書の様式
+53 26 311 2 実施計画書案／機関別経費積算明細
+26 54 326 2 経費の照会票／積算修正依頼
+54 27 339 0 修正済み経費表／実施計画書の確定案
+27 6 347 2 採択後の実施計画／年度別配分額の一覧
+27 54 356 0 委託契約書／実施計画書／契約約款
+55 29 420 -1 月次進捗報告書／課題一覧
+29 7 442 -1 進捗報告資料／対応事項一覧
+56 30 463 0 計画変更申請書／新旧対照表／変更後の積算表
+30 8 481 2 変更後の経費見込み／翌年度の積算資料
+57 31 518 -1 経費集計表／勤務記録／発注・納品・検収の証憑
+32 58 526 0 評価用資料の様式／記入要領／原稿作成依頼
+58 32 558 0 機関別の原稿／達成度一覧／非公開箇所の指定
+33 9 586 1 評価説明資料／評価の論点一覧
+34 59 594 1 事前質問票／回答用の様式
+59 34 600 1 事前質問への回答書／根拠データ
+60 34 609 1 評価委員会の発表資料／達成度の補足資料
+35 61 624 0 評価報告書案／事実確認の依頼
+61 35 634 0 意見書／修正箇所一覧
+35 10 642 0 評価結果／計画見直し案
+62 36 684 1 継続審査の説明資料／通過条件に対する実績一覧
+36 62 690 1 継続審査結果／次段階の実施条件
+63 37 739 0 実証報告書／試験結果一覧
+37 11 747 -1 実証の進捗報告／残課題一覧
+64 38 784 -1 中間実績報告書／年次報告書／経費集計表
+39 65 834 -1 終了手続きの案内／取得資産の確認様式
+39 12 841 -1 終了手続きの予定表／事業終了の見込み
+66 40 900 -1 完了報告／機関別成果一覧
+67 41 927 1 評価用の成果報告書案／目標達成状況の一覧
+67 42 940 0 成果報告書の公開版／非公開版
+41 13 944 1 事後評価の説明資料／評価結果の概要
+68 42 958 -1 実績報告書／経費集計表／再委託分の明細
+43 69 975 -1 検査指摘一覧／追加資料の提出依頼
+69 43 990 0 修正した集計表／指摘への回答書／追加証憑
+44 14 1018 2 確定した支出額の一覧／執行実績の報告
+45 70 1036 -1 追跡調査票／回答依頼
+70 45 1053 -1 実用化・事業化状況の回答票
+45 14 1060 -1 追跡調査の集計結果／継続調査の対象一覧
+`.trim().split('\n').map((s,i)=>{let [a,b,d,k,n]=s.split(' ');return {a:data[a],b:data[b],d:+d,k:+k,n,i}});
+
+$('keys').innerHTML=kind.map((n,i)=>'<span>'+badge(i)+n+'</span>').join('');
+$('keys').append($('legend').querySelector('.sub'));
+function draw(){
+let boxes=[],xs=[];
+const w=plot.clientWidth, slim=w<660,L=slim?29:75,C=(w-L)/3,H=scale*1080,step=Math.min(17,C*.078),sw=step*.91;
+let s='',html='',ribbons='',after='';
+plot.style.height=H+'px';$('side').style.gridTemplateColumns=L+'px repeat(3,1fr)';
+$('side').innerHTML='<small>月</small>'+names.map((n,i)=>'<div>'+n+'<small>'+roles[i]+'</small></div>').join('');
+const rect=(x,y,b,h,f)=>'<rect x="'+x+'" y="'+y+'" width="'+b+'" height="'+h+'" fill="'+f+'"/>';
+ph.forEach((n,i)=>{let y=edges[i]*scale,h=(edges[i+1]-edges[i])*scale;s+=rect(0,y,w,h,i%2?'#1e1610':'#1f2f49')+rect(0,y,3,h,i%2?'#fcce8d':'#fcce8d')+rect(0,y,w,1,'#84a3a5');if(!slim)s+='<text x="17" y="'+(y+12)+'" style="writing-mode:vertical-rl;letter-spacing:2px;fill:#f3ede3">'+n+'</text>'});
+for(let m=0;m<36;m++){let y=m*30*scale;s+=rect(0,y,w,1,'#84a3a52c')+'<text x="'+(L-13)+'" y="'+(y+18)+'" text-anchor="middle">'+(m+1)+'</text>'}
+for(let r=0;r<3;r++){
+const left=L+C*r,dir=r===2?-1:1,x=left+C*(dir===1?.618:.382),maxW=C*.618-11;
+xs.push(x);s+=rect(left,0,1,H,'#405987')+rect(x-1,0,2,H,'#4d7c71');
+let last=0,start=0;
+for(let d=0;d<=1080;d++){let k=d===1080?0:at(r,d).length;if(k!==last){if(last){let b=Math.min(last*3,12);s+=rect(x-b/2,start*scale,b,(d-start)*scale,['','#84a3a5','#ff8f46','#f95142','#f95142'][Math.min(last,4)])}last=k;start=d}}
+let ends=[],row=data.filter(t=>t.r===r).sort((a,b)=>a.l-b.l);
+for(let t of row){if(!active(t))continue;let j=ends.findIndex(e=>e<t.l);if(j<0)j=ends.length;ends[j]=t.h;let bx=x+dir*(7+step*(j+.5));
+let top=t.l*scale,y=t.d*scale,tail=Math.min(y-top-1,15+Math.abs(x-bx)*.84)*.5,bend=y-tail,half=sw*.5,far=bx+dir*half,near=bx-dir*half,tip=x+dir*2;
+let shape='M '+near+' '+(top+2)+' Q '+near+' '+top+' '+bx+' '+top+' Q '+far+' '+top+' '+far+' '+(top+2)+' V '+bend+' C '+far+' '+(bend+tail*.61)+' '+(tip+(far-tip)*.54)+' '+(y-tail*.19)+' '+tip+' '+y+' C '+(tip+(near-tip)*.64)+' '+(y-tail*.50)+' '+near+' '+(bend+tail*.31)+' '+near+' '+bend+' Z';
+let tag=' data-id="'+t.id+'" aria-label="'+names[r]+' '+t.title+'"';
+ribbons+='<path class="band" role="button" tabindex="0" '+tag+' d="'+shape+'" fill="'+colors[t.c]+'" stroke="#101924" stroke-width="1.6" paint-order="stroke"><title>'+t.title+' ｜ '+t.p+'日前から</title></path>';
+after+='<path class="post" '+tag+' d="M '+bx+' '+(y+1)+' V '+((t.h+1)*scale-1)+'" stroke="'+colors[t.c]+'" stroke-width="'+Math.min(4,sw*.56)+'" stroke-dasharray="3 3"><title>'+t.title+' ｜ 事後処理 '+t.a+'日</title></path>'}
+let prev=-20;row.sort((a,b)=>a.d-b.d);
+for(let t of row){let y=t.d*scale,ty=Math.max(prev+36,y),b=Math.min(maxW,slim?74:188),dx=x-dir*9;
+prev=ty;boxes.push([dir===1?dx-b:dx,dir===1?dx:dx+b,ty]);
+let k=mark(t);if(k>=0)html+='<button class=symbol data-id="'+t.id+'" aria-label="'+kind[k]+' '+t.n+'" title="'+kind[k]+'" style="left:'+(x-9)+'px;top:'+y+'px">'+badge(k)+'</button>';s+='<path d="M'+x+' '+y+' L'+dx+' '+ty+'" stroke="#f3ede3"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="#1e1610" stroke="#f3ede3" stroke-width="2"/>';
+let n=C>270&&t.title.length<13?t.title:t.n;
+html+='<button class="task '+(['公募開始','応募締切','採択通知','契約締結','評価会議','業務完了','精算','予算配分','応募提出','実績報告'].includes(t.n)?'hot':'')+'" data-id="'+t.id+'" style="left:'+(dir===1?dx-b:dx)+'px;top:'+ty+'px;width:'+b+'px;font-size:'+Math.min(slim?12:14,(b-3)/n.length)+'px">'+n+'</button>'}
+}
+const portalX=L+C*1.5,portalW=Math.min(C-6,245),portalY=90*scale;
+boxes.push([portalX-portalW/2,portalX+portalW/2,portalY]);
+html+='<button id=entry class=portal style="left:'+portalX+'px;top:'+portalY+'px;width:'+portalW+'px">戦略共創室<br>プロジェクト組成 ↗</button>';
+let used=[[],[]];
+const drop=12;
+for(let o of docs){
+let {a,b,k,d}=o;
+let j=Math.min(a.r,b.r),right=b.r>a.r,lo=xs[j]+7,hi=xs[j+1]-7;
+let y=d*scale;
+const angle=Math.atan2(right?drop:-drop,hi-lo),span=Math.hypot(hi-lo,drop);
+function free(q){return q>21&&q<H-21&&Math.abs(q-portalY)>40&&!used[j].some(v=>Math.abs(q-v)<38)&&!boxes.some(([l,r,h])=>r>lo-6&&l<hi+6&&Math.abs(h-q)<35.5)&&![a,b].some(t=>Math.abs(t.d*scale-q)<16)}
+for(let u=0;u<500;u++){if(free(y+u)){y+=u;break}if(free(y-u)){y-=u;break}}
+used[j].push(y);
+let name=names[a.r]+' → '+names[b.r]+'　'+o.n;
+html+='<button class="route '+(right?'go':'back')+'" data-doc="'+o.i+'" title="'+name+'" aria-label="'+name+'" style="--tilt:'+angle+'rad;left:'+((lo+hi-span)/2)+'px;top:'+y+'px;width:'+span+'px"><span class=wire></span>'+(k<0?'':badge(k))+'</button>';
+}
+plot.innerHTML='<svg width="'+w+'" height="'+H+'">'+s+after+ribbons+'</svg>'+html;sync();paint()}
+function sync(){let d=Math.max(0,($('dock').offsetHeight-plot.getBoundingClientRect().top+26)/scale),i=edges.findLastIndex(x=>x<=d);i=Math.min(6,i);$('phase').value=i;$('pos').textContent=Math.min(36,Math.floor(d/30)+1)+' / 36 か月';$('minus').disabled=scale<=2.5;$('plus').disabled=scale>=7}
+window.onscroll=sync;let old=innerWidth;window.onresize=()=>{if(innerWidth!==old){old=innerWidth;draw()}};
+function resize(z){let d=($('dock').offsetHeight-plot.getBoundingClientRect().top)/scale;scale=z;draw();if(d>=0)window.scrollBy(0,d*z-d*arguments[1]);sync()}
+$('plus').onclick=()=>resize(Math.min(7,scale+1.1),scale);$('minus').onclick=()=>resize(Math.max(2.5,scale-1.1),scale);
+$('phase').innerHTML=ph.map((n,i)=>'<option value="'+i+'">0'+(i+1)+'　'+n+'</option>').join('');$('phase').onchange=e=>jump(+e.target.value);
+$('home').onclick=()=>window.scrollTo(0,0);
+const windows=new Map();let z=100,uid=0,lastBox=null;
+function paint(){
+ plot.querySelectorAll('.picked').forEach(b=>b.classList.remove('picked'));
+ for(let p of windows.values()){
+  if(p.t)plot.querySelectorAll('.task[data-id="'+p.t.id+'"]').forEach(b=>b.classList.add('picked'));
+  if(p.o)plot.querySelectorAll('.route[data-doc="'+p.o.i+'"]').forEach(b=>b.classList.add('picked'))
+ }
+ $('tile').disabled=!windows.size;$('clear').disabled=!windows.size;
+}
+function arrange(items=[...windows.values()]){
+ let n=items.length;if(!n)return;
+ let W=document.documentElement.clientWidth,H=innerHeight,cols=Math.min(n,Math.max(1,Math.floor((W-8)/295))),rows=Math.ceil(n/cols);
+ let w=Math.min(423,(W-8)/cols-8),top=Math.min($('dock').offsetHeight+12,H*.19),h=Math.min(500,(H-top-8)/rows-8);
+ if(cols===1&&n===2){h=Math.min(h,H*.35);w=Math.min(w,W*.90)}
+ if(h<158){top=4;h=Math.max(154,(H-8)/rows-6)}
+ let x=(W-(w+8)*cols+8)/2;
+ items.forEach((p,i)=>{p.position({x:x+i%cols*(w+8),y:top+Math.floor(i/cols)*Math.min(h+8,(H-top-h-6)/Math.max(1,rows-1)),w,h});p.raise()})
+}
+$('tile').onclick=()=>arrange();
+$('clear').onclick=()=>[...windows.values()].forEach(p=>p.remove());
+let previousWidth=innerWidth;window.addEventListener('resize',()=>{if(windows.size>1&&innerWidth!==previousWidth)arrange();else for(let p of windows.values())p.position();previousWidth=innerWidth});
+window.addEventListener('keydown',e=>{if(e.key==='Escape')[...windows.values()].sort((a,b)=>b.pop.style.zIndex-a.pop.style.zIndex)[0]?.remove()});
+function dismiss(){for(const panel of [...windows.values()])panel.remove()}
+document.addEventListener('click',e=>{
+ if(!e.target.closest('dialog,#tile'))dismiss()
+},true);
+function transfer(o){
+ dismiss();
+ let pair=[o.a,o.b].map(t=>detail(t,t.d,o));arrange(pair)
+}
+function show(w,h,t=null,o=null){
+ if(!o)dismiss();let key=o?'doc'+o.i+'-'+t.id:t?'task'+t.id:'help';
+ if(windows.has(key)){let p=windows.get(key);p.set(w,h);p.raise();return p}
+ const pop=$('tpl').content.firstElementChild.cloneNode(true),local=id=>pop.querySelector('.'+id);
+ const title=local('who');title.id='title'+(++uid);pop.setAttribute('aria-labelledby',title.id);
+ document.body.append(pop);
+ const p={pop,t,o,position:positionPanel,raise(){pop.style.zIndex=++z},set(w,h){title.textContent=w;local('body').innerHTML=h;local('body').scrollTop=0},remove(){if(!windows.has(key))return;if(!o&&w!=='概要と用語')lastBox=panel;windows.delete(key);pop.close();pop.remove();paint()}};
+ windows.set(key,p);p.raise();p.set(w,h);
+ pop.addEventListener('pointerdown',p.raise,true);local('closeBtn').onclick=p.remove;
+ local('body').onclick=e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.doc!==undefined)transfer(docs[b.dataset.doc]);else detail(data[b.dataset.id],+b.dataset.day)};
+
+let panel=null,gesture=null;
+const limit=(n,l,h)=>Math.max(Math.min(l,h),Math.min(n,h));
+function positionPanel(box){
+ const W=document.documentElement.clientWidth,H=innerHeight,m=6;
+ if(!box&&!panel){
+  const w=Math.min(405,W*.85),h=Math.min(520,H*(W<650?.42:.62));
+  const focus=plot.querySelector('.picked.task,.picked.route')?.getBoundingClientRect();
+  const low=focus&&focus.top>H*.53;
+  box={w,h,x:focus&&focus.left>W*.55?12:W-w-12,y:W<650?(low?8:H-h-9):Math.max(10,(H-h)/2)};
+ }
+ const p=box||panel,w=limit(p.w,226,W-2*m),h=limit(p.h,154,H-2*m);
+ panel={x:limit(p.x,m,W-w-m),y:limit(p.y,m,H-h-m),w,h};
+ Object.assign(pop.style,{width:w+'px',height:h+'px',left:panel.x+'px',top:panel.y+'px'});
+}
+for(const id of ['grip','west','east']){
+ const el=local(id);
+ el.onpointerdown=e=>{
+  if(gesture||e.button!==0||e.target.closest('.closeBtn'))return;
+  e.preventDefault();el.setPointerCapture(e.pointerId);
+  gesture={group:id==='grip'?[...windows.values()].map(p=>({p,r:p.pop.getBoundingClientRect()})):[],pid:e.pointerId,sx:e.clientX,sy:e.clientY,...panel};pop.classList.add('moving')
+ };
+ el.onpointermove=e=>{
+  let g=gesture;if(!g||g.pid!==e.pointerId)return;
+  let dx=e.clientX-g.sx,dy=e.clientY-g.sy;
+  if(id==='grip'){
+   const rects=g.group.map(item=>item.r);
+   dx=limit(dx,6-Math.min(...rects.map(r=>r.left)),document.documentElement.clientWidth-6-Math.max(...rects.map(r=>r.right)));
+   dy=limit(dy,6-Math.min(...rects.map(r=>r.top)),innerHeight-6-Math.max(...rects.map(r=>r.bottom)));
+   for(const {p,r} of g.group)p.position({x:r.left+dx,y:r.top+dy,w:r.width,h:r.height});
+  }
+  else{
+   let left=id==='west',right=g.x+g.w;
+   let w=limit(g.w+(left?-dx:dx),226,left?right-6:document.documentElement.clientWidth-g.x-6);
+   positionPanel({x:left?right-w:g.x,y:g.y,w,h:limit(g.h+dy,154,innerHeight-g.y-6)})
+  }
+ };
+ el.onlostpointercapture=e=>{if(gesture?.pid===e.pointerId){gesture=null;pop.classList.remove('moving')}};
+ el.onkeydown=e=>{
+  if(id==='grip'||!e.key.startsWith('Arrow'))return;
+  e.preventDefault();let dx=({ArrowLeft:-16,ArrowRight:16})[e.key]||0,dy=({ArrowUp:-16,ArrowDown:16})[e.key]||0;
+  positionPanel({...panel,w:panel.w+dx,h:panel.h+dy})
+ }
+}
+if(o)pop.dataset.role=t===o.a?'send':'receive';
+ pop.show();paint();positionPanel(o?null:lastBox);return p
+}
+function detail(t,d=t.d,o=null){
+let label=o?(t===o.a?'送付　':'受取　')+names[t.r]:names[t.r]+'　／　'+cats[t.c];
+let papers=o?'<div class=paper><b>'+names[o.a.r]+' → '+names[o.b.r]+'　受け渡す書類</b><ul>'+o.n.split('／').map(n=>'<li>'+n+'</li>').join('')+'</ul></div>':'';
+let list=at(t.r,d).filter(a=>a!==t);
+return show(label,'<h2><i style="background:'+colors[t.c]+'"></i>'+t.title+'</h2><h3>事務処理</h3><ul><li>'+t.work.split('／').join('</li><li>')+'</li></ul>'+papers+'<b>'+fmt(t.d)+'　'+t.n+'</b><div class=note>準備 <b>'+t.p+'日前</b> から　事後処理 <b>'+t.a+'日</b><br>'+fmt(t.l)+' 〜 '+fmt(t.h)+'<br>延べ作業量の試算　<b>'+t.e.replace('-','～')+' 人日</b></div><h3>'+fmt(d)+' の同時処理　'+(list.length+1)+'件</h3>'+list.map(a=>'<button class=link data-id="'+a.id+'" data-day="'+d+'"><i style="background:'+colors[a.c]+'"></i>'+a.title+'　›</button>').join('')+(!list.length?'<small>他の帯との重複はありません。</small>':'')+'<h3>この工程の書類授受</h3>'+(docs.filter(o=>o.a===t||o.b===t).map(o=>'<button class=link data-doc="'+o.i+'">'+names[o.a.r]+' → '+names[o.b.r]+'　'+o.n.split('／')[0]+' ›</button>').join('')||'<small>授受例の登録なし</small>')+'<p class=sub>私的な想定図です。日程・工数は仮の値。帯の途中をタップすると、その日の重複を確認できます。</p>',t,o)}
+plot.onkeydown=e=>{if(e.target.matches('.band')&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}};
+plot.onclick=e=>{let b=e.target.closest('button,.band,.post');if(!b)return;if(b.id==='entry'){parent.switchView(true,true);return}if(b.dataset.doc!==undefined)return transfer(docs[b.dataset.doc]);let t=data[b.dataset.id];detail(t,b.matches('.band,.post')&&e.detail?Math.max(t.l,Math.min(t.h,Math.floor((e.clientY-plot.getBoundingClientRect().top)/scale))):t.d)};
+$('how').onclick=()=>show('図の読み方','<h2>三者を同じ日付で見比べる</h2>横にそろった位置が同じ日です。白丸は工程の節目、淡い橙の工程名は主な節目です。操作列は横にスワイプできます。工程名で移動し、＋で拡大できます。<h3>書類の授受</h3>青灰色の矢印は送付元から受取先へ少し下がります。傾きは方向を表し、所要時間を示すものではありません。矢印の位置は重なりを避けて調整しています。タップすると書類と対応する工程を確認できます。送付と受取の窓が並びます。見出しをドラッグすると全窓が一緒に動きます。左右の下隅で個別に伸縮し、整列で並べ直せます。書類名と経路は説明用の例です。<h3>負荷の読み方</h3>準備開始から節目までの帯は、先が細くなって工程につながります。点線は事後処理の期間です。所管省庁と公的機関の帯は線の右、企業・大学の帯は線の左です。線の太さと赤みは各主体で同じ日に重なる帯の本数を示します。人日や残業時間の合計ではありません。区分ボタンは帯だけを切り替えます。負荷線は全区分の合計です。<h3>モデルの前提</h3>応募10件、採択3件、参画10機関、委員7名を想定。各工程を主な作業区分で分類。人日は各主体の担当者合計の仮定値です。1か月30日の相対日程で、年度報告・定例会は代表回のみを表示します。追跡は初回の例で、以後も続きます。<h3>この図の位置付け</h3>個人が考えた架空の流れです。実在する機関の手続き、書類、期限を示すものではありません。');
+function lesson(){
+ const h='<div class=lesson><p class=own><b>私的な想定図</b>　個人が考えた架空の流れです。実在する組織の部署、手続き、見解を示すものではありません。</p><h2>採択の前後に続く、三者の事務</h2><p>戦略共創室が公募を使うと決めた後は、この流れに入ります。研究と並行して、審査、契約、検査、評価の書類が三者の間を行き来します。</p>'
+ +'<h3>三者の役割</h3><dl><dt>所管省庁</dt><dd>政策の重点を決め、予算を用意する。</dd><dt>公的機関</dt><dd>公募、契約、進み具合の確認、評価、検査を担う。</dd><dt>企業・大学</dt><dd>提案して研究を行い、成果と支出を報告する。</dd></dl>'
+ +'<h3>七つの時期</h3><dl>'+ph.map((n,i)=>'<dt>'+n+'</dt><dd>'+GUIDE.phases[i]+'</dd>').join('')+'</dl>'
+ +'<h3>用語</h3><dl>'+GUIDE.terms.map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('')+'</dl><p class=sub>用語は大まかな説明です。</p></div>';
+ const p=show('概要と用語',h),W=document.documentElement.clientWidth,H=innerHeight,w=Math.min(680,W-16),t=Math.min(H-20,760);p.position({x:(W-w)/2,y:(H-t)/2,w,h:t})
+}
+$('start').onclick=lesson;
+draw()
+</script></html>

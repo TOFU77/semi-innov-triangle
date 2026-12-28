@@ -81,4 +81,4 @@ def build(D, page):
     export(out, I, T)
     page("data/index.html", D, "../", page="data", title="研究・分析用データ｜技術創出事例分析", description=I["description"], canonical=I["base"] + "data/",
          head=jsonld(I, T), body=f'<div class="from" id="from" hidden></div><div class="text data">{page_body(out, I, T)}</div>', data='{"links":{}}')
-    sitemap(DOCS / "sitemap.xml", [I["base"], I["base"] + "guide/", I["base"] + "data/", *(f"{I['base']}{a}/" for a in D["cases"])])
+    sitemap(DOCS / "sitemap.xml", [I["base"], I["base"] + "guide/", I["base"] + "data/", I["base"] + "strategy-team/", *(f"{I['base']}{a}/" for a in D["cases"])])

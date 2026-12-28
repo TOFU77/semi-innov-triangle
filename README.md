@@ -16,6 +16,7 @@
 | `/guide/` | 図の読み方、分類と文献、調査上の留保 |
 | `/book.pdf` | 通読版（A4縦、一件を見開き二ページ） |
 | `/data/` | 研究・分析用データの案内。`cases`・`scores`・`sources`・`crosswalk` の JSON と CSV、`manifest.json` |
+| `/strategy-team/` | 戦略共創室のプロジェクト組成と公的研究開発の事務フロー。個人が描いた私的な想定図で、実在する組織の手順ではない。工程ごとに事例の場面と抄録が開く |
 | `/sitemap.xml` | 検索エンジン向けの頁の一覧 |
 | `/embed/technology.json` | 本編のポップアップが読む図と対応表 |
 | `/embed/valuechain.json` | EPRVALCHNview の右パネルが読む図と対応表 |
@@ -40,6 +41,8 @@ PDF 以外は Python 3.11 以上の標準ライブラリだけで動きます。
 | `data/scores.csv` | 事例と軸ごとに、値、根拠、出典番号、確信度、暫定フラグ |
 | `data/relations.csv` | 連携先の項目との対応。`app_id` は `technology`（本編の C番号）か `valuechain`（EPRVALCHNview の転換点 E番号）。`primary`（最初に表示）か `related` |
 | `data/sources.csv` | 出典。`date` は資料か URL から分かるものだけ |
+| `data/strategy_team.json` | 戦略共創室の工程と事例の対応。起点（Needs・Seeds・Vision・Team）と工程番号ごとに一場面。抄録と図は台帳から入るので書かない。頁の本体は `templates/strategy-team/` |
+| `data/strategy_guide.json` | 「概要と用語」に出す、事務フローの時期の説明と用語。仕事の進め方の助言は載せない |
 | `data/apps.json` | 公開URLと連携先 |
 | `assets/` | マスコットとファビコン。EPRVALCHNview と同じ画像 |
 | `assets/axes/` | 図の点に使う軸ごとの絵柄（32×32px の透過PNG）。HTML と embed は画像を参照するだけなので、同じファイル名で差し替えるなら `docs/assets/axes/` へのコピーで済み、HTML は変わらない。値ごとの大きさは `scripts/render_chart.py` の `ICON_PX` で、変えたら `build_web.py` で全頁を作り直す |
